@@ -55,6 +55,8 @@ Pinned restore/build/gameplay tests pass with zero build warnings/errors. Matchi
 
 Practice's 12-resize/three maximize-minimize-restore cycles pass; separate-process occupied/version/reconnect/shutdown/timeout and graphical authoritative combat pass. Graphical rotation through the 80 ms each-way/40 ms jitter/10% loss relay now passes, with no queue overflow, superseding the prior M9 rotation failure below. The broader outage check first exposed the corrected player-versus-shell fixture bug, then one impaired reconnect attempt timed out. Rerun passes driving/fire, blackout recovery, death/respawn, isolated-client continuity, prolonged partition/reconnect and cleanup; median acknowledgement 237 ms, maximum replay 78, no history/relay overflow. The unchanged M8 clone also passes that broader check on this run. A single passing rerun does not establish that impaired reconnect timing is reliable in every run; retain the observed timeout as a limitation.
 
+Commit 06fc4dc is pushed to private origin/main. Local source-review/guardrail fixtures pass; hosted run https://github.com/scottcl88/TankArena/actions/runs/37052340270 passes source review (15 seconds) and the pinned Windows audit/analyzer/build/gameplay-test/relay job (62 seconds). Graphical/network probes remain local.
+
 Smallest next step: owner retests border resizing and host driving/steering/jumping before private packaging. Other-machine/group evidence and M10 release gates remain open.
 ## 2026-10-02 — M9 unified title menu and same-instance hosting
 
