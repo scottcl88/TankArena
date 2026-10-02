@@ -53,6 +53,8 @@ Pinned restore/build/gameplay tests and matching graphical editor import/normal 
 
 The optional adverse-network rotation probe failed at staged round/reconnect waits in both graphical and headless runs. The same failure reproduces in the unchanged M8 validation clone, so it is a pre-existing diagnostic/transport limitation rather than evidence of a GUI regression. Do not claim current packet-loss rotation validation passes; retain prior historical evidence separately and investigate staged timing/reliable delivery before the next adverse-network gate.
 
+Local source-review and guardrail fixtures pass. Commit c9d999f is pushed to private origin/main; hosted run https://github.com/scottcl88/TankArena/actions/runs/37049545738 passes source review (18 seconds) and the full pinned Windows audit/analyzer/build/gameplay-test/relay job (56 seconds). CI does not replace the graphical/network probes above.
+
 Owner acceptance remains pending. No Windows export/package or persistent settings are included yet. Embedded hosting runs both authority and client worlds; performance on other hardware is unmeasured. The suggested address may not be the desired adapter; no firewall changes, real other-machine/group test or public exposure validation occurred. M10 license/name/release gates remain open. Smallest next step: owner checks Solo/Host/Join and menu return, then private Windows package/runtime validation.
 ## 2026-10-02 — M8 source review and change-aware test coverage
 
