@@ -18,7 +18,7 @@ The early roadmap is a sequence of risk-reduction experiments rather than a prom
 | M5 — First Complete Game | **Local prototype accepted; cross-machine/group validation deferred by owner** | Score/round flow, radar, named HUD, and combat feedback pass local checks; the owner finds the game fun and authorizes M6. A same-machine LAN IPv4 bind passes, but play between machines and a fresh-player group have not happened. Keep those checks open before public/community-server claims. |
 | M6 — Distinctive Identity / Early Content | **Owner-playtest accepted at prototype quality** | The owner accepted the revised ground/perimeter and completely fixed periodic-firing targets after accepting the mixed surfaces and three layouts. Fresh-player identity evidence remains deferred; synchronized multiplayer maps belong to M7. |
 | M7 — Community Server Foundation | **Local feature slices owner accepted; integration checkpoint passes** | Saved dedicated-server settings and a check/start workflow; server-selected maps are accepted; round-boundary rotation is accepted; local terminal controls are accepted; saved server addresses are implemented; saved-address workflow is owner accepted; real cross-machine/group validation remains open. |
-| M8 — Repository and Contribution Readiness | **In progress alongside M7** | Local Git baseline and contributor guidance prepared; private remote, clean-checkout validation and CI remain pending. Public visibility waits for M10 and owner license choice. |
+| M8 — Repository and Contribution Readiness | **In progress alongside M7** | Local Git baseline, contributor guidance and clean-checkout validation complete; private origin configured at scottcl88/TankArena; initial backup being pushed. CI remains next. Public visibility waits for M10 and owner license choice. |
 | M9 — Standalone Desktop Experience | **Planned** | Package a Windows player build with clear menus, onboarding, basic settings, and a fast practice path; verify it works without development tools. |
 | M10 — Security, Licensing, and Release Review | **Planned; begin early** | Review network and distribution risks, provenance, license, name, notices, and disclosure before public source, downloads, or servers. |
 | M11 — Limited Marketing and Audience Test | **Planned** | Share a player-ready build and accessible match through a small, low-cost, opt-in test; gather feedback before broader promotion. |
@@ -29,6 +29,19 @@ The early roadmap is a sequence of risk-reduction experiments rather than a prom
 The accepted M3 practice baseline uses the original 64×64 arena, 1920×1080 window, fixed 1600×900 viewport, and Windows Mobile/Direct3D 12 backend. Automated startup, 12 resizes, three maximize/minimize/restore cycles, and clean exit pass. The owner accepted the latest build as fun; this is prototype acceptance, not proof of long-term driver stability. Direct standalone launcher and historical evidence are in `PROJECT_STATUS.md`.
 
 `docs/PROJECT_STATUS.md` is the detailed handoff record. The status above distinguishes code that exists from behavior that has been locally accepted.
+
+## Next work sequence — updated 2026-10-02
+
+Local baseline `8e04a82` is committed. M7's five local feature slices are owner accepted and integrated checks pass. Continue M8 while retaining the deferred cross-machine/group gate.
+
+1. **Clean-checkout validation (M8): passed.** Baseline `8e04a82` rebuilt/imported/ran from tracked source without inherited generated files; gameplay, connection, graphical settings and saved-address join probes pass. Uses the installed pinned tools and machine-wide package cache, not a fresh Windows installation.
+2. **Private backup (M8): destination verified and origin configured.** The owner supplied `scottcl88/TankArena`; GitHub reports private visibility and the initially empty remote. Reviewed source/history are being pushed; verify main commit equality and private visibility after the upload.
+3. **Automate verified checks (M8).** Add pinned restore/build/deterministic-test CI after confirming runner support. Keep graphical/network checks local until a suitable runner is actually validated. Make stale-documentation/dead-code cleanup separately.
+4. **Prove a packaged Windows build (M9).** Export a minimal private test package and verify practice/host/join from a clean user profile without development tools. Then add coherent menus, controls/onboarding, and persistent basic settings in reviewable slices.
+5. **Complete real multiplayer evidence when testers are available (M7/M5).** Test separate-machine reachability, join/rejoin, bot handoff, a full rotating match, operator removal, and sustained play; then run the small-group playtest. This gate remains open during M8/M9 work.
+6. **Complete release review before public sharing (M10).** Obtain owner source-license/public-name decisions and finish provenance/notices, network/security/privacy review, and disclosure/release documentation. M11 outreach follows applicable M7, M9, and M10 gates.
+
+**Immediate next slice after backup verification:** pinned restore/build/deterministic-test CI, with no planned gameplay/tuning change. M12–M14 remain deferred; broader moderation/discovery needs evidence from actual hosting.
 
 Owner-requested lighting priority, 2026-09-27: overhaul arena readability before the next multiplayer issue. The previous environment requested sky ambient light without defining a sky, leaving shaded faces black. A reusable daylight environment now supplies explicit color ambient, a procedural sky/reflections, gentler key shadows, and an opposing unshadowed fill. Ground and perimeter materials were adjusted for readability. Graphical multi-view review and startup/resize validation pass; the owner has now accepted the lighting playtest. M3's previous gameplay acceptance remains recorded; M4 player join/spawn stays the next networking step after this visual review.
 
@@ -294,7 +307,7 @@ First reviewable slice: a versioned local JSON settings file chooses an explicit
 
 ## M8 — Repository and Contribution Readiness
 
-**Status:** In progress. Local Git on `main`, reviewed ignore/line-ending rules, contribution/AI-assistance guidance, and issue/PR templates are prepared. The private GitHub destination and remote remain pending; see [REPOSITORY_READINESS.md](REPOSITORY_READINESS.md).
+**Status:** In progress. Local Git on `main`, reviewed ignore/line-ending rules, contribution/AI-assistance guidance, and issue/PR templates are prepared. Clean-checkout validation passes and private origin is configured at `scottcl88/TankArena`; initial backup is being pushed and CI remains next; see [REPOSITORY_READINESS.md](REPOSITORY_READINESS.md).
 
 **Goal:** Make development recoverable and the eventual public source understandable and maintainable.
 

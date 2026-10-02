@@ -1,6 +1,6 @@
 # Local repository checkpoint — 2026-10-02
 
-M8 has begun with a local Git repository on `main`, source ignore/line-ending rules, contribution and AI-assistance guidance, and private issue/PR templates. No GitHub remote or upload has been created. The destination account/repository remains unspecified. The initial local baseline uses the existing configured Git author identity; no identity was invented.
+M8 has begun with a local Git repository on `main`, source ignore/line-ending rules, contribution and AI-assistance guidance, and private issue/PR templates. The owner supplied https://github.com/scottcl88/TankArena. GitHub confirms private visibility and owner ADMIN access. Origin now points to that repository; the reviewed baseline and updated handoff are being uploaded as the first main branch. The initial local baseline uses the existing configured Git author identity; no identity was invented.
 
 ## Source review
 
@@ -14,10 +14,15 @@ The source inventory contains project-authored code, Godot primitive scenes/mate
 
 Pinned restore, build (zero warnings/errors), gameplay tests, connection regressions, graphical editor import, and the main scene pass for this baseline. The combined M7 checks above also pass. The first local commit records this source checkpoint; its hash is available with `git log -1 --oneline`. There is no earlier Git history to audit.
 
+## Clean-checkout evidence — 2026-10-02
+
+A separate local Git clone of `8e04a82` started without `.godot` or test build output. It used the installed pinned tools and the existing machine-wide NuGet cache; this is a clean source checkout, not a clean Windows installation. .NET 10.0.401 restore, build (zero warnings/errors), gameplay tests, Godot .NET 4.7.2 graphical editor import and main scene pass. Connection probes pass for occupied port, version mismatch, reconnect/server stop and timeout. Graphical server-settings checks pass for bots enabled/disabled and production valid/invalid configs. Fresh graphical saved-address save/join/corrupt-file checks pass. Git status remained clean after validation; no missing source or new setup repair was required.
+
+The initial remote had no branches. All initial history and 295 tracked files were rechecked for common credential/personal-path patterns and excluded output before upload. No new external source, asset, dependency, license choice or gameplay tuning is introduced. Final remote visibility and main commit equality are checked after pushing. The ignored validation clone is retained locally as test evidence, not uploaded.
+
 ## Remaining M8 work
 
-- Choose the private GitHub destination, review the exact tracked tree/history again, and establish the private remote and backup.
-- Verify a clean checkout with the pinned setup; add CI only when its pinned environment is available and exercised.
+- Add CI after the clean setup and pinned runner environment are verified.
 - Make any stale-instruction/dead-code cleanup separately, preserving accepted gameplay.
 
 M7 hosting, rotation, operator, and saved-address checks pass locally. Actual separate-machine and small-group play remain unverified. License, public name, security/disclosure and release review remain M10 decisions; there is no public-release claim.

@@ -11,7 +11,7 @@ TankArena is the internal codename for an independently implemented, playful arc
 
 ## Development and repository status
 
-Local Git preparation has begun. See [CONTRIBUTING.md](CONTRIBUTING.md), [AI_ASSISTANCE.md](AI_ASSISTANCE.md), and [repository readiness](docs/REPOSITORY_READINESS.md). No private remote or public release is established; the owner has not selected the source license.
+Local Git preparation has begun. See [CONTRIBUTING.md](CONTRIBUTING.md), [AI_ASSISTANCE.md](AI_ASSISTANCE.md), and [repository readiness](docs/REPOSITORY_READINESS.md). The owner supplied the [private repository](https://github.com/scottcl88/TankArena); clean-checkout validation passes and the reviewed initial backup is being pushed. No public release is established; the owner has not selected the source license.
 
 ## Pinned toolchain
 
