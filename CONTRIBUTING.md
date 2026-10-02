@@ -16,6 +16,8 @@ dotnet run --project .\tests\TankArena.Gameplay.Tests\TankArena.Gameplay.Tests.c
 
 For relevant C# changes, also import in the matching graphical Godot editor and run the main scene. Choose the separate-process tests in `tests/` that exercise the changed behavior; hosting examples are in [SERVER_HOSTING.md](docs/SERVER_HOSTING.md). Static inspection does not count as a passing executable check. Local networking tests do not establish separate-machine or internet readiness.
 
+[CI](docs/CI.md) checks the pinned Release build, console gameplay tests, and network test relay on Windows. Check the workflow result for your exact commit; graphical/network play checks remain local.
+
 ## Describe a change
 
 Explain the problem, resulting behavior, files affected, validation performed, new tuning, and limitations. Update `docs/PROJECT_STATUS.md` and `docs/ROADMAP.md` when behavior or validation changes. Only the owner's actual playtest establishes owner acceptance. Record external source/asset provenance before including it; disclose AI assistance as described in [AI_ASSISTANCE.md](AI_ASSISTANCE.md).
