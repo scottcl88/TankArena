@@ -18,6 +18,8 @@ For relevant C# changes, also import in the matching graphical Godot editor and 
 
 [CI](docs/CI.md) checks the pinned Release build, console gameplay tests, and network test relay on Windows. Check the workflow result for your exact commit; graphical/network play checks remain local.
 
+PR/main CI also reviews tracked source/configuration and action pins, checks common credential/private-output patterns, and runs built-in analyzers plus dependency audits on the build path. All-Markdown diffs take a lighter path; manual dispatch forces the full build. Use the PR reviewer checklist and report relevant unrun engine/network/package checks. These guardrails supplement human review and provenance records.
+
 ## Describe a change
 
 Explain the problem, resulting behavior, files affected, validation performed, new tuning, and limitations. Update `docs/PROJECT_STATUS.md` and `docs/ROADMAP.md` when behavior or validation changes. Only the owner's actual playtest establishes owner acceptance. Record external source/asset provenance before including it; disclose AI assistance as described in [AI_ASSISTANCE.md](AI_ASSISTANCE.md).
