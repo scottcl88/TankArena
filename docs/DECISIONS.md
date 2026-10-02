@@ -422,7 +422,7 @@ Add Save address, a saved-address dropdown, and Remove saved to the existing gra
 
 ## D-059 — Unified player GUI and broader PR/main validation
 
-**Status:** Owner-directed planning update on 2026-10-02; implementation pending.
+**Status:** Owner-directed update on 2026-10-02. M8 guardrails/change-aware tests/analyzers/audits are implemented and hosted code/docs/manual paths pass; actual PR-event/AI review integration remain unexercised. M9 unified GUI implementation is next.
 
 M8 follow-up includes meaningful tests and review checks on PRs/main where supported, with change-appropriate or manual heavier probes rather than full validation on every edit. Automated review supplements human judgment and must be configured/verified before claiming coverage. No new service or dependency is selected.
 

@@ -22,7 +22,7 @@ The initial remote had no branches. All initial history and 295 tracked files we
 
 ## CI checkpoint and remaining maintenance
 
-Owner follow-up is implemented: PR/main source guardrails, change-aware build/tests, SDK analyzers and dependency audits. Main full validation passes at https://github.com/scottcl88/TankArena/actions/runs/37045048870. The documentation-only path is being checked with the evidence update. PR triggers are configured but an actual PR event and optional AI review integration remain unexercised. See CI.md for bounded coverage; M9 unified GUI is next.
+Owner follow-up is implemented: PR/main source guardrails, change-aware build/tests, SDK analyzers and dependency audits. Main full validation passes at https://github.com/scottcl88/TankArena/actions/runs/37045048870. Documentation-only run 37045377956 and forced manual run 37045486493 also pass; both check-status paths are verified. PR triggers are configured but an actual PR event and optional AI review integration remain unexercised. See CI.md for bounded coverage; M9 unified GUI is next.
 
 - Pinned Windows CI is implemented and its first GitHub-hosted run passed; see [CI.md](CI.md) for scope, provenance pins, and run evidence. The M8 foundation checkpoint (private backup, contribution guidance, clean source validation, automated build/tests) is complete.
 - Make any stale-instruction/dead-code cleanup separately, preserving accepted gameplay.
