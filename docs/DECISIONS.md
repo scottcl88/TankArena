@@ -422,8 +422,14 @@ Add Save address, a saved-address dropdown, and Remove saved to the existing gra
 
 ## D-059 — Unified player GUI and broader PR/main validation
 
-**Status:** Owner-directed update on 2026-10-02. M8 guardrails/change-aware tests/analyzers/audits are implemented and hosted code/docs/manual paths pass; actual PR-event/AI review integration remain unexercised. M9 unified GUI implementation is next.
+**Status:** Owner-directed update on 2026-10-02. M8 guardrails/change-aware tests/analyzers/audits are implemented and hosted code/docs/manual paths pass; actual PR-event/AI review integration remain unexercised. M9 unified GUI implementation is recorded in D-060.
 
 M8 follow-up includes meaningful tests and review checks on PRs/main where supported, with change-appropriate or manual heavier probes rather than full validation on every edit. Automated review supplements human judgment and must be configured/verified before claiming coverage. No new service or dependency is selected.
 
 M9 combines solo and multiplayer into one application and normal GUI launch: Play Solo, Host a Match and Join a Match. Hosting and playing use the same instance; normal play requires no script, separate server launch or second local window. Dedicated server/test tooling remains advanced. Share lifecycle/UI/components while preserving accepted behavior and authority until deliberate changes are validated. Implement unified GUI entry before private packaged-flow validation. Other players still run clients; cross-machine/group and public-release gates remain open.
+
+## D-060 — One player GUI with an embedded authority for host-and-play
+
+**Status:** Implemented and locally validated on 2026-10-02 after owner authorization to continue; owner playtest acceptance pending.
+
+Normal launch opens Play Solo, Host a Match, Join a Match, Controls and Quit. Solo preserves accepted practice; multiplayer retains authoritative rules and protocol 14. Host starts the existing authority in a separate physics world and custom multiplayer subtree in the same Godot process, then connects the visible client through loopback. This keeps ordinary client admission/prediction and counts the host toward eight-human capacity. Leaving returns to the title and closes both transports; guests receive the existing disconnect feedback. LAN access defaults on with a checkbox to choose loopback only; no firewall changes or public-reachability claim. Keep dedicated operator/test launchers advanced. Do not merge bot behavior or retune combat as part of this UX slice. Private Windows export/runtime validation, settings/onboarding, real other-machine/group evidence and applicable M10 gates remain open. No runtime dependency, external asset or licensing decision is added.

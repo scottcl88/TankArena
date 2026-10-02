@@ -14,11 +14,12 @@ func run():
     await RenderingServer.frame_post_draw
     root.get_texture().get_image().save_png("res://.godot/multiplayer-map-menu.png")
     panel.get_node("HostButton").emit_signal("pressed")
-    for i in range(3): await process_frame
-    assert(session.get("State") == "Listening")
+    var deadline = Time.get_ticks_msec() + 6000
+    while (session.get("State") != "Connected" or not arena.visible or scene.get_node("Roster").get("PlayerCount") == 0) and Time.get_ticks_msec() < deadline: await process_frame
+    assert(session.get("State") == "Connected" and scene.get("IsHosting"))
     assert(scene.get_node("Roster").get("MapName") == "Switchback", "Host menu ignored selected map")
     assert(arena.visible and not panel.visible)
-    assert("Hosting 127.0.0.1:48739" in arena.get_child(0).text)
+    assert("127.0.0.1:48739" in arena.get_child(0).text)
     await RenderingServer.frame_post_draw
     root.get_texture().get_image().save_png("res://.godot/multiplayer-screen.png")
     arena.get_child(3).emit_signal("pressed")

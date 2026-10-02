@@ -10,6 +10,12 @@ namespace TankArena.Presentation;
 public partial class ConnectionScreen : Control
 {
     public bool ReadStartupArguments { get; set; } = true;
+    public bool BuildInterface { get; set; } = true;
+    public string MenuMode { get; set; } = "All";
+    public bool IsHosting => _hostedMatch != null;
+    private HostedMatch _hostedMatch;
+    private string _hostingAddress;
+    private ColorRect _connectionBackground;
     public string SavedServersPath { get; set; } = "user://saved_servers.json";
     private ConnectionSession _session = null!;
     private Label _status = null!;
@@ -72,6 +78,12 @@ public partial class ConnectionScreen : Control
             return;
         }
 
+        if (!BuildInterface)
+        {
+            SetProcess(false);
+            SetProcessUnhandledInput(false);
+            return;
+        }
         if (DisplayServer.GetName() == "headless")
         {
             if (_session.IsServer && _session.State == "Listening" && _roster != null)
@@ -79,42 +91,73 @@ public partial class ConnectionScreen : Control
             return;
         }
         Input.MouseMode = Input.MouseModeEnum.Visible;
+        if (MenuMode != "All")
+        {
+            _connectionBackground = new ColorRect { Name = "ConnectionBackground", Color = new Color(0.025f, 0.045f, 0.07f) };
+            AddChild(_connectionBackground);
+            _connectionBackground.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+        }
         var panel = new VBoxContainer { Name = "ConnectionPanel", Position = new Vector2(100, 70), Size = new Vector2(850, 650) };
+        if (MenuMode != "All") panel.Position = new Vector2((GetViewportRect().Size.X - 850) * 0.5f, 90);
         _panel = panel;
         panel.AddThemeConstantOverride("separation", 10);
         AddChild(panel);
-        panel.AddChild(new Label { Text = _roster == null ? "TankArena — Connection test" : "TankArena — Multiplayer preview", ThemeTypeVariation = "HeaderLarge" });
+        panel.AddChild(new Label { Text = _roster == null ? "TankArena — Connection test" : MenuMode == "Host" ? "Host a Match" : "Join a Match", ThemeTypeVariation = "HeaderLarge" });
         panel.AddChild(new Label { Text = _roster == null ? "Connect to a test server and check its status." : "Drive, jump, and ricochet shots together." });
         var nameInput = new LineEdit { Name = "PlayerName", Text = PlayerNameRules.DefaultName, PlaceholderText = "Your name", MaxLength = PlayerNameRules.MaximumLength };
         panel.AddChild(nameInput);
-        panel.AddChild(new Label { Text = "JOIN • Enter the host's address" });
+        panel.AddChild(new Label { Text = "Enter the host's address", Visible = MenuMode != "Host" });
         var address = new LineEdit { Name = "JoinAddress", Text = "127.0.0.1", PlaceholderText = "Server address", MaxLength = 253 };
         panel.AddChild(address);
+        address.Visible = MenuMode != "Host";
         var portInput = new SpinBox { Name = "ServerPort", MinValue = 1024, MaxValue = 65535, Value = ConnectionProtocol.DefaultPort, Step = 1 };
+        panel.AddChild(new Label { Text = "Port", Visible = MenuMode != "All" });
         panel.AddChild(portInput);
         AddSavedServers(panel, address, portInput);
+        panel.GetNode<Control>("SavedServersRow").Visible = MenuMode != "Host";
+        panel.GetNode<Control>("SavedServerNotice").Visible = MenuMode != "Host";
         var join = new Button { Name = "JoinButton", Text = "Join server" };
-        join.Pressed += () => { _session.RequestedPlayerName = nameInput.Text; _session.Join(address.Text, (int)portInput.Value); };
+        join.Visible = MenuMode != "Host";
+        join.Pressed += () => { LeaveSession(); _session.RequestedPlayerName = nameInput.Text; _session.Join(address.Text, (int)portInput.Value); };
         panel.AddChild(join);
-        panel.AddChild(new Label { Text = "HOST • This window watches the match; open another game window to play" });
+        panel.AddChild(new Label { Text = "Host and play in this window", Visible = MenuMode != "Join" });
         var bindAddress = new LineEdit { Name = "HostBindAddress", Text = "127.0.0.1",
             PlaceholderText = "This computer's IPv4 address", MaxLength = 15 };
         panel.AddChild(bindAddress);
+        bindAddress.Visible = MenuMode == "All";
+        var lan = new CheckBox { Name = "HostLanAccess", Text = "Allow players on the local network", ButtonPressed = true,
+            Visible = MenuMode == "Host" };
+        panel.AddChild(lan);
         _hostHelp = new Label { Name = "HostHelp", Text = "127.0.0.1 is this computer only. For LAN, enter this computer's LAN IPv4 address.",
             AutowrapMode = TextServer.AutowrapMode.WordSmart };
         panel.AddChild(_hostHelp);
+        _hostHelp.Visible = MenuMode != "Join";
+        if (MenuMode == "Host") _hostHelp.Text = "You will join automatically. Other players can join using this computer's address.";
         var hostMap = new OptionButton { Name = "HostMap", TooltipText = "Map for the hosted match" };
         for (int id = 0; id < BuiltInMaps.Count; id++) hostMap.AddItem($"Map: {BuiltInMaps.NameFor(id)}", id);
         panel.AddChild(hostMap);
+        hostMap.Visible = MenuMode != "Join";
         var host = new Button { Name = "HostButton", Text = "Host on selected address" };
-        host.Pressed += () => StartVisibleHost(bindAddress.Text, (int)portInput.Value, hostMap.Selected);
+        host.Text = "Start match";
+        host.Visible = MenuMode != "Join";
+        host.Pressed += () =>
+        {
+            _session.RequestedPlayerName = nameInput.Text;
+            StartVisibleHost(MenuMode == "Host" ? (lan.ButtonPressed ? "0.0.0.0" : "127.0.0.1") : bindAddress.Text,
+                (int)portInput.Value, hostMap.Selected);
+        };
         panel.AddChild(host);
         var disconnect = new Button { Name = "DisconnectButton", Text = "Disconnect / stop server" };
-        disconnect.Pressed += _session.Disconnect;
+        if (MenuMode != "All") disconnect.Text = "Cancel connection";
+        disconnect.Pressed += LeaveSession;
         panel.AddChild(disconnect);
         var practice = new Button { Name = "PracticeButton", Text = "Return to practice arena" };
-        practice.Pressed += () => { _session.Disconnect(); GetTree().ChangeSceneToFile("res://scenes/bootstrap.tscn"); };
+        practice.Visible = MenuMode == "All";
+        practice.Pressed += () => { LeaveSession(); GetTree().ChangeSceneToFile("res://scenes/bootstrap.tscn"); };
         panel.AddChild(practice);
+        var menu = new Button { Name = "ReturnMenu", Text = "Return to menu" };
+        menu.Pressed += ReturnToMenu;
+        panel.AddChild(menu);
         _status = new Label { Name = "SessionStatus", AutowrapMode = TextServer.AutowrapMode.WordSmart };
         panel.AddChild(_status);
         if (_roster != null)
@@ -187,12 +230,17 @@ public partial class ConnectionScreen : Control
             _arenaPanel.AddChild(_matchStatus);
             _scoreboard = new Label { Name = "Scoreboard", Text = "Scoreboard" };
             _arenaPanel.AddChild(_scoreboard);
-            var leave = new Button { Text = "Leave arena" };
-            leave.Pressed += _session.Disconnect;
+            var leave = new Button { Name = "LeaveSession", Text = "Leave match" };
+            leave.Visible = MenuMode == "All";
+            leave.Pressed += LeaveSession;
             _arenaPanel.AddChild(leave);
             var practiceButton = new Button { Text = "Play practice arena" };
-            practiceButton.Pressed += () => { _session.Disconnect(); GetTree().ChangeSceneToFile("res://scenes/bootstrap.tscn"); };
+            practiceButton.Visible = MenuMode == "All";
+            practiceButton.Pressed += () => { LeaveSession(); GetTree().ChangeSceneToFile("res://scenes/bootstrap.tscn"); };
             _arenaPanel.AddChild(practiceButton);
+            var returnMenu = new Button { Name = "ReturnMenu", Text = "Return to menu" };
+            returnMenu.Pressed += ReturnToMenu;
+            _arenaPanel.AddChild(returnMenu);
         }
     }
 
@@ -245,6 +293,7 @@ public partial class ConnectionScreen : Control
 
     public override void _Process(double delta)
     {
+        if (_hostedMatch != null && (_session.State == "Failed" || _session.State == "Idle")) StopHostedMatch();
         _localCueRemaining = Mathf.Max(0, _localCueRemaining - (float)delta);
         if (_localCue != null) _localCue.Visible = _localCueRemaining > 0 && _session.State == "Connected";
         if (_status != null)
@@ -253,6 +302,7 @@ public partial class ConnectionScreen : Control
         {
             bool joined = _session.State == "Connected" || _session.State == "Listening";
             _panel.Visible = !joined;
+            if (_connectionBackground != null) _connectionBackground.Visible = !joined;
             _arenaPanel.Visible = joined;
             _matchBackground.Visible = joined;
             CharacterBody3D radarTank = null;
@@ -261,11 +311,12 @@ public partial class ConnectionScreen : Control
             _radarHost.Visible = hasLocalTank;
             _radar.BindPlayerTank(hasLocalTank ? radarTank : null);
             int humans = _roster.PlayerCount - _roster.BotCount;
-            _arenaStatus.Text = $"Arena preview • {_roster.MapName} • {humans} {(humans == 1 ? "player" : "players")} • {_roster.BotCount} {(_roster.BotCount == 1 ? "bot" : "bots")}\n" +
+            _arenaStatus.Text = $"Match • {_roster.MapName} • {humans} {(humans == 1 ? "player" : "players")} • {_roster.BotCount} {(_roster.BotCount == 1 ? "bot" : "bots")}\n" +
                 (_session.IsServer ? (_session.ListeningAddress == "0.0.0.0"
                     ? $"Hosting on all interfaces • UDP {_session.ListeningPort} • {_session.ConnectedClientCount} connected\nJoin with this computer's LAN IPv4 address"
                     : $"Hosting {_session.ListeningAddress}:{_session.ListeningPort} • {_session.ConnectedClientCount} connected\nOpen another game window to join this address")
                     : _roster.PlayerCount == 0 ? "Waiting for a clear spawn..." : "W/S drive • A/D or mouse steer • Space jump\nEscape releases mouse • click arena to resume\nClick left mouse to fire");
+            if (IsHosting) _arenaStatus.Text += $"\nHosting • {_hostingAddress}";
             if (!_session.IsServer && _roster.Players.TryGetValue(_roster.LocalPeerId, out var localTank))
             {
                 var damage = localTank.GetNode<TankDamageReceiver>("DamageReceiver");
@@ -277,6 +328,8 @@ public partial class ConnectionScreen : Control
             string scores = _roster.GetNode<NetworkScoreboard>("Scoreboard").ScoreboardText;
             _matchStatus.Text = _roster.GetNode<NetworkMatch>("Match").MatchText;
             _scoreboard.Text = "FFA score\n" + (scores.Length == 0 ? "Waiting for players..." : scores);
+            _arenaPanel.GetNode<Button>("ReturnMenu").Visible = MenuMode == "All" || Input.MouseMode != Input.MouseModeEnum.Captured;
+            _matchBackground.Size = new Vector2(520, _arenaPanel.Size.Y + 16);
         }
     }
 
@@ -299,13 +352,47 @@ public partial class ConnectionScreen : Control
         bindAddress = bindAddress.Trim();
         if (!IPAddress.TryParse(bindAddress, out var ip)
             || ip.AddressFamily != AddressFamily.InterNetwork
-            || ip.Equals(IPAddress.Any) || ip.GetAddressBytes()[0] >= 224)
+            || ip.GetAddressBytes()[0] >= 224)
         {
-            _hostHelp.Text = "Enter 127.0.0.1 or this computer's LAN IPv4 address. A wildcard or remote address cannot be used here.";
+            _hostHelp.Text = "Enter this computer's IPv4 address or use 0.0.0.0 for local network access.";
             return;
         }
         _hostHelp.Text = "127.0.0.1 is this computer only. For LAN, enter this computer's LAN IPv4 address.";
-        _session.StartMappedServer(port, ip.ToString(), ConnectionProtocol.Version, mapId);
+        if (_roster == null) { _session.StartMappedServer(port, ip.ToString(), ConnectionProtocol.Version, mapId); return; }
+        LeaveSession();
+        _hostedMatch = new HostedMatch { Name = "HostedMatch" };
+        AddChild(_hostedMatch);
+        if (!_hostedMatch.Start(port, ip.ToString(), mapId))
+        {
+            _hostHelp.Text = _hostedMatch.ServerSession.Status;
+            StopHostedMatch();
+            return;
+        }
+        _hostingAddress = $"{ip}:{port}";
+        if (ip.Equals(IPAddress.Any))
+        {
+            foreach (string local in IP.GetLocalAddresses())
+                if (IPAddress.TryParse(local, out var candidate) && candidate.AddressFamily == AddressFamily.InterNetwork
+                    && !IPAddress.IsLoopback(candidate) && candidate.GetAddressBytes()[0] != 169)
+                { _hostingAddress = $"{local}:{port}"; break; }
+        }
+        _session.Join(ip.Equals(IPAddress.Any) ? "127.0.0.1" : ip.ToString(), port);
+    }
+
+    private void StopHostedMatch()
+    {
+        if (_hostedMatch == null) return;
+        _hostedMatch.Stop();
+        _hostedMatch.QueueFree();
+        _hostedMatch = null;
+    }
+
+    private void LeaveSession() { _session.Disconnect(); StopHostedMatch(); }
+
+    private void ReturnToMenu()
+    {
+        LeaveSession();
+        GetTree().ChangeSceneToFile("res://scenes/main_menu.tscn");
     }
 
     private void ClearRadar()

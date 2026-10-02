@@ -13,6 +13,7 @@ public partial class PracticeMapSelector : Node3D
     };
     private static readonly string[] LayoutNames = { "CIRCUIT", "CAUSEWAY", "SWITCHBACK" };
     private static int _selectedLayout;
+    private Button _menuButton;
 
     public int MapIndex => _selectedLayout;
     public string MapName => LayoutNames[_selectedLayout];
@@ -42,7 +43,13 @@ public partial class PracticeMapSelector : Node3D
         };
         label.AddThemeColorOverride("font_color", new Color(0.91f, 0.97f, 1f));
         overlay.AddChild(label);
+        _menuButton = new Button { Name = "ReturnMenu", Text = "Return to menu", Position = new Vector2(20, 820),
+            Size = new Vector2(220, 48), Visible = false };
+        _menuButton.Pressed += () => GetTree().ChangeSceneToFile("res://scenes/main_menu.tscn");
+        overlay.AddChild(_menuButton);
     }
+
+    public override void _Process(double delta) => _menuButton.Visible = Input.MouseMode != Input.MouseModeEnum.Captured;
 
     public override void _UnhandledKeyInput(InputEvent @event)
     {

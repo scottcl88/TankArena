@@ -139,7 +139,7 @@ public partial class ArenaRadar : Control
     {
         foreach (Node node in GetTree().GetNodesInGroup(GeometryGroup))
         {
-            if (node is not Node3D body)
+            if (node is not Node3D body || body.GetWorld3D() != _playerTank.GetWorld3D())
             {
                 continue;
             }
@@ -181,7 +181,7 @@ public partial class ArenaRadar : Control
     {
         foreach (Node node in GetTree().GetNodesInGroup(TargetGroup))
         {
-            if (node is not Node3D target)
+            if (node is not Node3D target || target.GetWorld3D() != _playerTank.GetWorld3D())
             {
                 continue;
             }
@@ -221,7 +221,7 @@ public partial class ArenaRadar : Control
     {
         foreach (Node node in GetTree().GetNodesInGroup(ProjectileGroup))
         {
-            if (node is not Node3D projectile)
+            if (node is not Node3D projectile || projectile.GetWorld3D() != _playerTank.GetWorld3D())
             {
                 continue;
             }

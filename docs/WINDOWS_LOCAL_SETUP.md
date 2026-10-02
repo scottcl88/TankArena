@@ -64,7 +64,7 @@ Do not proceed past a compiler error or warning. Copy the complete output into t
 1. Import/open `project.godot` in Godot .NET `4.7.2`.
 2. Let Godot regenerate `.godot` and import C# scripts.
 3. Check the Output/Debugger panels for errors or warnings.
-4. Run the main project (`F6`/`F5` as appropriate; the configured main scene is `scenes/bootstrap.tscn`).
+4. Run the main project (`F6`/`F5` as appropriate; the configured main scene is `scenes/main_menu.tscn`; select Play Solo, Host a Match, or Join a Match).
 5. Press `F3` for diagnostics.
 6. Complete the regression checklist in `PROJECT_STATUS.md` before implementing new behavior.
 
@@ -126,4 +126,4 @@ Review `git status` and the diff before committing. Do not publish it or choose 
 
 ## Current M7 hosting continuation
 
-The owner accepted M6 and the saved dedicated-server settings workflow. Hosts now choose Circuit, Causeway, or Switchback through the multiplayer Map dropdown or the `map` field in the settings file. Restart server and every client together on protocol 14. Clients load the server's selected geometry before spawning, including late joins/reconnects. See `SERVER_HOSTING.md` and current `PROJECT_STATUS.md` for commands, local verification, remaining owner review, and the deferred cross-machine/group gate. Optional `mapRotation` in saved server settings cycles these layouts between rounds; graphical hosting retains a fixed map. Rotation is owner accepted. The headless help/status/kick workflow is owner accepted. The join menu now offers saved server addresses for owner review; see SERVER_HOSTING.md. The deferred cross-machine/group gate stays open.
+The owner accepted M6 and the saved dedicated-server settings workflow. Hosts now choose Circuit, Causeway, or Switchback through the multiplayer Map dropdown or the `map` field in the settings file. Restart server and every client together on protocol 14. Clients load the server's selected geometry before spawning, including late joins/reconnects. See `SERVER_HOSTING.md` and current `PROJECT_STATUS.md` for commands, local verification, remaining owner review, and the deferred cross-machine/group gate. Optional `mapRotation` in saved server settings cycles these layouts between rounds; graphical hosting retains a fixed map. Rotation is owner accepted. The headless help/status/kick workflow is owner accepted. The saved-address workflow is owner accepted; see SERVER_HOSTING.md. The deferred cross-machine/group gate stays open.

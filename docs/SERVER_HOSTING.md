@@ -42,7 +42,7 @@ The application stores version-1 JSON at `user://saved_servers.json`, normally `
 
 CLI joins and headless servers do not add addresses automatically. Existing operator settings, protocol 14, gameplay tuning, and server-selected maps stay unchanged. This is a local address list, not a public directory, accounts system, favorites ranking, or hosted matchmaking service.
 
-`tests/Test-SavedServers.ps1` uses isolated workspace files and fresh graphical processes to check save/deduplication, same-host different-port entries, selection/removal, restart persistence, a real non-default-port join on Causeway, bot fill, leaving without losing addresses, maximum-length menu containment, invalid address feedback, and damaged-file preservation while manual joining still works. It does not change the owner's actual saved list. Logs are `.godot/saved-servers-<role>.log`; the menu capture is `.godot/saved-servers-menu.png`. The owner accepted operator controls; this saved-address workflow awaits owner review. Cross-machine/group and public-readiness gates remain open.
+`tests/Test-SavedServers.ps1` uses isolated workspace files and fresh graphical processes to check save/deduplication, same-host different-port entries, selection/removal, restart persistence, a real non-default-port join on Causeway, bot fill, leaving without losing addresses, maximum-length menu containment, invalid address feedback, and damaged-file preservation while manual joining still works. It does not change the owner's actual saved list. Logs are `.godot/saved-servers-<role>.log`; the menu capture is `.godot/saved-servers-menu.png`. The owner accepted operator controls and saved addresses. Cross-machine/group and public-readiness gates remain open.
 
 With the default loopback address, open another PowerShell window in the project root:
 
@@ -50,7 +50,7 @@ With the default loopback address, open another PowerShell window in the project
 powershell -ExecutionPolicy Bypass -File .\Network-TankArena.ps1 -Join 127.0.0.1 -Port 28740
 ```
 
-For a private LAN session, use the host's actual LAN IPv4 address in the file and on each client. `127.0.0.1` reaches only the current computer. The graphical multiplayer screen offers a host-address field and a map selector; its host window watches the match and another instance joins to play. Use the same project build and protocol on every machine. The configured server opens no GUI and is not a player.
+For a private LAN session, use the host's actual LAN IPv4 address in the file and on each client. `127.0.0.1` reaches only the current computer. The normal title menu offers Host a Match: choose a map and port, then Start match. You join automatically in the same window. Local-network access defaults on (all IPv4 interfaces); uncheck it for loopback only. The HUD shows a local address and port to share; machines with several adapters may need a different LAN address. Escape exposes Return to menu, which stops the host and disconnects guests. Firewall reachability still needs a real other-machine check. Use the same project build and protocol on every machine. The configured server opens no GUI and is not a player.
 
 Stop the foreground headless server with Ctrl+C. Clients should report the disconnect. To update, stop the server and clients, preserve your local settings, apply the new project files, run the pinned restore/build/gameplay checks, recheck the settings, and restart all instances. Live updates/reloads and packaged server distribution are not implemented.
 

@@ -12,6 +12,7 @@ namespace TankArena.Gameplay.Weapons;
 public partial class TankWeapon : Node
 {
     public event System.Action<StandardProjectile> ProjectileCreated;
+    public Node ProjectileParent { get; set; }
     [Export]
     public TankWeaponTuning Tuning { get; set; } = null!;
 
@@ -118,7 +119,8 @@ public partial class TankWeapon : Node
         _shots.Add(slot, projectile);
         _cooldownRemainingSeconds = Mathf.Max(0.0f, Tuning.FireCooldownSeconds);
 
-        Node projectileParent = GetTree().CurrentScene ?? GetTree().Root;
+        // An embedded server must keep physical shells in its own viewport/world.
+        Node projectileParent = ProjectileParent ?? GetTree().CurrentScene ?? GetTree().Root;
         projectileParent.AddChild(projectile);
         ProjectileCreated?.Invoke(projectile);
         projectile.Launch(

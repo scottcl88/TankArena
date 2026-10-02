@@ -21,7 +21,9 @@ Local Git preparation has begun. See [CONTRIBUTING.md](CONTRIBUTING.md), [AI_ASS
 - target framework `net10.0`
 - C# `12.0`
 
-Open `project.godot` with the matching Godot .NET editor. The main scene is `scenes/bootstrap.tscn`.
+Open `project.godot` with the matching Godot .NET editor. The main scene is `scenes/main_menu.tscn`.
+
+The title menu offers **Play Solo**, **Host a Match**, **Join a Match**, **Controls**, and **Quit**. Solo starts the accepted practice arena. Host starts an authoritative match and joins you in the same window, with a filler bot until another human joins. Choose a map and port; local-network access is enabled by default, or uncheck it for this computer only. Join accepts an address/port or an explicitly saved address. Press Escape during play, then **Return to menu** to leave; returning from a hosted match also stops its server. Other players still need their own clients. Windows packaging and settings remain later M9 work; launching from source still uses the pinned editor/runtime.
 
 ## Current state
 

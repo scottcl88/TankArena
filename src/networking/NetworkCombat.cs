@@ -54,6 +54,7 @@ public partial class NetworkCombat : Node
         _revisions[peer] = 0;
         var damage = tank.GetNode<TankDamageReceiver>("DamageReceiver");
         var weapon = tank.GetNode<TankWeapon>("Weapon");
+        weapon.ProjectileParent = _roster;
         damage.IsAuthoritative = _session.IsServer;
         weapon.SetFiringEnabled(_session.IsServer && MatchActive);
         if (!_session.IsServer) return;

@@ -19,7 +19,7 @@ The early roadmap is a sequence of risk-reduction experiments rather than a prom
 | M6 — Distinctive Identity / Early Content | **Owner-playtest accepted at prototype quality** | The owner accepted the revised ground/perimeter and completely fixed periodic-firing targets after accepting the mixed surfaces and three layouts. Fresh-player identity evidence remains deferred; synchronized multiplayer maps belong to M7. |
 | M7 — Community Server Foundation | **Local feature slices owner accepted; integration checkpoint passes** | Saved dedicated-server settings and a check/start workflow; server-selected maps are accepted; round-boundary rotation is accepted; local terminal controls are accepted; saved server addresses are implemented; saved-address workflow is owner accepted; real cross-machine/group validation remains open. |
 | M8 — Repository and Contribution Readiness | **Foundation checkpoint complete** | Private backup, contributor guidance, clean-checkout validation, and pinned Windows CI are verified. PR/main source guardrails, change-aware tests, analyzers and dependency audits pass hosted main validation; optional cleanup remains maintenance. Public visibility waits for M10 and owner license choice. |
-| M9 — Standalone Desktop Experience | **Planned** | One GUI application for solo, host-and-play, and join; no scripts/second local instance for normal play. Package and verify that flow without development tools. |
+| M9 — Standalone Desktop Experience | **First GUI slice implemented; owner review pending** | Normal Solo/Host/Join menu and same-instance hosting pass local validation. Windows package, settings/onboarding and clean-profile validation remain open. |
 | M10 — Security, Licensing, and Release Review | **Planned; begin early** | Review network and distribution risks, provenance, license, name, notices, and disclosure before public source, downloads, or servers. |
 | M11 — Limited Marketing and Audience Test | **Planned** | Share a player-ready build and accessible match through a small, low-cost, opt-in test; gather feedback before broader promotion. |
 | M12 — Creator Platform | **Later** | Creator tools follow validated maps and rules. |
@@ -32,7 +32,7 @@ The accepted M3 practice baseline uses the original 64×64 arena, 1920×1080 win
 
 ## Next work sequence — updated 2026-10-02
 
-Local baseline `8e04a82` is committed. M7's five local feature slices are owner accepted and integrated checks pass. Continue M8 while retaining the deferred cross-machine/group gate.
+Local baseline `8e04a82` is committed. M7's five local feature slices are owner accepted and integrated checks pass. M8 foundation is complete; continue M9 while retaining the deferred cross-machine/group gate.
 
 1. **Clean-checkout validation (M8): passed.** Baseline `8e04a82` rebuilt/imported/ran from tracked source without inherited generated files; gameplay, connection, graphical settings and saved-address join probes pass. Uses the installed pinned tools and machine-wide package cache, not a fresh Windows installation.
 2. **Private backup (M8): pushed and verified.** The owner supplied `scottcl88/TankArena`; GitHub reports private visibility and the initially empty remote. Reviewed source/history are pushed; main commit equality and private visibility are verified.
@@ -41,7 +41,7 @@ Local baseline `8e04a82` is committed. M7's five local feature slices are owner 
 5. **Complete real multiplayer evidence when testers are available (M7/M5).** Test separate-machine reachability, join/rejoin, bot handoff, a full rotating match, operator removal, and sustained play; then run the small-group playtest. This gate remains open during M8/M9 work.
 6. **Complete release review before public sharing (M10).** Obtain owner source-license/public-name decisions and finish provenance/notices, network/security/privacy review, and disclosure/release documentation. M11 outreach follows applicable M7, M9, and M10 gates.
 
-**Immediate next slice:** M9 unified Solo/Host/Join GUI from the normal main scene, followed by private packaged-build validation. M12–M14 remain deferred; broader moderation/discovery needs evidence from actual hosting.
+**Immediate next slice:** Owner playtest of the implemented unified Solo/Host/Join GUI, followed by private Windows packaged-build validation. M12–M14 remain deferred; broader moderation/discovery needs evidence from actual hosting.
 
 Owner-requested lighting priority, 2026-09-27: overhaul arena readability before the next multiplayer issue. The previous environment requested sky ambient light without defining a sky, leaving shaded faces black. A reusable daylight environment now supplies explicit color ambient, a procedural sky/reflections, gentler key shadows, and an opposing unshadowed fill. Ground and perimeter materials were adjusted for readability. Graphical multi-view review and startup/resize validation pass; the owner has now accepted the lighting playtest. M3's previous gameplay acceptance remains recorded; M4 player join/spawn stays the next networking step after this visual review.
 
@@ -325,7 +325,7 @@ Include useful compiler/analyzer, workflow/configuration, dependency/provenance 
 
 ## M9 — Standalone Desktop Experience
 
-**Status:** Planned.
+**Status:** Unified menu and same-instance host-and-play implemented and locally validated; owner review pending. Packaging, settings/onboarding and clean-profile validation remain open.
 
 **Goal:** Let a new Windows player launch the game and reach a useful match without the Godot editor, .NET SDK, scripts, or setup knowledge.
 

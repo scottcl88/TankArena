@@ -350,3 +350,7 @@ At the first real checkpoint, put the game in front of people without explaining
 - Does social banter emerge?
 
 Do not build platform complexity to compensate for combat that is not yet fun.
+
+## M9 normal player flow
+
+Launch into the title menu. Play Solo immediately loads the accepted practice arena. Host a Match selects a shipped map/port and starts playing in the same window; one bot fills the match until a second human joins. Join a Match uses an address/port or saved address. Escape releases the mouse and exposes Return to menu; leaving a hosted match also shuts it down. Controls and Quit are available on the title. Persistent settings, packaged distribution and further onboarding remain later M9 work. Practice navigation/jump-dodge and the simpler server bot remain distinct; this slice changes entry/lifecycle rather than accepted combat tuning.

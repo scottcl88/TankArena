@@ -47,7 +47,10 @@ public partial class TankAimController : Node3D
             GetViewport().SetInputAsHandled();
             return;
         }
+    }
 
+    public override void _UnhandledInput(InputEvent @event)
+    {
         if (@event is InputEventMouseButton mouseButton
             && mouseButton.ButtonIndex == MouseButton.Left
             && mouseButton.Pressed
