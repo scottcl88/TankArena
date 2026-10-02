@@ -419,3 +419,11 @@ Support only `help`, `status`, and `kick <connected-human-id>` on dedicated serv
 **Status:** Implemented and locally validated on 2026-10-02 after owner acceptance of operator controls; owner saved-address workflow accepted on 2026-10-02 with “Looks good, accepted. Continue.”
 
 Add Save address, a saved-address dropdown, and Remove saved to the existing graphical join menu. Keep at most eight normalized IPv4/ASCII hostname-plus-port entries in bounded version-1 local JSON. Selecting an entry fills the fields without connecting; Join remains explicit. Save no player identity/password and initiate no DNS lookup, ping, discovery, or directory service while managing entries. Preserve invalid files and prior data on failed writes; use atomic replacement and keep manual joining available. The list is user-local, CLI/headless joins do not populate it, and concurrent clients use last successful explicit save. Keep protocol 14, all gameplay/server tuning, and the actual cross-machine/group gate unchanged. This slice is not the M9 full settings/onboarding milestone or a public server browser.
+
+## D-059 — Unified player GUI and broader PR/main validation
+
+**Status:** Owner-directed planning update on 2026-10-02; implementation pending.
+
+M8 follow-up includes meaningful tests and review checks on PRs/main where supported, with change-appropriate or manual heavier probes rather than full validation on every edit. Automated review supplements human judgment and must be configured/verified before claiming coverage. No new service or dependency is selected.
+
+M9 combines solo and multiplayer into one application and normal GUI launch: Play Solo, Host a Match and Join a Match. Hosting and playing use the same instance; normal play requires no script, separate server launch or second local window. Dedicated server/test tooling remains advanced. Share lifecycle/UI/components while preserving accepted behavior and authority until deliberate changes are validated. Implement unified GUI entry before private packaged-flow validation. Other players still run clients; cross-machine/group and public-release gates remain open.

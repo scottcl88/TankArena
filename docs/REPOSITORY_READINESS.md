@@ -22,6 +22,8 @@ The initial remote had no branches. All initial history and 295 tracked files we
 
 ## CI checkpoint and remaining maintenance
 
+Owner follow-up: expand PR/main tests and review checks with change-appropriate coverage; full runs need not follow every edit. The foundation is verified, but this broader M8 coverage remains pending. See CI.md and ROADMAP.md.
+
 - Pinned Windows CI is implemented and its first GitHub-hosted run passed; see [CI.md](CI.md) for scope, provenance pins, and run evidence. The M8 foundation checkpoint (private backup, contribution guidance, clean source validation, automated build/tests) is complete.
 - Make any stale-instruction/dead-code cleanup separately, preserving accepted gameplay.
 
