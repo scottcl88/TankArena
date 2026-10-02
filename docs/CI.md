@@ -17,4 +17,4 @@ No action implementation was copied into TankArena. These references do not sele
 
 ## Validation state
 
-The first GitHub-hosted run is pending. Record the actual run URL and outcome before marking this CI checkpoint verified.
+The first hosted run passed on 2026-10-02 for commit `996a818`: https://github.com/scottcl88/TankArena/actions/runs/37042543444. The Windows pinned build job completed in 54 seconds with every SDK/restore/build/test/relay step passing. The same Release commands also passed locally with zero build warnings/errors. No C# or gameplay changes were required. This verifies the recorded runner/toolchain sample, not future external availability or the local graphical/network gates.

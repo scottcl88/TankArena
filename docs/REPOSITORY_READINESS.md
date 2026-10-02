@@ -20,9 +20,9 @@ A separate local Git clone of `8e04a82` started without `.godot` or test build o
 
 The initial remote had no branches. All initial history and 295 tracked files were rechecked for common credential/personal-path patterns and excluded output before upload. No new external source, asset, dependency, license choice or gameplay tuning is introduced. Post-push GitHub API and Git checks confirm private visibility, default branch main, and remote/local commit equality. Baseline plus evidence were uploaded at `658b9ea`; a following documentation commit records successful verification. The ignored validation clone is retained locally as test evidence, not uploaded.
 
-## Remaining M8 work
+## CI checkpoint and remaining maintenance
 
-- Add CI after the clean setup and pinned runner environment are verified.
+- Pinned Windows CI is implemented and its first GitHub-hosted run passed; see [CI.md](CI.md) for scope, provenance pins, and run evidence. The M8 foundation checkpoint (private backup, contribution guidance, clean source validation, automated build/tests) is complete.
 - Make any stale-instruction/dead-code cleanup separately, preserving accepted gameplay.
 
 M7 hosting, rotation, operator, and saved-address checks pass locally. Actual separate-machine and small-group play remain unverified. License, public name, security/disclosure and release review remain M10 decisions; there is no public-release claim.
