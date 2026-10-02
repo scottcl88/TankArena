@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TankMovementTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/movement/TankMovementTuning.cs" id="1_tuning"]
+
+[resource]
+script = ExtResource("1_tuning")
+MaxForwardSpeed = 14.0
+MaxReverseSpeed = 9.0
+Acceleration = 20.0
+GroundDeceleration = 24.0
+TurnSpeedDegrees = 120.0
+JumpVelocity = 9.0
+Gravity = 24.0

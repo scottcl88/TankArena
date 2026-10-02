@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TankLifecycleTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/combat/TankLifecycleTuning.cs" id="1_lifecycle_tuning"]
+
+[resource]
+script = ExtResource("1_lifecycle_tuning")
+RespawnDelaySeconds = 2.0
+DestructionFlashSeconds = 0.25
+SpawnProtectionSeconds = 2.0
+OutOfBoundsMinimumWorldY = -10.0
+OutOfBoundsMaximumSpawnDistance = 100.0

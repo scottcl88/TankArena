@@ -1,0 +1,94 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/movement/TankMotor.cs" id="1_tank_motor"]
+[ext_resource type="Resource" path="res://config/tank_movement_default.tres" id="2_movement_tuning"]
+[ext_resource type="Script" path="res://src/gameplay/bots/BotController.cs" id="3_bot_controller"]
+[ext_resource type="Resource" path="res://config/bot_default.tres" id="4_bot_tuning"]
+[ext_resource type="Script" path="res://src/gameplay/weapons/TankWeapon.cs" id="5_tank_weapon"]
+[ext_resource type="Resource" path="res://config/bot_weapon_default.tres" id="6_weapon_tuning"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/standard_projectile.tscn" id="7_projectile"]
+[ext_resource type="Script" path="res://src/gameplay/combat/TankDamageReceiver.cs" id="8_damage_receiver"]
+[ext_resource type="Resource" path="res://config/tank_lifecycle_default.tres" id="9_lifecycle_tuning"]
+[ext_resource type="Script" path="res://src/gameplay/bots/BotTankLifecycle.cs" id="10_bot_lifecycle"]
+[ext_resource type="Script" path="res://src/presentation/TankExteriorVisual.cs" id="11_tank_exterior"]
+
+[sub_resource type="BoxShape3D" id="Shape_tank"]
+size = Vector3(2.2, 1.35, 3.1)
+
+[sub_resource type="StandardMaterial3D" id="Material_flash"]
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(1, 0.48, 0.06, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_flash"]
+material = SubResource("Material_flash")
+radius = 1.1
+height = 2.2
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Material_spawn_protection"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.12, 0.88, 1, 0.22)
+
+[node name="PrototypeBotTank" type="CharacterBody3D" groups=["radar_targets"]]
+metadata/radar_color = Color(0.91, 0.22, 0.34, 1)
+collision_layer = 1
+collision_mask = 1
+floor_constant_speed = true
+floor_snap_length = 0.3
+safe_margin = 0.05
+script = ExtResource("1_tank_motor")
+Tuning = ExtResource("2_movement_tuning")
+IntentSourcePath = NodePath("BotController")
+
+[node name="BotController" type="Node" parent="."]
+process_physics_priority = -100
+script = ExtResource("3_bot_controller")
+Tuning = ExtResource("4_bot_tuning")
+
+[node name="Weapon" type="Node" parent="."]
+script = ExtResource("5_tank_weapon")
+Tuning = ExtResource("6_weapon_tuning")
+ProjectileScene = ExtResource("7_projectile")
+IntentSourcePath = NodePath("../BotController")
+
+[node name="DamageReceiver" type="Node" parent="."]
+script = ExtResource("8_damage_receiver")
+Tuning = ExtResource("9_lifecycle_tuning")
+
+[node name="Lifecycle" type="Node" parent="."]
+script = ExtResource("10_bot_lifecycle")
+
+[node name="SightRay" type="RayCast3D" parent="."]
+position = Vector3(0, 1, 0)
+target_position = Vector3(0, 0, -1)
+enabled = false
+collision_mask = 1
+exclude_parent = true
+collide_with_areas = false
+collide_with_bodies = true
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.675, 0)
+shape = SubResource("Shape_tank")
+
+[node name="Visuals" type="Node3D" parent="."]
+script = ExtResource("11_tank_exterior")
+IdentityColor = Color(0.91, 0.22, 0.34, 1)
+
+[node name="Muzzle" type="Node3D" parent="."]
+position = Vector3(0, 1.03, -2.35)
+
+[node name="DestructionFlash" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.75, 0)
+visible = false
+mesh = SubResource("Mesh_flash")
+
+[node name="SpawnProtectionVisual" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.75, 0)
+scale = Vector3(1.25, 1.25, 1.25)
+visible = false
+material_override = SubResource("Material_spawn_protection")
+mesh = SubResource("Mesh_flash")

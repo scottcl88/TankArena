@@ -1,0 +1,31 @@
+# Godot-generated import and editor state.
+.godot/
+
+# .NET build output.
+bin/
+obj/
+
+# Local IDE state.
+.idea/
+.vs/
+.vscode/
+
+# OS-generated files.
+.DS_Store
+Thumbs.db
+
+# Operator-specific addresses and match settings.
+config/server.local.json
+config/*.local.json
+
+# Local credentials and packaged output; keep reviewed examples in source.
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+export_credentials.cfg
+exports/
+dist/
+*.log

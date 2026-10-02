@@ -1,0 +1,194 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/weapons/RicochetSurface.cs" id="1_reflect"]
+
+[sub_resource type="StandardMaterial3D" id="Material_climb"]
+albedo_color = Color(0.58, 0.55, 0.47, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Material_jump"]
+albedo_color = Color(0.55, 0.48, 0.42, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Material_cover"]
+albedo_color = Color(0.35, 0.42, 0.47, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Material_reflect"]
+albedo_color = Color(0.29, 0.58, 0.62, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="Mesh_RaisedPlatform"]
+material = SubResource("Material_climb")
+size = Vector3(8, 0.5, 10)
+
+[sub_resource type="BoxShape3D" id="Shape_RaisedPlatform"]
+size = Vector3(8, 0.5, 10)
+
+[sub_resource type="BoxMesh" id="Mesh_SouthRamp"]
+material = SubResource("Material_climb")
+size = Vector3(6, 0.4, 10)
+
+[sub_resource type="BoxShape3D" id="Shape_SouthRamp"]
+size = Vector3(6, 0.4, 10)
+
+[sub_resource type="BoxMesh" id="Mesh_NorthRamp"]
+material = SubResource("Material_climb")
+size = Vector3(6, 0.4, 10)
+
+[sub_resource type="BoxShape3D" id="Shape_NorthRamp"]
+size = Vector3(6, 0.4, 10)
+
+[sub_resource type="BoxMesh" id="Mesh_LowJumpPad"]
+material = SubResource("Material_jump")
+size = Vector3(4, 0.9, 4)
+
+[sub_resource type="BoxShape3D" id="Shape_LowJumpPad"]
+size = Vector3(4, 0.9, 4)
+
+[sub_resource type="BoxMesh" id="Mesh_HighJumpPad"]
+material = SubResource("Material_jump")
+size = Vector3(4, 1.3, 4)
+
+[sub_resource type="BoxShape3D" id="Shape_HighJumpPad"]
+size = Vector3(4, 1.3, 4)
+
+[sub_resource type="BoxMesh" id="Mesh_NorthCover"]
+material = SubResource("Material_cover")
+size = Vector3(4, 3, 6)
+
+[sub_resource type="BoxShape3D" id="Shape_NorthCover"]
+size = Vector3(4, 3, 6)
+
+[sub_resource type="BoxMesh" id="Mesh_EastCover"]
+material = SubResource("Material_cover")
+size = Vector3(5, 2.5, 6)
+
+[sub_resource type="BoxShape3D" id="Shape_EastCover"]
+size = Vector3(5, 2.5, 6)
+
+[sub_resource type="BoxMesh" id="Mesh_NorthRicochet"]
+material = SubResource("Material_reflect")
+size = Vector3(8, 3, 0.5)
+
+[sub_resource type="BoxShape3D" id="Shape_NorthRicochet"]
+size = Vector3(8, 3, 0.5)
+
+[sub_resource type="BoxMesh" id="Mesh_SouthRicochet"]
+material = SubResource("Material_reflect")
+size = Vector3(8, 3, 0.5)
+
+[sub_resource type="BoxShape3D" id="Shape_SouthRicochet"]
+size = Vector3(8, 3, 0.5)
+
+[node name="M0ObstacleCourse" type="Node3D"]
+
+[node name="RaisedPlatform" type="StaticBody3D" parent="." groups=["radar_geometry"]]
+position = Vector3(-19, 1.75, -10)
+rotation_degrees = Vector3(0, 0, 0)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="RaisedPlatform"]
+mesh = SubResource("Mesh_RaisedPlatform")
+
+[node name="Collision" type="CollisionShape3D" parent="RaisedPlatform"]
+shape = SubResource("Shape_RaisedPlatform")
+
+[node name="SouthRamp" type="StaticBody3D" parent="." groups=["radar_geometry"]]
+position = Vector3(-19, 0.8, -0.1)
+rotation_degrees = Vector3(11, 0, 0)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="SouthRamp"]
+mesh = SubResource("Mesh_SouthRamp")
+
+[node name="Collision" type="CollisionShape3D" parent="SouthRamp"]
+shape = SubResource("Shape_SouthRamp")
+
+[node name="NorthRamp" type="StaticBody3D" parent="." groups=["radar_geometry"]]
+position = Vector3(-19, 0.8, -19.9)
+rotation_degrees = Vector3(-11, 0, 0)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="NorthRamp"]
+mesh = SubResource("Mesh_NorthRamp")
+
+[node name="Collision" type="CollisionShape3D" parent="NorthRamp"]
+shape = SubResource("Shape_NorthRamp")
+
+[node name="LowJumpPad" type="StaticBody3D" parent="." groups=["radar_geometry"]]
+position = Vector3(9, 0.45, 18)
+rotation_degrees = Vector3(0, 0, 0)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="LowJumpPad"]
+mesh = SubResource("Mesh_LowJumpPad")
+
+[node name="Collision" type="CollisionShape3D" parent="LowJumpPad"]
+shape = SubResource("Shape_LowJumpPad")
+
+[node name="HighJumpPad" type="StaticBody3D" parent="." groups=["radar_geometry"]]
+position = Vector3(15, 0.65, 20)
+rotation_degrees = Vector3(0, 0, 0)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="HighJumpPad"]
+mesh = SubResource("Mesh_HighJumpPad")
+
+[node name="Collision" type="CollisionShape3D" parent="HighJumpPad"]
+shape = SubResource("Shape_HighJumpPad")
+
+[node name="NorthCover" type="StaticBody3D" parent="." groups=["radar_geometry"]]
+position = Vector3(-5, 1.5, -20)
+rotation_degrees = Vector3(0, 0, 0)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="NorthCover"]
+mesh = SubResource("Mesh_NorthCover")
+
+[node name="Collision" type="CollisionShape3D" parent="NorthCover"]
+shape = SubResource("Shape_NorthCover")
+
+[node name="EastCover" type="StaticBody3D" parent="." groups=["radar_geometry"]]
+position = Vector3(18, 1.25, -7)
+rotation_degrees = Vector3(0, 0, 0)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="EastCover"]
+mesh = SubResource("Mesh_EastCover")
+
+[node name="Collision" type="CollisionShape3D" parent="EastCover"]
+shape = SubResource("Shape_EastCover")
+
+[node name="NorthRicochet" type="StaticBody3D" parent="." groups=["radar_geometry"]]
+position = Vector3(9, 1.5, -17)
+rotation_degrees = Vector3(0, 25, 0)
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_reflect")
+
+[node name="Mesh" type="MeshInstance3D" parent="NorthRicochet"]
+mesh = SubResource("Mesh_NorthRicochet")
+
+[node name="Collision" type="CollisionShape3D" parent="NorthRicochet"]
+shape = SubResource("Shape_NorthRicochet")
+
+[node name="SouthRicochet" type="StaticBody3D" parent="." groups=["radar_geometry"]]
+position = Vector3(-11, 1.5, 16)
+rotation_degrees = Vector3(0, -30, 0)
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_reflect")
+
+[node name="Mesh" type="MeshInstance3D" parent="SouthRicochet"]
+mesh = SubResource("Mesh_SouthRicochet")
+
+[node name="Collision" type="CollisionShape3D" parent="SouthRicochet"]
+shape = SubResource("Shape_SouthRicochet")

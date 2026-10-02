@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/arena/m6_switchback.tscn" id="1"]
+
+[node name="Switchback" instance=ExtResource("1")]
+
+[node name="EastSpawn" type="Marker3D" parent="." groups=["multiplayer_spawn_override"]]
+position = Vector3(27, 0.05, 0)
+rotation_degrees = Vector3(0, 90, 0)

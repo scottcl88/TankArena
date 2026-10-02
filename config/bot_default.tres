@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="BotControllerTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/bots/BotControllerTuning.cs" id="1_bot_tuning"]
+
+[resource]
+script = ExtResource("1_bot_tuning")
+FullTurnErrorDegrees = 30.0
+FireToleranceDegrees = 2.0
+RetreatDistance = 12.0
+ApproachDistance = 20.0
+ApproachThrottle = 0.45
+RetreatThrottle = 0.55
+StuckMinimumProgress = 0.25
+StuckDetectionSeconds = 1.0
+RecoveryDurationSeconds = 0.75
+RecoveryThrottle = 0.55
+SightRange = 28.0
+FieldOfViewDegrees = 140.0
+ReactionSeconds = 0.9
+ObservationIntervalSeconds = 0.45
+MemorySeconds = 1.8
+AimErrorDegrees = 6.0
+AimSeed = 37
+PatrolThrottle = 0.4
+PatrolArrivalDistance = 3.0
+PatrolLegSeconds = 18.0
+RouteRefreshSeconds = 0.65
+WaypointArrivalDistance = 1.1
+RouteGoalChangeDistance = 2.5
+DriveHeadingLimitDegrees = 65.0
+DodgeSightRange = 22.0
+DodgeFieldOfViewDegrees = 220.0
+DodgeHorizonSeconds = 0.8
+DodgeReactionSeconds = 0.18
+DodgeCooldownSeconds = 1.25
+DodgeJumpWindowSeconds = 0.45
+DodgeNoticeChance = 0.8
+DodgeSeed = 91
+DodgeThreatRadius = 2.2
+DodgeThreatHalfHeight = 0.85

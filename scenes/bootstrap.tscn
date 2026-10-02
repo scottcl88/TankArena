@@ -1,0 +1,463 @@
+[gd_scene load_steps=47 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/input/TankInputReader.cs" id="1_input_reader"]
+[ext_resource type="Script" path="res://src/gameplay/movement/TankMotor.cs" id="2_tank_motor"]
+[ext_resource type="Resource" path="res://config/tank_movement_default.tres" id="3_movement_tuning"]
+[ext_resource type="Script" path="res://src/gameplay/aim/TankAimController.cs" id="4_aim_controller"]
+[ext_resource type="Resource" path="res://config/tank_aim_default.tres" id="5_aim_tuning"]
+[ext_resource type="PackedScene" path="res://scenes/arena/m0_obstacle_course.tscn" id="6_m0_course"]
+[ext_resource type="Script" path="res://src/presentation/debug/TankMovementDebugOverlay.cs" id="7_debug_overlay"]
+[ext_resource type="Script" path="res://src/gameplay/weapons/TankWeapon.cs" id="8_tank_weapon"]
+[ext_resource type="Resource" path="res://config/tank_weapon_default.tres" id="9_weapon_tuning"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/standard_projectile.tscn" id="10_projectile"]
+[ext_resource type="PackedScene" path="res://scenes/tanks/prototype_target_tank.tscn" id="11_target_tank"]
+[ext_resource type="Resource" path="res://config/tank_lifecycle_default.tres" id="12_lifecycle_tuning"]
+[ext_resource type="Script" path="res://src/gameplay/combat/TankDamageReceiver.cs" id="13_damage_receiver"]
+[ext_resource type="Script" path="res://src/gameplay/combat/PlayerTankLifecycle.cs" id="14_player_lifecycle"]
+[ext_resource type="Script" path="res://src/presentation/radar/ArenaRadar.cs" id="15_arena_radar"]
+[ext_resource type="Resource" path="res://config/radar_default.tres" id="16_radar_tuning"]
+[ext_resource type="Script" path="res://src/gameplay/weapons/RicochetSurface.cs" id="17_ricochet_surface"]
+[ext_resource type="PackedScene" path="res://scenes/tanks/prototype_bot_tank.tscn" id="18_bot_tank"]
+
+[ext_resource type="Script" path="res://src/gameplay/combat/ArenaSpawnSelector.cs" id="19_spawn_selector"]
+[ext_resource type="Script" path="res://src/presentation/WeaponStatusHud.cs" id="20_weapon_hud"]
+
+[ext_resource type="Script" path="res://src/gameplay/bots/ArenaNavigation.cs" id="21_navigation"]
+
+[ext_resource type="Environment" path="res://config/arena_environment.tres" id="22_environment"]
+[ext_resource type="Script" path="res://src/presentation/FixedForwardAimMarker.cs" id="23_aim_marker"]
+[ext_resource type="Script" path="res://src/presentation/PracticeCombatFeedback.cs" id="24_practice_feedback"]
+[ext_resource type="Script" path="res://src/gameplay/weapons/PhaseRicochetPanel.cs" id="25_phase_panel"]
+[ext_resource type="Script" path="res://src/gameplay/weapons/FixedShotPanel.cs" id="26_fixed_panel"]
+[ext_resource type="Script" path="res://src/presentation/PracticeSurfaceComparison.cs" id="27_surface_comparison"]
+[ext_resource type="Script" path="res://src/presentation/TankExteriorVisual.cs" id="28_tank_exterior"]
+[ext_resource type="Script" path="res://src/presentation/PracticeMapSelector.cs" id="29_map_selector"]
+[ext_resource type="Shader" path="res://config/arena_surface.gdshader" id="30_arena_surface"]
+
+[sub_resource type="ShaderMaterial" id="Material_ground"]
+shader = ExtResource("30_arena_surface")
+shader_parameter/base_color = Color(0.26, 0.31, 0.35, 1)
+shader_parameter/panel_size = Vector2(8, 8)
+shader_parameter/joint_width = 0.055
+shader_parameter/joint_strength = 0.0
+shader_parameter/color_variation = 0.0
+shader_parameter/texture_strength = 0.22
+shader_parameter/wall_mode = false
+
+[sub_resource type="BoxMesh" id="Mesh_ground"]
+material = SubResource("Material_ground")
+size = Vector3(64, 0.5, 64)
+
+[sub_resource type="BoxShape3D" id="Shape_ground"]
+size = Vector3(64, 0.5, 64)
+
+[sub_resource type="ShaderMaterial" id="Material_boundary"]
+shader = ExtResource("30_arena_surface")
+shader_parameter/base_color = Color(0.26, 0.39, 0.45, 1)
+shader_parameter/panel_size = Vector2(8, 3.2)
+shader_parameter/joint_width = 0.045
+shader_parameter/joint_strength = 0.09
+shader_parameter/color_variation = 0.045
+shader_parameter/texture_strength = 0.12
+shader_parameter/wall_mode = true
+
+[sub_resource type="BoxMesh" id="Mesh_boundary_long"]
+material = SubResource("Material_boundary")
+size = Vector3(64, 3.2, 0.8)
+
+[sub_resource type="BoxShape3D" id="Shape_boundary_long"]
+size = Vector3(64, 3.2, 0.8)
+
+[sub_resource type="BoxMesh" id="Mesh_boundary_short"]
+material = SubResource("Material_boundary")
+size = Vector3(0.8, 3.2, 64)
+
+[sub_resource type="BoxShape3D" id="Shape_boundary_short"]
+size = Vector3(0.8, 3.2, 64)
+
+[sub_resource type="BoxShape3D" id="Shape_tank"]
+size = Vector3(2.2, 1.35, 3.1)
+
+[sub_resource type="StandardMaterial3D" id="Material_player_flash"]
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(1, 0.48, 0.06, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_player_flash"]
+material = SubResource("Material_player_flash")
+radius = 1.1
+height = 2.2
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Material_spawn_protection"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.12, 0.88, 1, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="Material_marker"]
+albedo_color = Color(1, 0.55, 0.13, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="Mesh_marker"]
+material = SubResource("Material_marker")
+size = Vector3(3.2, 2.4, 3.2)
+
+[sub_resource type="StyleBoxFlat" id="Style_debug_panel"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.035, 0.05, 0.075, 0.88)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Style_radar_panel"]
+bg_color = Color(0.02, 0.035, 0.055, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.25, 0.72, 0.82, 0.95)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Bootstrap" type="Node3D"]
+script = ExtResource("29_map_selector")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("22_environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-52, -32, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.8
+shadow_blur = 1.5
+directional_shadow_max_distance = 100.0
+
+[node name="SkyFill" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-35, 148, 0)
+light_color = Color(0.78, 0.87, 1, 1)
+light_energy = 0.3
+light_specular = 0.25
+shadow_enabled = false
+sky_mode = 2
+
+[node name="Arena" type="Node3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="Arena"]
+position = Vector3(0, -0.25, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Arena/Ground"]
+mesh = SubResource("Mesh_ground")
+
+[node name="Collision" type="CollisionShape3D" parent="Arena/Ground"]
+shape = SubResource("Shape_ground")
+
+[node name="NorthWall" type="StaticBody3D" parent="Arena" groups=["radar_geometry"]]
+position = Vector3(0, 1.6, -31.6)
+script = ExtResource("17_ricochet_surface")
+
+[node name="Mesh" type="MeshInstance3D" parent="Arena/NorthWall"]
+mesh = SubResource("Mesh_boundary_long")
+
+[node name="Collision" type="CollisionShape3D" parent="Arena/NorthWall"]
+shape = SubResource("Shape_boundary_long")
+
+[node name="SouthWall" type="StaticBody3D" parent="Arena" groups=["radar_geometry"]]
+position = Vector3(0, 1.6, 31.6)
+script = ExtResource("17_ricochet_surface")
+
+[node name="Mesh" type="MeshInstance3D" parent="Arena/SouthWall"]
+mesh = SubResource("Mesh_boundary_long")
+
+[node name="Collision" type="CollisionShape3D" parent="Arena/SouthWall"]
+shape = SubResource("Shape_boundary_long")
+
+[node name="WestWall" type="StaticBody3D" parent="Arena" groups=["radar_geometry"]]
+position = Vector3(-31.6, 1.6, 0)
+script = ExtResource("17_ricochet_surface")
+
+[node name="Mesh" type="MeshInstance3D" parent="Arena/WestWall"]
+mesh = SubResource("Mesh_boundary_short")
+
+[node name="Collision" type="CollisionShape3D" parent="Arena/WestWall"]
+shape = SubResource("Shape_boundary_short")
+
+[node name="EastWall" type="StaticBody3D" parent="Arena" groups=["radar_geometry"]]
+position = Vector3(31.6, 1.6, 0)
+script = ExtResource("17_ricochet_surface")
+
+[node name="Mesh" type="MeshInstance3D" parent="Arena/EastWall"]
+mesh = SubResource("Mesh_boundary_short")
+
+[node name="Collision" type="CollisionShape3D" parent="Arena/EastWall"]
+shape = SubResource("Shape_boundary_short")
+
+[node name="TestMarker" type="Node3D" parent="Arena"]
+position = Vector3(-27, 1.2, -26)
+
+[node name="Mesh" type="MeshInstance3D" parent="Arena/TestMarker"]
+mesh = SubResource("Mesh_marker")
+
+[node name="M0ObstacleCourse" parent="Arena" instance=ExtResource("6_m0_course")]
+
+[node name="PhasePanel" type="StaticBody3D" parent="Arena" groups=["radar_geometry"]]
+position = Vector3(15, 1.5, 0)
+rotation_degrees = Vector3(0, 90, 0)
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("25_phase_panel")
+
+[node name="FixedBankPanel" type="StaticBody3D" parent="Arena" groups=["radar_geometry"]]
+position = Vector3(15, 1.5, -1.6)
+rotation_degrees = Vector3(0, 90, 0)
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("26_fixed_panel")
+
+[node name="FixedPassPanel" type="StaticBody3D" parent="Arena" groups=["radar_geometry"]]
+position = Vector3(15, 1.5, 1.6)
+rotation_degrees = Vector3(0, 90, 0)
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("26_fixed_panel")
+ProjectilesPassThrough = true
+
+[node name="WestBankPanel" type="StaticBody3D" parent="Arena" groups=["radar_geometry"]]
+position = Vector3(-11, 1.5, -1.6)
+rotation_degrees = Vector3(0, 90, 0)
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("26_fixed_panel")
+
+[node name="WestPassPanel" type="StaticBody3D" parent="Arena" groups=["radar_geometry"]]
+position = Vector3(-11, 1.5, 1.6)
+rotation_degrees = Vector3(0, 90, 0)
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("26_fixed_panel")
+ProjectilesPassThrough = true
+
+[node name="PlayerSpawn" type="Marker3D" parent="Arena" groups=["arena_spawn"]]
+position = Vector3(-5, 0.05, 26)
+
+[node name="RicochetTarget" parent="Arena" instance=ExtResource("11_target_tank")]
+position = Vector3(9, 0, -25)
+
+[node name="EastTarget" parent="Arena" instance=ExtResource("11_target_tank")]
+position = Vector3(23, 0, 21)
+rotation_degrees = Vector3(0, 135, 0)
+
+[node name="SouthTarget" parent="Arena" instance=ExtResource("11_target_tank")]
+position = Vector3(-25, 0, 18)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="PlayerTank" type="CharacterBody3D" parent="." groups=["radar_self"]]
+position = Vector3(-5, 0.05, 26)
+collision_layer = 1
+collision_mask = 1
+floor_constant_speed = true
+floor_snap_length = 0.3
+safe_margin = 0.05
+script = ExtResource("2_tank_motor")
+Tuning = ExtResource("3_movement_tuning")
+
+[node name="InputReader" type="Node" parent="PlayerTank"]
+process_physics_priority = -100
+script = ExtResource("1_input_reader")
+AimTuning = ExtResource("5_aim_tuning")
+
+[node name="Weapon" type="Node" parent="PlayerTank"]
+script = ExtResource("8_tank_weapon")
+Tuning = ExtResource("9_weapon_tuning")
+ProjectileScene = ExtResource("10_projectile")
+
+[node name="DamageReceiver" type="Node" parent="PlayerTank"]
+script = ExtResource("13_damage_receiver")
+Tuning = ExtResource("12_lifecycle_tuning")
+
+[node name="Lifecycle" type="Node" parent="PlayerTank"]
+script = ExtResource("14_player_lifecycle")
+
+[node name="Collision" type="CollisionShape3D" parent="PlayerTank"]
+position = Vector3(0, 0.675, 0)
+shape = SubResource("Shape_tank")
+
+[node name="Visuals" type="Node3D" parent="PlayerTank"]
+script = ExtResource("28_tank_exterior")
+HideFromOwnCamera = true
+
+[node name="Muzzle" type="Node3D" parent="PlayerTank"]
+position = Vector3(0, 1.03, -2.35)
+
+[node name="ViewController" type="Node3D" parent="PlayerTank"]
+position = Vector3(0, 0.95, 0)
+script = ExtResource("4_aim_controller")
+Tuning = ExtResource("5_aim_tuning")
+
+[node name="AimPitchPivot" type="Node3D" parent="PlayerTank/ViewController"]
+
+[node name="Camera" type="Camera3D" parent="PlayerTank/ViewController/AimPitchPivot"]
+position = Vector3(0, 0.46, -0.35)
+current = true
+cull_mask = 524287
+fov = 75.0
+near = 0.05
+
+[node name="DestructionFlash" type="MeshInstance3D" parent="PlayerTank"]
+position = Vector3(0, 0.75, 0)
+visible = false
+mesh = SubResource("Mesh_player_flash")
+
+[node name="SpawnProtectionVisual" type="MeshInstance3D" parent="PlayerTank"]
+position = Vector3(0, 0.75, 0)
+scale = Vector3(1.25, 1.25, 1.25)
+visible = false
+material_override = SubResource("Material_spawn_protection")
+mesh = SubResource("Mesh_player_flash")
+
+[node name="PracticeBot" parent="." instance=ExtResource("18_bot_tank")]
+position = Vector3(23, 0.05, -24)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="RadarOverlay" type="CanvasLayer" parent="."]
+layer = 9
+
+[node name="RadarHost" type="Control" parent="RadarOverlay"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 232.0
+offset_bottom = 232.0
+mouse_filter = 2
+clip_contents = true
+
+[node name="Panel" type="Panel" parent="RadarOverlay/RadarHost"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_radar_panel")
+
+[node name="ArenaRadar" type="Control" parent="RadarOverlay/RadarHost"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("15_arena_radar")
+PlayerTankPath = NodePath("../../../PlayerTank")
+Tuning = ExtResource("16_radar_tuning")
+
+[node name="Label" type="Label" parent="RadarOverlay/RadarHost"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 72.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.62, 0.91, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "RADAR"
+
+[node name="MovementDebug" type="CanvasLayer" parent="."]
+visible = false
+layer = 10
+script = ExtResource("7_debug_overlay")
+TankPath = NodePath("../PlayerTank")
+BotPath = NodePath("../PracticeBot")
+AimTuning = ExtResource("5_aim_tuning")
+WeaponTuning = ExtResource("9_weapon_tuning")
+LifecycleTuning = ExtResource("12_lifecycle_tuning")
+RadarTuning = ExtResource("16_radar_tuning")
+
+[node name="Panel" type="PanelContainer" parent="MovementDebug"]
+offset_left = 12.0
+offset_top = 244.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_debug_panel")
+
+[node name="Label" type="Label" parent="MovementDebug/Panel"]
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9, 0.96, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "PROTOTYPE MOVEMENT DEBUG  [F3]"
+
+[node name="SpawnSelector" type="Node" parent="Arena"]
+script = ExtResource("19_spawn_selector")
+PreferredOpponentDistance = 24.0
+CoverBonus = 12.0
+RepeatPenalty = 8.0
+ProjectileClearance = 8.0
+
+[node name="NorthEastSpawn" type="Marker3D" parent="Arena" groups=["arena_spawn"]]
+position = Vector3(23, 0.05, -24)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="NorthSpawn" type="Marker3D" parent="Arena" groups=["arena_spawn"]]
+position = Vector3(-5, 0.05, -27)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="WestSpawn" type="Marker3D" parent="Arena" groups=["arena_spawn"]]
+position = Vector3(-27, 0.05, 4)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="EastSpawn" type="Marker3D" parent="Arena" groups=["arena_spawn"]]
+position = Vector3(26, 0.05, 7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="SouthWestSpawn" type="Marker3D" parent="Arena" groups=["arena_spawn"]]
+position = Vector3(-21, 0.05, 26)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="NorthPatrol" type="Marker3D" parent="Arena" groups=["bot_patrol"]]
+position = Vector3(0, 0.05, -25)
+
+[node name="EastPatrol" type="Marker3D" parent="Arena" groups=["bot_patrol"]]
+position = Vector3(26, 0.05, 0)
+
+[node name="SouthPatrol" type="Marker3D" parent="Arena" groups=["bot_patrol"]]
+position = Vector3(0, 0.05, 25)
+
+[node name="WestPatrol" type="Marker3D" parent="Arena" groups=["bot_patrol"]]
+position = Vector3(-27, 0.05, 0)
+
+[node name="WeaponStatus" type="CanvasLayer" parent="."]
+layer = 9
+script = ExtResource("20_weapon_hud")
+
+[node name="AimMarker" type="Control" parent="WeaponStatus"]
+mouse_filter = 2
+script = ExtResource("23_aim_marker")
+ReferenceDistance = 24.0
+
+[node name="Navigation" type="Node3D" parent="Arena"]
+script = ExtResource("21_navigation")
+GridMinimum = Vector2(-28.5, -28.5)
+GridWidth = 39
+GridHeight = 39
+CellSize = 1.5
+TankClearanceRadius = 2.0
+EndpointSearchRadius = 4.5
+
+[node name="CombatFeedback" type="Node3D" parent="."]
+script = ExtResource("24_practice_feedback")
+
+[node name="SurfaceComparison" type="Node" parent="."]
+script = ExtResource("27_surface_comparison")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TankWeaponTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/weapons/TankWeaponTuning.cs" id="1_tuning"]
+
+[resource]
+script = ExtResource("1_tuning")
+ProjectileSpeed = 27.0
+ProjectileLifetimeSeconds = 2.8
+FireCooldownSeconds = 0.8
+MaxActiveProjectiles = 1
+MaxRicochets = -1

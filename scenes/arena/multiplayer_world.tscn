@@ -1,0 +1,193 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/arena/m0_obstacle_course.tscn" id="6_m0_course"]
+
+[ext_resource type="Script" path="res://src/gameplay/weapons/RicochetSurface.cs" id="17_ricochet_surface"]
+[ext_resource type="Script" path="res://src/gameplay/weapons/PhaseRicochetPanel.cs" id="23_phase_panel"]
+[ext_resource type="Script" path="res://src/gameplay/weapons/FixedShotPanel.cs" id="24_fixed_panel"]
+
+[ext_resource type="Environment" path="res://config/arena_environment.tres" id="22_environment"]
+[ext_resource type="Shader" path="res://config/arena_surface.gdshader" id="30_arena_surface"]
+
+[sub_resource type="ShaderMaterial" id="Material_ground"]
+shader = ExtResource("30_arena_surface")
+shader_parameter/base_color = Color(0.26, 0.31, 0.35, 1)
+shader_parameter/panel_size = Vector2(8, 8)
+shader_parameter/joint_width = 0.055
+shader_parameter/joint_strength = 0.0
+shader_parameter/color_variation = 0.0
+shader_parameter/texture_strength = 0.22
+shader_parameter/wall_mode = false
+
+[sub_resource type="BoxMesh" id="Mesh_ground"]
+material = SubResource("Material_ground")
+size = Vector3(64, 0.5, 64)
+
+[sub_resource type="BoxShape3D" id="Shape_ground"]
+size = Vector3(64, 0.5, 64)
+
+[sub_resource type="ShaderMaterial" id="Material_boundary"]
+shader = ExtResource("30_arena_surface")
+shader_parameter/base_color = Color(0.26, 0.39, 0.45, 1)
+shader_parameter/panel_size = Vector2(8, 3.2)
+shader_parameter/joint_width = 0.045
+shader_parameter/joint_strength = 0.09
+shader_parameter/color_variation = 0.045
+shader_parameter/texture_strength = 0.12
+shader_parameter/wall_mode = true
+
+[sub_resource type="BoxMesh" id="Mesh_boundary_long"]
+material = SubResource("Material_boundary")
+size = Vector3(64, 3.2, 0.8)
+
+[sub_resource type="BoxShape3D" id="Shape_boundary_long"]
+size = Vector3(64, 3.2, 0.8)
+
+[sub_resource type="BoxMesh" id="Mesh_boundary_short"]
+material = SubResource("Material_boundary")
+size = Vector3(0.8, 3.2, 64)
+
+[sub_resource type="BoxShape3D" id="Shape_boundary_short"]
+size = Vector3(0.8, 3.2, 64)
+
+[sub_resource type="StandardMaterial3D" id="Material_marker"]
+albedo_color = Color(1, 0.55, 0.13, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="Mesh_marker"]
+material = SubResource("Material_marker")
+size = Vector3(3.2, 2.4, 3.2)
+
+[node name="MultiplayerWorld" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("22_environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-52, -32, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.8
+shadow_blur = 1.5
+directional_shadow_max_distance = 100.0
+
+[node name="SkyFill" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-35, 148, 0)
+light_color = Color(0.78, 0.87, 1, 1)
+light_energy = 0.3
+light_specular = 0.25
+shadow_enabled = false
+sky_mode = 2
+
+[node name="Arena" type="Node3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="Arena"]
+position = Vector3(0, -0.25, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Arena/Ground"]
+mesh = SubResource("Mesh_ground")
+
+[node name="Collision" type="CollisionShape3D" parent="Arena/Ground"]
+shape = SubResource("Shape_ground")
+
+[node name="NorthWall" type="StaticBody3D" parent="Arena" groups=["radar_geometry"]]
+position = Vector3(0, 1.6, -31.6)
+script = ExtResource("17_ricochet_surface")
+
+[node name="Mesh" type="MeshInstance3D" parent="Arena/NorthWall"]
+mesh = SubResource("Mesh_boundary_long")
+
+[node name="Collision" type="CollisionShape3D" parent="Arena/NorthWall"]
+shape = SubResource("Shape_boundary_long")
+
+[node name="SouthWall" type="StaticBody3D" parent="Arena" groups=["radar_geometry"]]
+position = Vector3(0, 1.6, 31.6)
+script = ExtResource("17_ricochet_surface")
+
+[node name="Mesh" type="MeshInstance3D" parent="Arena/SouthWall"]
+mesh = SubResource("Mesh_boundary_long")
+
+[node name="Collision" type="CollisionShape3D" parent="Arena/SouthWall"]
+shape = SubResource("Shape_boundary_long")
+
+[node name="WestWall" type="StaticBody3D" parent="Arena" groups=["radar_geometry"]]
+position = Vector3(-31.6, 1.6, 0)
+script = ExtResource("17_ricochet_surface")
+
+[node name="Mesh" type="MeshInstance3D" parent="Arena/WestWall"]
+mesh = SubResource("Mesh_boundary_short")
+
+[node name="Collision" type="CollisionShape3D" parent="Arena/WestWall"]
+shape = SubResource("Shape_boundary_short")
+
+[node name="EastWall" type="StaticBody3D" parent="Arena" groups=["radar_geometry"]]
+position = Vector3(31.6, 1.6, 0)
+script = ExtResource("17_ricochet_surface")
+
+[node name="Mesh" type="MeshInstance3D" parent="Arena/EastWall"]
+mesh = SubResource("Mesh_boundary_short")
+
+[node name="Collision" type="CollisionShape3D" parent="Arena/EastWall"]
+shape = SubResource("Shape_boundary_short")
+
+[node name="TestMarker" type="Node3D" parent="Arena"]
+position = Vector3(-27, 1.2, -26)
+
+[node name="Mesh" type="MeshInstance3D" parent="Arena/TestMarker"]
+mesh = SubResource("Mesh_marker")
+
+[node name="M0ObstacleCourse" parent="Arena" instance=ExtResource("6_m0_course")]
+
+[node name="PhasePanel" type="StaticBody3D" parent="Arena" groups=["radar_geometry"]]
+position = Vector3(15, 1.5, 0)
+rotation_degrees = Vector3(0, 90, 0)
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("23_phase_panel")
+
+[node name="WestBankPanel" type="StaticBody3D" parent="Arena" groups=["radar_geometry"]]
+position = Vector3(-11, 1.5, -1.6)
+rotation_degrees = Vector3(0, 90, 0)
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("24_fixed_panel")
+
+[node name="WestPassPanel" type="StaticBody3D" parent="Arena" groups=["radar_geometry"]]
+position = Vector3(-11, 1.5, 1.6)
+rotation_degrees = Vector3(0, 90, 0)
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("24_fixed_panel")
+ProjectilesPassThrough = true
+
+[node name="PlayerSpawn" type="Marker3D" parent="Arena" groups=["arena_spawn"]]
+position = Vector3(-5, 0.05, 26)
+
+[node name="NorthEastSpawn" type="Marker3D" parent="Arena" groups=["arena_spawn"]]
+position = Vector3(23, 0.05, -24)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="NorthSpawn" type="Marker3D" parent="Arena" groups=["arena_spawn"]]
+position = Vector3(-5, 0.05, -27)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="WestSpawn" type="Marker3D" parent="Arena" groups=["arena_spawn"]]
+position = Vector3(-27, 0.05, 4)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="EastSpawn" type="Marker3D" parent="Arena" groups=["arena_spawn"]]
+position = Vector3(26, 0.05, 7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="SouthWestSpawn" type="Marker3D" parent="Arena" groups=["arena_spawn"]]
+position = Vector3(-21, 0.05, 26)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="NorthWestSpawn" type="Marker3D" parent="Arena" groups=["arena_spawn"]]
+position = Vector3(-26, 0.05, -24)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="SouthEastSpawn" type="Marker3D" parent="Arena" groups=["arena_spawn"]]
+position = Vector3(24, 0.05, 25)
+rotation_degrees = Vector3(0, 180, 0)
