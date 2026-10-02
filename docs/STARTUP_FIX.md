@@ -47,3 +47,7 @@ The installed engine's `--help` confirms support for D3D12. Official [Godot 4.7 
 ## Applied-project verification
 
 The selected files were applied to the original TankArena project after backing up existing affected files. Running the Windows PowerShell launcher with -SmokeTest in that original folder passed again: clean build, D3D12 selection, all 12 size changes, all three maximize/minimize/restore cycles, STARTUP_RESIZE_PASS, and process exit 0. Existing owner editor/game processes were left untouched.
+
+## M9 resizing recheck — 2026-10-02
+
+The native startup window is now 1280×720; the fixed render viewport remains 1600×900. This keeps the borders reachable on typical 1080p desktops rather than opening a client area as large as the whole screen. Resize/maximize and Mobile/D3D12 stay enabled. Test-HostStability.ps1 covers title resizing/maximize/restore and hosted-match resizing; Play-TankArena.ps1 -SmokeTest still covers practice window cycles. Native programmatic resizing passes, but the exact owner-reported failure and a manual border drag are not reproduced by these probes. If running embedded in Godot, test the separate native game window as well; the editor's embedding wrapper has its own window behavior. This is a correction to initial window sizing, not a rendering/backend or gameplay change.

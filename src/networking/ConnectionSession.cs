@@ -69,6 +69,9 @@ public partial class ConnectionSession : Node
         Error error = _peer.CreateServer(port, ConnectionProtocol.MaximumClients, 3);
         if (error != Error.Ok)
             return Fail($"Could not listen on {bindAddress}:{port} ({error}). The port may be in use.");
+        // Reassert unlimited bandwidth: this engine's server creation can put the
+        // channel count into the receive limit, starving unreliable player input.
+        _peer.Host.BandwidthLimit(0, 0);
         _api.MultiplayerPeer = _peer;
         ListeningAddress = bindAddress;
         ListeningPort = port;

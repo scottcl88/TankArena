@@ -25,7 +25,8 @@ func wait_move_stage(name: String):
 func state_json():
     var entries = {}
     for tank in roster.get_children():
-        if tank is CharacterBody3D: entries[str(tank.name)] = [tank.position.x,tank.position.y,tank.position.z,tank.rotation.y]
+        if tank is CharacterBody3D and str(tank.name).begins_with("Player_"):
+            entries[str(tank.name)] = [tank.position.x,tank.position.y,tank.position.z,tank.rotation.y]
     return JSON.stringify(entries)
 
 func verify_state(value: String):

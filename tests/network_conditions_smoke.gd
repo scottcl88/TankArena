@@ -41,6 +41,8 @@ func verify_state(value: String):
         if session.get("State")=="Connected": movement.call("SendInput",0,0,false,0,false)
         await physics_frame
         wait_bounded_snapshot()
+    if not matched:
+        print("CONDITIONS_POSE_MISMATCH expected=", value, " actual=", state_json(), " ack=", movement.get("LastAcknowledgedSequence"), " correction=", movement.get("LastCorrectionDistance"))
     check(matched,"Impaired poses did not converge within three seconds")
 
 func set_link(mode: String):
