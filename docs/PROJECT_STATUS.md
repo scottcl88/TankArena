@@ -53,6 +53,8 @@ Files: BROAD_NATIVE_REVIEW.md, native-component-inventory.json, runtime-advisory
 
 Smallest next step: prepare a reviewed stable-engine fix/backport for the SVG finding, with explicit toolchain direction, full provenance/notices/inventory and regression/package validation. The official listing checked still has 4.7.2 as latest 4.x stable; no fixed stable replacement was selected. Keep private.5 local and distribution review pending. No new player-controlled SVG/image/font or creator-script ingestion until relevant review/remediation. Owner license/name/contact/sharing, clean-profile and group/cross-machine gates remain separate.
 
+Private review checkpoint `836d76a5edd2c9bbc4371186f608ec4e6fafa521` and [hosted main CI](https://github.com/scottcl88/TankArena/actions/runs/37162304824) pass. Final original-package hashes/privacy/notices, JSON parsing, document links and whitespace also pass. This evidence does not close the native finding.
+
 ## 2026-10-03 — M10 native advisory mapping and player privacy packaging
 
 The owner accepted the application security slice and directed continuation. [NATIVE_ADVISORY_REVIEW.md](NATIVE_ADVISORY_REVIEW.md) maps the actual signed runtime source and hashes to patched DiaSymReader Native 18.9.0-beta1.26405.2 and MsQuic Schannel 2.5.10, with targeted advisory dispositions and evidence limits. No toolchain/runtime/binary replacement. Broader native review is not claimed complete.
