@@ -36,6 +36,8 @@ This evidence is same-machine local testing, with targeted RPC payloads after de
 
 ## Dependency findings requiring disposition
 
+**Current broader finding:** [BROAD_NATIVE_REVIEW.md](BROAD_NATIVE_REVIEW.md) records an open ThorVG SVG parser advisory in the pinned engine source, plus caller/platform exclusions and incomplete advisory coverage. Private.5 remains local with distribution review pending. Prepare reviewed engine remediation before external distribution or untrusted creator-content ingestion.
+
 **Follow-up, 2026-10-03:** The specific DiaSymReader/MsQuic version/source questions below are now mapped and dispositioned in [NATIVE_ADVISORY_REVIEW.md](NATIVE_ADVISORY_REVIEW.md). Signed-runtime hash equality and exact source dependency metadata identify the patched DiaSymReader package; independent MsQuic Schannel package hash equality resolves its version/variant. No toolchain change. The original investigation below is historical; broader native review and release gates remain.
 
 Managed restore audit passed, but it does not establish clearance of all native binaries in the exported runtime. Godot's [advisory page](https://github.com/godotengine/godot/security/advisories) had no published advisories at review time; absence is not evidence that its code has no vulnerabilities.

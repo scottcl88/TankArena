@@ -9,3 +9,5 @@ Include the source revision or package version, operating system, affected host/
 Before public source or build distribution, establish and test a private reporting route, publish its actual contact details here, and identify supported releases. GitHub private vulnerability reporting must be configured and tested if selected; it is not currently enabled/verified for this private repository.
 
 See [security review](docs/SECURITY_REVIEW.md) and [release checklist](docs/RELEASE_CHECKLIST.md) for current findings and release gates.
+
+The [broader native review](docs/BROAD_NATIVE_REVIEW.md) records an open ThorVG SVG parser finding in the pinned engine source. Current gameplay accepts no peer-provided SVGs. Local testing can continue; external distribution and new untrusted-content features require reviewed remediation/disposition.

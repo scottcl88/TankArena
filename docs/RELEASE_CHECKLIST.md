@@ -4,11 +4,12 @@ Use this per candidate; record actual source revision, package version, date, re
 
 ## Private local candidate
 
-- [ ] Preserve a reviewed clean source checkpoint; record commit, pinned engine/SDK and exact exported runtime. Run source guardrails, restore/audit, warning-free build, gameplay tests and relevant engine/network regressions.
+- [x] Preserve a reviewed clean source checkpoint; private.5 records 19424f82273d3e746aae1958af988d45ec4bff9a and exact tools/runtime. Source/CI/build/test and relevant network/package evidence pass; see WINDOWS_PACKAGING.md.
 - [x] Resolve the specific DiaSymReader/MsQuic advisory/source questions in SECURITY_REVIEW.md; see NATIVE_ADVISORY_REVIEW.md. Recheck the candidate hashes; broader native review remains open before distribution. Do not use managed NuGet audit as native clearance.
 - [x] Export the normal player package from that checkpoint. Private.5 hashes, actual external-binary inventory, notices and reviewed player-readable privacy information pass; see WINDOWS_PACKAGING.md.
 - [x] Launch the unchanged complete package; separately identify any modified QA-copy evidence. Private.5 normal startup and isolated QA flow pass. Never distribute QA copies, private server/operator files, development logs or credentials.
 - [ ] Record the M9 clean Windows-profile result. Keep conditional other-machine, physical focus, interface/clipboard and round/map-transition evidence distinct.
+- [ ] Disposition/remediate the open ThorVG SVG finding and incomplete native coverage in BROAD_NATIVE_REVIEW.md before distribution. A source-group version inventory and passing startup are not native clearance. No new untrusted SVG/image/font or creator-script ingestion until relevant review.
 
 Private.5 contains the accepted security fixes and reviewed privacy information, with clean source provenance and passing local package evidence. This checklist remains incomplete: clean-profile and applicable distribution/multiplayer gates are open. Private.4 predates the fixes.
 

@@ -22,5 +22,12 @@ func run():
         push_error("Export is missing a player scene")
         quit(1)
         return
+    # Trusted original inputs identify capabilities in the actual exported binary.
+    # This is not an adversarial parser test or proof of a vulnerability fix.
+    var svg = Image.new()
+    var svg_available = svg.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><rect width="1" height="1" fill="red"/></svg>') == OK
+    var expression = RegEx.new()
+    var regex_available = expression.compile("^TankArena$") == OK and expression.search("TankArena") != null
+    print("PACKAGED_NATIVE_CAPABILITIES svg=", svg_available, " regex=", regex_available)
     print("PACKAGED_STARTUP_PASS")
     quit(0)

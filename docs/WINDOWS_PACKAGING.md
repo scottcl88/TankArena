@@ -2,6 +2,8 @@
 
 Current local candidate: **dist/TankArena-0.1.0-private.5-windows-x64**, exported from clean source `19424f82273d3e746aae1958af988d45ec4bff9a`. It contains the accepted M10 application security fixes, notices and reviewed PRIVACY.txt. Hash/inventory/privacy/notice guards, unchanged normal graphical startup and isolated exported player/helper flow pass. Private.3 remains the owner-accepted M9 package baseline; no new human package playtest or clean-profile/machine result is inferred. Distribution review remains pending. See [NATIVE_ADVISORY_REVIEW.md](NATIVE_ADVISORY_REVIEW.md) and [M9_CLOSEOUT.md](M9_CLOSEOUT.md).
 
+Owner subsequently accepted the private.5/local candidate checkpoint. The broader review identified an open engine SVG dependency finding; see BROAD_NATIVE_REVIEW.md. Keep this build local pending remediation/review. Safe exported capability checks confirm SVG and regex are present, with original hashes intact; `.godot/packaged-check-d60831fd41f6490b89cd9378d5ec4d60`. No hostile input was run. This follow-up uses a modified QA PCK and unchanged native files, not a new normal export.
+
 ## Developer workflow
 
 Use SDK 10.0.401, Godot .NET 4.7.2, matching .NET Windows x64 templates and TankArena.sln with Release mapped to Release.

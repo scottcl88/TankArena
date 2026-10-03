@@ -33,6 +33,8 @@ MsQuic's official repository advisory API returned these six published advisorie
 
 ## Remaining review
 
+Follow-up broader review is now recorded in [BROAD_NATIVE_REVIEW.md](BROAD_NATIVE_REVIEW.md), including a concrete open ThorVG SVG finding and incomplete coverage. The targeted DiaSymReader/MsQuic dispositions above stand; they do not clear other engine components.
+
 Package guards still reject any changed external binary. Repeat source/advisory mapping if the toolchain or runtime output changes, and recheck advisories before external distribution. Godot embeds additional native components; its published-advisory page and this two-component review do not constitute exhaustive CVE coverage. Keep broader native review, unencrypted transport, internet resource limits, clean-profile/group evidence and owner license/name/reporting/sharing decisions explicit in the release checklist.
 
 No new dependency or asset entered the product; existing upstream notices remain unchanged. The next local candidate can contain the accepted application fixes and reviewed privacy text while distribution review remains pending.
