@@ -2,6 +2,8 @@
 
 This is the first M10 implementation slice, dated 2026-10-03. It inventories the existing Windows x64 export and stages upstream notices. It does not select TankArena's license or clear public distribution.
 
+Current follow-up candidate is private.5, with unchanged reviewed external binaries/notices plus accepted application fixes and player privacy text. Its clean source, actual output hashes, normal startup, isolated player/helper flow and guards pass; see WINDOWS_PACKAGING.md. Specific native patch/variant disposition is in NATIVE_ADVISORY_REVIEW.md; broader native review remains open.
+
 ## Reviewed components
 
 | Component | Actual version / evidence | Notice coverage |

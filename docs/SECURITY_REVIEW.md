@@ -32,6 +32,8 @@ Reviewed 2026-10-03 against the current source and the private.4 external-binary
 
 This evidence is same-machine local testing, with targeted RPC payloads after decoding. It does not cover arbitrary raw packet fuzzing, internet-scale flooding, cross-machine play, eight simultaneous adversarial clients or long-term hardware stability. No new export was produced for this slice: private.4 predates these source fixes.
 
+**Subsequent accepted slice:** private.5 now contains these fixes, notices and reviewed privacy text, exported from clean source `19424f82273d3e746aae1958af988d45ec4bff9a`. Normal startup, isolated exported player/helper flow and package guards pass; see WINDOWS_PACKAGING.md. Specific native mapping is dispositioned below; public-release gates remain.
+
 ## Dependency findings requiring disposition
 
 **Follow-up, 2026-10-03:** The specific DiaSymReader/MsQuic version/source questions below are now mapped and dispositioned in [NATIVE_ADVISORY_REVIEW.md](NATIVE_ADVISORY_REVIEW.md). Signed-runtime hash equality and exact source dependency metadata identify the patched DiaSymReader package; independent MsQuic Schannel package hash equality resolves its version/variant. No toolchain change. The original investigation below is historical; broader native review and release gates remain.

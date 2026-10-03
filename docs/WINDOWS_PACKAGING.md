@@ -1,20 +1,24 @@
 # Private Windows packaging
 
-Local validation is authorized and passed on 2026-10-02–03. Current notices-equipped build: **dist/TankArena-0.1.0-private.4-windows-x64**; private.3 remains the owner-accepted M9 baseline. Players open **TankArena.exe** with its complete folder. Source checks, normal graphical launch, exported QA flow and persistence pass. The owner accepted the delivered local checkpoint on 2026-10-03. Clean-profile/machine coverage and the remaining M10 release review stay open. Private.4 notice guard, normal launch and exported player/helper flow pass. See [M9_CLOSEOUT.md](M9_CLOSEOUT.md).
+Current local candidate: **dist/TankArena-0.1.0-private.5-windows-x64**, exported from clean source `19424f82273d3e746aae1958af988d45ec4bff9a`. It contains the accepted M10 application security fixes, notices and reviewed PRIVACY.txt. Hash/inventory/privacy/notice guards, unchanged normal graphical startup and isolated exported player/helper flow pass. Private.3 remains the owner-accepted M9 package baseline; no new human package playtest or clean-profile/machine result is inferred. Distribution review remains pending. See [NATIVE_ADVISORY_REVIEW.md](NATIVE_ADVISORY_REVIEW.md) and [M9_CLOSEOUT.md](M9_CLOSEOUT.md).
 
 ## Developer workflow
 
 Use SDK 10.0.401, Godot .NET 4.7.2, matching .NET Windows x64 templates and TankArena.sln with Release mapped to Release.
 
-    .\Stage-WindowsPackage.ps1 -Version '0.1.0-private.4' -GodotPath 'C:\path\to\Godot_v4.7.2-stable_mono_win64_console.exe'
-    .\tests\Test-WindowsPackage.ps1 -PackagePath '.\dist\TankArena-0.1.0-private.4-windows-x64' -Startup -PlayerFlow -GodotPath 'C:\path\to\Godot_v4.7.2-stable_mono_win64_console.exe'
-    .\tests\Test-PackagedPreferences.ps1 -PackagePath '.\dist\TankArena-0.1.0-private.4-windows-x64' -GodotPath 'C:\path\to\Godot_v4.7.2-stable_mono_win64_console.exe'
+    .\Stage-WindowsPackage.ps1 -Version '0.1.0-private.6' -GodotPath 'C:\path\to\Godot_v4.7.2-stable_mono_win64_console.exe'
+    .\tests\Test-WindowsPackage.ps1 -PackagePath '.\dist\TankArena-0.1.0-private.5-windows-x64' -Startup -PlayerFlow -GodotPath 'C:\path\to\Godot_v4.7.2-stable_mono_win64_console.exe'
+    .\tests\Test-PackagedPreferences.ps1 -PackagePath '.\dist\TankArena-0.1.0-private.5-windows-x64' -GodotPath 'C:\path\to\Godot_v4.7.2-stable_mono_win64_console.exe'
 
 Increment the private label for each attempt. Existing output is refused; failures/logs remain. Staging checks tools, restores/builds Release with warnings as errors, runs gameplay tests, imports and exports. Godot may return zero after an error, so diagnostics must be clean too. Staging does not install/download tools, sign, archive or publish.
 
 The preset keeps Mobile/D3D12, separate PCK and self-contained runtime files. Tests/docs/operator files, PowerShell, Markdown and global.json are excluded; C# content/debug symbols are omitted. Keep the complete output. Official templates omit optional Agility/PIX DLLs; the exporter copies them when available. This build uses Windows' D3D12 runtime. GPU coverage requires graphical launch, not merely an inventory.
 
 The manifest records version, revision/dirty state, UTC time, exact tools and relative size/SHA-256 inventory, excluding its own hash. It is not a signature. Private.3 has 194 inventoried files plus manifest and sourceDirty=true. Preserve/review the working tree before sharing; the commit alone cannot reproduce it.
+
+Private.5 has 200 inventoried files plus manifest, sourceDirty=false, privacyReview=prototype-2026-10-03 and distributionReview=pending. PRIVACY.txt is a byte-identical copy of root PRIVACY.md (SHA-256 `844e17bc24b1c910c14922d7de131efefced1dc8d0e9a392c742f319f0299851`). Package validation requires the reviewed privacy text. Historical private.4 inventory can be checked with -AllowLegacyWithoutPrivacy; private.1–3 also require -AllowLegacyWithoutNotices. These exceptions are historical inventory evidence, not a way to stage or clear new output.
+
+Private.5 logs: `.godot/package-stage-46937528a8ad468eae0c16f6e72041cd` and `.godot/packaged-check-dd413bd0555b48869ef294a090b02f88`. Missing/changed privacy and notice/runtime/binary guard regressions pass. Normal/QA player/helper checks reread original package hashes after exit. Prior persistence coverage remains historical; it was not rerun for this packaging-only change.
 
 ## Checks and QA isolation
 
