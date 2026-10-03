@@ -6,7 +6,7 @@ $port = Get-Random -Minimum 30000 -Maximum 58000
 $owned = [System.Collections.Generic.List[System.Diagnostics.Process]]::new()
 function Start-Probe([string]$role) {
     $log = Join-Path $projectRoot ".godot\unified-menu-$role.log"
-    $engineArgs = @('--path',('"'+$projectRoot+'"'),'--log-file',('"'+$log+'"'),'--script','res://tests/unified_menu_smoke.gd','--',$role,"$port")
+    $engineArgs = @('--path',('"'+$projectRoot+'"'),'--log-file',('"'+$log+'"'),'--script','res://tests/unified_menu_smoke.gd','--',$role,"$port",'--no-player-settings')
     if ($role -eq 'helper') { $engineArgs = @('--headless') + $engineArgs }
     $process = Start-Process -FilePath $GodotPath -ArgumentList $engineArgs -WindowStyle Hidden -PassThru
     $null = $process.Handle

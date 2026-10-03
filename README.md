@@ -1,6 +1,6 @@
 # TankArena prototype
 
-TankArena is the internal codename for an independently implemented, playful arcade tank-arena prototype. It is not a BZFlag fork, remake, sequel, compatibility project, or asset recreation.
+TankArena is the internal codename for an independently implemented, playful arcade tank-arena prototype. Jumping, radar, ricochets and changing BANK/PASS surfaces reward timing, aim and map awareness.
 
 ## Start here
 
@@ -23,9 +23,17 @@ Local Git preparation has begun. See [CONTRIBUTING.md](CONTRIBUTING.md), [AI_ASS
 
 Open `project.godot` with the matching Godot .NET editor. The main scene is `scenes/main_menu.tscn`.
 
-The title menu offers **Play Solo**, **Host a Match**, **Join a Match**, **Controls**, and **Quit**. Solo starts the accepted practice arena. Host starts an authoritative match and joins you in the same window, with a filler bot until another human joins. Choose a map and port; local-network access is enabled by default, or uncheck it for this computer only. Join accepts an address/port or an explicitly saved address. Press Escape during play, then **Return to menu** to leave; returning from a hosted match also stops its server. Other players still need their own clients. Windows packaging and settings remain later M9 work; launching from source still uses the pinned editor/runtime.
+Private Windows build **0.1.0-private.3** is staged locally under dist. Open **TankArena.exe** with its complete runtime folder. Pinned builds/tests, editor import, source regressions, unchanged normal graphical launch and isolated exported QA flow/persistence checks pass. See [Windows packaging](docs/WINDOWS_PACKAGING.md) for reproduction, exact QA coverage and distribution-notice limits. No new hosted CI or publication occurred.
+
+[Saved player settings and first-run guidance](docs/PLAYER_SETTINGS.md) include fullscreen confirmation/F11 recovery, volume and shared solo/network sensitivity. Settings is reachable after Escape during play; controls are blocked while the arena continues, and closing leaves capture off until an arena click. Host/Join offers separate address/port, retry guidance and alternative invite addresses where available. The owner accepted the delivered local desktop checkpoint on 2026-10-03; real multi-interface copying/reachability remains unverified.
+
+The title menu offers **Play Solo**, **Host a Match**, **Join a Match**, **Settings**, **Controls**, and **Quit**. Solo starts the accepted practice arena. Host starts an authoritative match and joins you in the same window, with a filler bot until another human joins. Choose a map and port; local-network access is enabled by default, or uncheck it for this computer only. Join accepts an address/port or an explicitly saved address. Press Escape during play, then **Return to menu** to leave; returning from a hosted match also stops its server. Other players still need their own clients. Packaging/settings are implemented and locally validated; launching from source still uses the pinned editor/runtime.
+
+If the game stays small when you enlarge Godot's run window, open the Game bar's top-right **Game Window Options** menu and choose **Keep Aspect Ratio**. Its default **Fixed Size** keeps the embedded game area unchanged. This editor setting is separate from native window resizing. See [Godot's embedding controls](https://docs.godotengine.org/en/stable/tutorials/editor/game_embedding.html#embedded-window-sizing).
 
 ## Current state
+
+M9 local engineering validation passes and the delivered desktop checkpoint is owner accepted. Clean Windows user-profile launch remains required; conditional other-machine and specific manual coverage stay open. See [closeout evidence](docs/M9_CLOSEOUT.md). M10 notice inventory/staging and documentation identity cleanup now pass in private.4; see [dependency notices](docs/DEPENDENCY_NOTICES.md). Next: private source/CI checkpoint, then security/privacy and release review. Cross-machine/group multiplayer and owner public-name/source-license decisions remain distinct gates.
 
 The practice arena now spans 64×64 with an open center, a dual-ramp deck, jump pads, spaced cover, and angled ricochet panels. The default window is 1280×720 with a fixed 1600×900 render viewport. The smaller startup size keeps window borders accessible on a typical 1080p desktop; resizing and maximizing remain available. For direct standalone playtesting, run `powershell -ExecutionPolicy Bypass -File .\Play-TankArena.ps1` from this folder. Windows now uses Mobile rendering with Direct3D 12 to avoid the reproduced Intel OpenGL resize hang. Resize and maximize are enabled. Run the bounded regression check with `powershell -ExecutionPolicy Bypass -File .\Play-TankArena.ps1 -SmokeTest`. See `docs/PROJECT_STATUS.md` for current validation and limitations.
 

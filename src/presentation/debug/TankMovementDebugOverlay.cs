@@ -1,4 +1,5 @@
 using Godot;
+using TankArena.Preferences;
 using TankArena.Gameplay.Aim;
 using TankArena.Gameplay.Bots;
 using TankArena.Gameplay.Combat;
@@ -138,7 +139,7 @@ public partial class TankMovementDebugOverlay : CanvasLayer
             $"Forward / reverse  {movement.MaxForwardSpeed:0.0} / {movement.MaxReverseSpeed:0.0}\n" +
             $"Accel / decel      {movement.Acceleration:0.0} / {movement.GroundDeceleration:0.0}\n" +
             $"Keyboard turn      {movement.TurnSpeedDegrees:0}°/s\n" +
-            $"Mouse steering     {AimTuning.MouseSensitivityDegreesPerPixel:0.00}°/px\n" +
+            $"Mouse steering     {AimTuning.MouseSensitivityDegreesPerPixel * PlayerSettings.MouseSensitivityMultiplier:0.00}°/px\n" +
             $"Jump / gravity     {movement.JumpVelocity:0.0} / {movement.Gravity:0.0}\n" +
             "\nWEAPON TUNING\n" +
             $"Speed / lifetime   {WeaponTuning.ProjectileSpeed:0.0} / {WeaponTuning.ProjectileLifetimeSeconds:0.0}s\n" +

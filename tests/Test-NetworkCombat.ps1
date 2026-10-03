@@ -11,7 +11,7 @@ $ownedProcesses = [System.Collections.Generic.List[System.Diagnostics.Process]]:
 function Start-Probe([string]$role) {
     $log = Join-Path $projectRoot ".godot\network-combat-$role.log"
     if (Test-Path -LiteralPath $log) { Remove-Item -LiteralPath $log }
-    $engineArgs = @('--path', ('"'+$projectRoot+'"'), '--log-file', ('"'+$log+'"'), '--script', 'res://tests/network_combat_smoke.gd', '--', $role, "$Port", $Address)
+    $engineArgs = @('--path', ('"'+$projectRoot+'"'), '--log-file', ('"'+$log+'"'), '--script', 'res://tests/network_combat_smoke.gd', '--', $role, "$Port", $Address, '--no-player-settings')
     if (-not ($GraphicalClient -and $role -eq 'b')) { $engineArgs = @('--headless') + $engineArgs }
     $probe = Start-Process -FilePath $GodotPath -ArgumentList $engineArgs -WindowStyle Hidden -PassThru
     $ownedProcesses.Add($probe)

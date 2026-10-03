@@ -4,6 +4,8 @@ var port: int
 var role: String
 var prefix: String
 func _initialize(): call_deferred("run")
+func frames_for_settings():
+    for i in range(4): await process_frame
 func check(value, message):
     if not value:
         push_error(message)
@@ -45,6 +47,7 @@ func run():
         var roster = scene.get_node("Roster")
         await wait_for(func(): return roster.get("PlayerCount") == 2 and roster.get("BotCount") == 0, "Guest did not join host player")
         check(roster.get("MapName") == "Switchback", "Guest loaded wrong host map")
+        check(not roster.get_node("Movement").get("UsesLocalAuthority"), "Guest received a local host authority binding")
         marker("guest-ready")
         await wait_for(func(): return FileAccess.file_exists(prefix + "guest-leave"), "Missing guest leave command")
         session.call("Disconnect")
@@ -99,6 +102,36 @@ func run():
     var server_roster = scene.get_node("HostedMatch/Server/Multiplayer/Roster")
     check(server_roster.get_world_3d() != roster.get_world_3d(), "Host server and client share physics world")
     var movement = roster.get_node("Movement")
+    check(movement.get("UsesLocalAuthority"), "Host did not bind per-tick local movement")
+    Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+    await frames_for_settings()
+    var invite = scene.get_node("ArenaPanel/InviteAddress")
+    check(invite.item_count <= 16, "Host invite choices exceeded their UI bound")
+    if invite.item_count > 1:
+        check(invite.visible, "Multiple host addresses did not offer a choice")
+        invite.select(1)
+        invite.emit_signal("item_selected", 1)
+        await frames_for_settings()
+        check(("Address: " + invite.get_item_text(1)) in scene.get_node("ArenaPanel/ArenaStatus").text,
+            "Selected host invite address did not reach the HUD")
+        invite.select(0)
+        invite.emit_signal("item_selected", 0)
+    else:
+        check(not invite.visible, "Single/no invite address showed unnecessary choices")
+    scene.get_node("ArenaPanel/Settings").emit_signal("pressed")
+    await frames_for_settings()
+    var match_settings = scene.get_node("SettingsOverlay/SettingsPanel")
+    check(match_settings.visible and root.get_node("PlayerSettings").get("IsBlockingGameplayInput"), "Host settings did not block controls")
+    var blocked_tank = roster.get_node("Player_" + str(roster.get("LocalPeerId")))
+    var blocked_heading = blocked_tank.rotation.y
+    for action in ["tank_move_forward", "tank_turn_right", "tank_jump", "tank_fire"]: Input.action_press(action)
+    for i in range(15): await physics_frame
+    check(abs(wrapf(blocked_tank.rotation.y - blocked_heading, -PI, PI)) < 0.001, "Host turn leaked through settings")
+    check(session.get("State") == "Connected" and not paused, "Settings interrupted the hosted match")
+    for action in ["tank_move_forward", "tank_turn_right", "tank_jump", "tank_fire"]: Input.action_release(action)
+    match_settings.get_node("Form/Fields/Back").emit_signal("pressed")
+    check(not root.get_node("PlayerSettings").get("IsBlockingGameplayInput") and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE,
+        "Closing host settings did not release the block safely")
     movement.set("SendLocalInput", false)
     var local_id = roster.get("LocalPeerId")
     var host_tank = roster.get_node("Player_" + str(local_id))
@@ -137,14 +170,30 @@ func run():
     panel.get_node("HostButton").emit_signal("pressed")
     await wait_for(func(): return current_scene.get_node("Session").get("State") == "Connected" and current_scene.get_node("Roster").get("BotCount") == 1, "Repeated host failed")
     check(current_scene.get_node("Roster").get("MapName") == "Causeway", "Repeated host retained old map")
+    check(current_scene.get_node("Roster/Movement").get("UsesLocalAuthority"), "Repeated host lost local movement binding")
+    Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+    await frames_for_settings()
+    check(not current_scene.get_node("ArenaPanel/CopyAddress").visible, "Loopback match offered a LAN invitation")
+    check(not current_scene.get_node("ArenaPanel/InviteAddress").visible
+        and current_scene.get_node("ArenaPanel/InviteAddress").item_count == 0, "Loopback match retained LAN choices")
+    current_scene.get_node("ArenaPanel/Settings").emit_signal("pressed")
+    panel.get_node("DisconnectButton").emit_signal("pressed")
+    await frames_for_settings()
+    check(not current_scene.get_node("SettingsOverlay/SettingsPanel").visible
+        and not root.get_node("PlayerSettings").get("IsBlockingGameplayInput"), "Disconnect retained modal controls")
     await return_menu()
     await click_title("Join")
     panel = current_scene.get_node("ConnectionPanel")
     check(not panel.get_node("HostButton").visible and panel.get_node("JoinButton").visible, "Join screen shows host controls")
+    check(panel.get_node("JoinAddress").text.is_empty() and "separately" in panel.get_node("JoinHelp").text, "Join guidance missing")
+    panel.get_node("JoinAddress").text = "127.0.0.1"
     panel.get_node("ServerPort").value = port + 1
     panel.get_node("JoinButton").emit_signal("pressed")
     await wait_for(func(): return current_scene.get_node("Session").get("State") == "Failed", "Failed join did not recover", 8)
     check(panel.visible, "Failed join hid retry controls")
+    await frames_for_settings()
+    check(panel.get_node("JoinButton").text == "Try again" and not panel.get_node("JoinButton").disabled
+        and "host is running" in panel.get_node("JoinHelp").text, "Failed join did not offer useful retry guidance")
     await capture("failed-join")
     panel.get_node("ReturnMenu").emit_signal("pressed")
     for i in range(5): await process_frame

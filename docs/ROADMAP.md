@@ -6,7 +6,7 @@ Do not build the platform before proving the game.
 
 The early roadmap is a sequence of risk-reduction experiments rather than a promise of launch features.
 
-## Current checkpoint — 2026-10-02
+## Current checkpoint — 2026-10-03
 
 | Milestone | State | Evidence / remaining gate |
 |---|---|---|
@@ -19,8 +19,8 @@ The early roadmap is a sequence of risk-reduction experiments rather than a prom
 | M6 — Distinctive Identity / Early Content | **Owner-playtest accepted at prototype quality** | The owner accepted the revised ground/perimeter and completely fixed periodic-firing targets after accepting the mixed surfaces and three layouts. Fresh-player identity evidence remains deferred; synchronized multiplayer maps belong to M7. |
 | M7 — Community Server Foundation | **Local feature slices owner accepted; integration checkpoint passes** | Saved dedicated-server settings and a check/start workflow; server-selected maps are accepted; round-boundary rotation is accepted; local terminal controls are accepted; saved server addresses are implemented; saved-address workflow is owner accepted; real cross-machine/group validation remains open. |
 | M8 — Repository and Contribution Readiness | **Foundation checkpoint complete** | Private backup, contributor guidance, clean-checkout validation, and pinned Windows CI are verified. PR/main source guardrails, change-aware tests, analyzers and dependency audits pass hosted main validation; optional cleanup remains maintenance. Public visibility waits for M10 and owner license choice. |
-| M9 — Standalone Desktop Experience | **First GUI slice implemented; owner review pending** | Normal Solo/Host/Join menu and same-instance hosting pass local validation. Owner-reported host jitter is corrected locally and startup now uses a manageable resizable window; owner retest precedes packaging. Settings/onboarding and clean-profile validation remain open. |
-| M10 — Security, Licensing, and Release Review | **Planned; begin early** | Review network and distribution risks, provenance, license, name, notices, and disclosure before public source, downloads, or servers. |
+| M9 — Standalone Desktop Experience | **Owner-accepted local desktop checkpoint; clean-profile validation open** | Owner accepted the delivered private.3 build/checkpoint on 2026-10-03. Pinned source, engine, normal export/launch, isolated QA flow and persistence checks pass. Clean Windows profile, conditional other-machine coverage and detailed adapter/clipboard/round-map-transition evidence remain unverified. Notices/public-sharing gates belong to M10. |
+| M10 — Security, Licensing, and Release Review | **In progress: notice inventory/staging validated** | Private.4 includes verified notices and an external-binary inventory; TankArena-first documentation is implemented. Security/privacy and owner license/name/release gates remain. See DEPENDENCY_NOTICES.md. |
 | M11 — Limited Marketing and Audience Test | **Planned** | Share a player-ready build and accessible match through a small, low-cost, opt-in test; gather feedback before broader promotion. |
 | M12 — Creator Platform | **Later** | Creator tools follow validated maps and rules. |
 | M13 — Social / Community Layer | **Later** | Actual usage must justify social systems. |
@@ -30,18 +30,19 @@ The accepted M3 practice baseline uses the original 64×64 arena, 1920×1080 win
 
 `docs/PROJECT_STATUS.md` is the detailed handoff record. The status above distinguishes code that exists from behavior that has been locally accepted.
 
-## Next work sequence — updated 2026-10-02
+## Next work sequence — updated 2026-10-03
 
-Local baseline `8e04a82` is committed. M7's five local feature slices are owner accepted and integrated checks pass. M8 foundation is complete; continue M9 while retaining the deferred cross-machine/group gate.
+The owner accepted the delivered M9 local desktop checkpoint with “Looks good, accepted. Update the plan.” This records acceptance of the delivered increment, not completion of every individual manual/environment checklist. Main revision is 1888cf4b45a31cd0d203326f9d34bacb9a0840fb; accumulated accepted changes remain uncommitted. Earlier M8 backup/hosted-CI results are historical evidence, not checks of this working tree.
 
-1. **Clean-checkout validation (M8): passed.** Baseline `8e04a82` rebuilt/imported/ran from tracked source without inherited generated files; gameplay, connection, graphical settings and saved-address join probes pass. Uses the installed pinned tools and machine-wide package cache, not a fresh Windows installation.
-2. **Private backup (M8): pushed and verified.** The owner supplied `scottcl88/TankArena`; GitHub reports private visibility and the initially empty remote. Reviewed source/history are pushed; main commit equality and private visibility are verified.
-3. **Automated checks (M8): verified.** Pinned Windows CI passed for `996a818`: exact SDK, game restore/Release build, gameplay tests and relay build. See [CI.md](CI.md). Graphical/network checks remain local; optional cleanup stays separate.
-4. **Unify the player experience and package it (M9).** First expose Solo, Host and Join from one normal-launch GUI; hosting and playing use the same instance with clean menu/session transitions. Then package and verify that flow without development tools, followed by onboarding/settings polish.
-5. **Complete real multiplayer evidence when testers are available (M7/M5).** Test separate-machine reachability, join/rejoin, bot handoff, a full rotating match, operator removal, and sustained play; then run the small-group playtest. This gate remains open during M8/M9 work.
-6. **Complete release review before public sharing (M10).** Obtain owner source-license/public-name decisions and finish provenance/notices, network/security/privacy review, and disclosure/release documentation. M11 outreach follows applicable M7, M9, and M10 gates.
+1. **Preserve the accepted private source and validate CI.** Review the accumulated changes and generated UID metadata, create a private source checkpoint, push to the existing private repository and verify the existing main build/test/review workflow. Use the PR review/test path when working through a PR; actual PR-event/optional AI-review coverage remains explicitly unexercised until run. Do not commit generated packages, private configuration or secrets. No commit/push/CI action is part of this documentation-only plan update.
+2. **M10 first slice: dependency/provenance inventory and package notices — implemented and locally validated in private.4.** See DEPENDENCY_NOTICES.md for current evidence. Original scope: Inventory the actual Godot, built-in third-party and .NET/native runtime output; document exact versions, upstream sources/licenses and required notices. Preserve/supply verified notices in normal packages and check future staging includes them. Keep output local until this distribution review passes; never share QA copies as player builds.
+3. **M10 security, privacy and release review.** Review authoritative intent/packet/resource bounds, malformed input, connection/session cleanup, saved-data handling, logs/privacy, secrets and build provenance. Add targeted regression checks only where risks warrant them, document unresolved findings and prepare a private disclosure route plus a lightweight release checklist. Local tests do not establish internet safety.
+4. **M10 owner decisions.** Record the owner's source-license and public-name choices, appropriate contributor terms and intended release scope. Prepare public-facing license/provenance/privacy/disclosure documents from verified behavior. Do not choose a name/license or make the repository/build/server public without those decisions and the applicable review.
+5. **Finish M9 environment evidence alongside M10.** Launch the normal complete package from a clean Windows user profile; when available, separately verify a Windows machine without development tools. Retain real multi-interface selection/address-only copying, physical focus and round/map-transition checks as specific coverage gaps. Owner checkpoint acceptance closes general owner review; it does not create clean-profile/machine evidence. M9 is not fully closed until its required environment gate passes.
+6. **Complete M5/M7 real multiplayer when testers are available.** Test cross-machine reachability, join/rejoin, bot handoff, rotating rounds, operator removal and sustained group play. This remains separate from local QA and clean-profile startup.
+7. **M11 only after the applicable gates.** Plan a small opt-in audience test after a usable validated build and M10 sharing clearance. Public multiplayer invitations also require the deferred M5/M7 evidence. M12–M14 remain deferred; no new gameplay mode, creator platform, account or backend work is queued.
 
-**Immediate next slice:** Owner playtest of the implemented unified Solo/Host/Join GUI, followed by private Windows packaged-build validation. M12–M14 remain deferred; broader moderation/discovery needs evidence from actual hosting.
+**Immediate next slice: private source checkpoint/CI, then M10 security/privacy/release review.** Inventory/notices and TankArena-first documentation are implemented; see [M10_NOTICES_CHECKPOINT.md](M10_NOTICES_CHECKPOINT.md). M9's delivered local functionality is owner accepted; no additional feature slice or repeat general approval is needed. See [M9_CLOSEOUT.md](M9_CLOSEOUT.md) for retained evidence/coverage gaps. Clean Windows-profile validation stays an explicit open M9 item and can proceed alongside M10. Repository visibility, public distribution and public-server exposure remain unchanged.
 
 Owner-requested lighting priority, 2026-09-27: overhaul arena readability before the next multiplayer issue. The previous environment requested sky ambient light without defining a sky, leaving shaded faces black. A reusable daylight environment now supplies explicit color ambient, a procedural sky/reflections, gentler key shadows, and an opposing unshadowed fill. Ground and perimeter materials were adjusted for readability. Graphical multi-view review and startup/resize validation pass; the owner has now accepted the lighting playtest. M3's previous gameplay acceptance remains recorded; M4 player join/spawn stays the next networking step after this visual review.
 
@@ -325,7 +326,7 @@ Include useful compiler/analyzer, workflow/configuration, dependency/provenance 
 
 ## M9 — Standalone Desktop Experience
 
-**Status:** Unified menu and same-instance host-and-play implemented and locally validated; owner review pending. Packaging, settings/onboarding and clean-profile validation remain open.
+**Status:** Owner-accepted local desktop checkpoint; clean-profile validation open. Owner accepted the delivered private.3 build/checkpoint on 2026-10-03. Pinned source, engine, normal export/launch, isolated QA flow and persistence checks pass. Clean Windows profile, conditional other-machine coverage and detailed adapter/clipboard/round-map-transition evidence remain unverified. Notices/public-sharing gates belong to M10. Acceptance does not imply every manual checklist item was individually exercised. Normal launch and modified QA-pack coverage remain distinct.
 
 **Goal:** Let a new Windows player launch the game and reach a useful match without the Godot editor, .NET SDK, scripts, or setup knowledge.
 
@@ -345,10 +346,11 @@ Share session lifecycle, HUD/settings and gameplay components where practical. P
 
 ## M10 — Security, Licensing, and Release Review
 
-**Status:** Planned; inventory and threat review can start immediately. This is a release-readiness review, not a claim of legal clearance.
+**Status:** In progress. External-binary inventory and notice staging pass local validation in private.4; see DEPENDENCY_NOTICES.md and M10_NOTICES_CHECKPOINT.md. Documentation now leads with TankArena, retaining necessary inspiration credit and no-copy constraints. Private source/CI, security/privacy and owner license/name/release decisions remain. Work may proceed alongside M9 environment validation; no release clearance is claimed.
 
 - Inventory source, generated and external assets, fonts, sounds, packages, and their licenses/provenance. Resolve questionable material before public distribution; keep the no-copy originality rules in `LEGAL_ORIGINALITY.md`.
 - Have the owner choose the public project license and review contributor terms. Prepare accurate license and third-party notices; document AI-assisted source/asset workflow and human verification without claiming all output is copyright-protected or risk-free.
+- Lead documentation, comments, notes and search metadata with TankArena. Limit named competitor references to necessary credit or provenance/legal records; preserve hard originality rules.
 - Review candidate public name, branding, UI, maps, and promotional material for avoidable similarity. Obtain qualified legal advice where the risk or launch scope warrants it.
 - Threat-model the client, authoritative server, connection/discovery path, exported files, and future community content. Recheck malformed/untrusted packets, rate/resource limits, denial-of-service exposure, dependency vulnerabilities, secrets, build provenance, and a private vulnerability-reporting route.
 - Decide what player information, logs, crash reports, or telemetry (if any) are collected; document retention and user-facing disclosure before collecting them. Keep accounts/analytics out of the prototype unless justified.
@@ -443,6 +445,6 @@ Until later milestones, avoid spending meaningful time on:
 - mobile;
 - consoles;
 - complex cloud orchestration;
-- BZFlag map import;
+- third-party map import;
 - broad plugin scripting;
 - dozens of game modes.

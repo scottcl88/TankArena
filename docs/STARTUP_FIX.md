@@ -51,3 +51,15 @@ The selected files were applied to the original TankArena project after backing 
 ## M9 resizing recheck — 2026-10-02
 
 The native startup window is now 1280×720; the fixed render viewport remains 1600×900. This keeps the borders reachable on typical 1080p desktops rather than opening a client area as large as the whole screen. Resize/maximize and Mobile/D3D12 stay enabled. Test-HostStability.ps1 covers title resizing/maximize/restore and hosted-match resizing; Play-TankArena.ps1 -SmokeTest still covers practice window cycles. Native programmatic resizing passes, but the exact owner-reported failure and a manual border drag are not reproduced by these probes. If running embedded in Godot, test the separate native game window as well; the editor's embedding wrapper has its own window behavior. This is a correction to initial window sizing, not a rendering/backend or gameplay change.
+
+## Godot run-window clarification — 2026-10-02
+
+The owner clarified that the game stays small inside Godot's run window. Maximizing that actual wrapper reproduced a centered game area that kept its size. Godot's default **Fixed Size** embedding policy controls this independently of native resize support. Open the Game bar's rightmost **Game Window Options** menu and select **Keep Aspect Ratio** to let the game area grow while preserving its proportions. [Official embedding sizing documentation](https://docs.godotengine.org/en/stable/tutorials/editor/game_embedding.html#embedded-window-sizing) describes the policies. No editor preference was changed during the interrupted UI test, and no native/project display setting needs another change for this behavior.
+
+The owner then requested continuing without building on their computer this session. No further desktop automation or build/run was performed; the subsequent grounded-camera patch and extended host fixture remain unvalidated. This sizing diagnosis does not establish that the separately reported heavy host jitter is resolved.
+
+The owner subsequently confirmed window resizing works. The remaining report is severe movement jitter immediately after starting a hosted match, with partial improvement over time. A separate same-process per-tick host-input patch is now written; agent executable validation remains excluded for this session. Keep resizing recorded as resolved by owner feedback while host smoothness stays open.
+
+## Owner acceptance — 2026-10-02
+
+The owner reports “That works now. Accepted. Continue with plan.” Resizing and the latest host movement correction are accepted at prototype quality. Earlier unresolved-jitter feedback above is historical. Extended startup/polling/grounded-camera fixtures remain unrun by the agent under the no-build session restriction. See WINDOWS_PACKAGING.md for the prepared Windows export/staging and separate package validation gates.

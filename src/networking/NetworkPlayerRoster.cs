@@ -1,4 +1,5 @@
 using Godot;
+using TankArena.Preferences;
 using System.Collections.Generic;
 using System.Linq;
 using TankArena.Gameplay.Movement;
@@ -264,7 +265,8 @@ public partial class NetworkPlayerRoster : Node3D
                 var camera = tank.GetNode<Camera3D>("Camera");
                 camera.CullMask = (1u << 19) - 1;
                 camera.MakeCurrent();
-                if (DisplayServer.GetName() != "headless") Input.MouseMode = Input.MouseModeEnum.Captured;
+                if (DisplayServer.GetName() != "headless" && !PlayerSettings.GameplayInputBlocked)
+                    Input.MouseMode = Input.MouseModeEnum.Captured;
             }
         }
         if (!_players.ContainsKey(Multiplayer.GetUniqueId())) _spectator.MakeCurrent();

@@ -9,6 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="../../src/networking/HostInviteAddresses.cs" Link="Networking/HostInviteAddresses.cs" />
+    <Compile Include="../../src/preferences/PlayerPreferences.cs" Link="Preferences/PlayerPreferences.cs" />
     <Compile Include="../../src/networking/SavedServerList.cs" Link="Networking/SavedServerList.cs" />
     <Compile Include="../../src/networking/ServerOperatorCommand.cs" Link="Networking/ServerOperatorCommand.cs" />
     <Compile Include="../../src/networking/ServerOperatorInbox.cs" Link="Networking/ServerOperatorInbox.cs" />

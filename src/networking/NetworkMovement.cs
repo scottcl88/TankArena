@@ -13,6 +13,7 @@ public partial class NetworkMovement : Node
 {
     public const int SnapshotIntervalTicks = 3; // 20 Hz at the pinned 60 Hz physics rate.
     public bool SendLocalInput { get; set; } = true;
+    public bool UsesLocalAuthority => GodotObject.IsInstanceValid(_localAuthority);
     public int RejectedInputMessages { get; private set; }
     public int RejectedStateMessages { get; private set; }
     public int LastStateTick { get; private set; }
@@ -31,6 +32,7 @@ public partial class NetworkMovement : Node
     private NetworkPlayerRoster _roster = null!;
     private ConnectionSession _session = null!;
     private TankInputReader _reader = null!;
+    private NetworkMovement _localAuthority;
     private readonly Dictionary<int, NetworkIntentBuffer> _inputs = new();
     private readonly Dictionary<int, double> _sentAt = new();
     private int _sequence, _fireSequence, _tick;
@@ -107,8 +109,9 @@ public partial class NetworkMovement : Node
             if (motor.GetNode<TankDamageReceiver>("DamageReceiver").IsDestroyed) return;
             TankInputIntent predicted = _clientInput.Consume(Now);
             motor.SimulateIntent(predicted, delta, _nextGroundedOverride);
-            // Do not retain a visual translation offset when the predicted body is in contact.
-            if (motor.LastSlideCollisionCount != 0) _cameraCorrection = Vector3.Zero;
+            // Floor contact is normal while driving and must not cancel reconciliation
+            // smoothing. Clear offsets at walls/ceilings to keep the view out of cover.
+            if (motor.IsOnWall() || motor.IsOnCeiling()) _cameraCorrection = Vector3.Zero;
             _nextGroundedOverride = null;
             if (_clientInput.LastSequence > Math.Max(LastAcknowledgedSequence, _predictionStartSequence))
                 _prediction.Add(_clientInput.LastSequence, predicted);
@@ -125,15 +128,36 @@ public partial class NetworkMovement : Node
         _clientInput.Accept(_sequence, throttle, turn, jump, yaw, Now);
         _sentAt[_sequence] = Now;
         foreach (int old in _sentAt.Keys.Where(key => key < _sequence - 180).ToArray()) _sentAt.Remove(old);
-        RpcId(1, MethodName.SubmitIntent, _roster.MapRevision, _sequence, throttle, turn, jump, yaw, false);
+        if (UsesLocalAuthority)
+            _localAuthority.AcceptInput(_roster.LocalPeerId, _roster.MapRevision, _sequence, throttle, turn, jump, yaw, false);
+        else
+            RpcId(1, MethodName.SubmitIntent, _roster.MapRevision, _sequence, throttle, turn, jump, yaw, false);
         if (fire) _roster.GetNode<NetworkCombat>("Combat").SendFireRequest(++_fireSequence);
+    }
+
+    // Local wiring only: connection/admission still uses ENet, and no RPC can
+    // select an authority or supply a sender ID through this entry point.
+    internal void BindLocalAuthority(NetworkMovement authority)
+    {
+        if (_session.IsServer || authority == this || !GodotObject.IsInstanceValid(authority)
+            || !authority._session.IsServer || authority.GetTree() != GetTree())
+            throw new InvalidOperationException("Host movement requires an authority in the same scene tree.");
+        _localAuthority = authority;
+        // Consume this host's command after it is read, before either motor runs.
+        // This avoids collapsing multiple catch-up ticks into one loopback packet batch.
+        authority.ProcessPhysicsPriority = ProcessPhysicsPriority + 1;
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.UnreliableOrdered, TransferChannel = 1)]
     public void SubmitIntent(int mapRevision, int sequence, float throttle, float turn, bool jump, float yaw, bool fire)
     {
-        int sender = Multiplayer.GetRemoteSenderId();
-        if (!_session.IsServer || mapRevision != _roster.MapRevision || !_roster.Players.ContainsKey(sender)) { RejectedInputMessages++; return; }
+        AcceptInput(Multiplayer.GetRemoteSenderId(), mapRevision, sequence, throttle, turn, jump, yaw, fire);
+    }
+
+    private void AcceptInput(int sender, int mapRevision, int sequence, float throttle, float turn, bool jump, float yaw, bool fire)
+    {
+        if (!_session.IsServer || mapRevision != _roster.MapRevision || !_session.ReadyClientIds.Contains(sender)
+            || !_roster.Players.ContainsKey(sender) || _roster.IsBot(sender)) { RejectedInputMessages++; return; }
         if (!_inputs.TryGetValue(sender, out var buffer)) _inputs.Add(sender, buffer = new NetworkIntentBuffer());
         if (fire || !buffer.Accept(sequence, throttle, turn, jump, yaw, Now)) RejectedInputMessages++;
     }
@@ -284,6 +308,7 @@ public partial class NetworkMovement : Node
 
     private void Reset()
     {
+        _localAuthority = null;
         _inputs.Clear(); _sentAt.Clear(); _sequence = _fireSequence = _tick = 0;
         _incoming.Clear(); _remoteFrames.Clear(); _authoritativePositions.Clear(); _prediction.Clear();
         _clientInput = new NetworkIntentBuffer(); _predictedPeer = 0; _lastReceivedTick = 0; _predictionStartSequence = 0;

@@ -2,7 +2,7 @@
 
 ## Scope of this document
 
-This defines the first gameplay prototype and establishes design direction. Numerical values are deliberately tunable and are **not** intended to reproduce BZFlag's exact values.
+This defines the first gameplay prototype and establishes design direction. Numerical values are independently selected and deliberately tunable.
 
 The M3 practice prototype is owner-playtest accepted as fun on 2026-09-27. M4 multiplayer foundation is complete at prototype quality; M5's local complete-match prototype led to M6 work at the owner's direction on 2026-09-29. Cross-machine/group testing is deferred. `docs/PROJECT_STATUS.md` records implemented behavior and verification state; the values below describe the prototype baseline, not promises of final balance.
 
@@ -336,7 +336,7 @@ This should allow communities to create experiences without requiring a brand-ne
 
 ## Playtest questions
 
-At the first real checkpoint, put the game in front of people without explaining BZFlag and observe:
+At the first real checkpoint, put the game in front of people without explaining its inspirations and observe:
 
 - Do they understand movement quickly?
 - Do they understand why they died?
@@ -353,4 +353,8 @@ Do not build platform complexity to compensate for combat that is not yet fun.
 
 ## M9 normal player flow
 
-Launch into the title menu. Play Solo immediately loads the accepted practice arena. Host a Match selects a shipped map/port and starts playing in the same window; one bot fills the match until a second human joins. Join a Match uses an address/port or saved address. Escape releases the mouse and exposes Return to menu; leaving a hosted match also shuts it down. Controls and Quit are available on the title. Persistent settings, packaged distribution and further onboarding remain later M9 work. Practice navigation/jump-dodge and the simpler server bot remain distinct; this slice changes entry/lifecycle rather than accepted combat tuning.
+Launch into the title menu. Play Solo immediately loads the accepted practice arena. Host a Match selects a shipped map/port and starts playing in the same window; one bot fills the match until a second human joins. Join a Match uses an address/port or saved address. Escape releases the mouse and exposes Return to menu; leaving a hosted match also shuts it down. Controls and Quit are available on the title. The next source slice adds Settings (fullscreen, volume, mouse sensitivity) and a dismissible first-run guide; it is unbuilt/unplaytested under the no-build session restriction. Defaults preserve accepted controls, camera and sound. Settings is a player preference, not a server-rule change. See PLAYER_SETTINGS.md; packaged and settings validation remain open. Practice navigation/jump-dodge and the simpler server bot remain distinct.
+
+Settings is now also reachable after Escape in solo and multiplayer as unvalidated source. The arena continues while it is open, with an explicit reminder. Local controls remain suppressed until the overlay closes and the player clicks the arena to resume; existing momentum may coast. A respawn/map change must not recapture the cursor behind Settings. The host's LAN invite separates address and port and allows address-only copying; Join starts empty, explains those fields and offers retry guidance. Local-only matches do not advertise joining from other computers. No automatic firewall change or public matchmaking claim is introduced. These entry/control refinements preserve combat physics and require the deferred regression/owner/package playtests.
+
+When a LAN host has multiple eligible addresses, Address to share appears after Escape so the player can choose an alternative for their friend's network. The first candidate remains the default; the game does not guess which network is reachable. Copy address confirms briefly and keeps the port separate. Choices disappear for local-only/no-address or single-address matches and reset when hosting ends. These presentation refinements do not alter server binding, combat or tuning; owner testing with real adapters and another computer remains open.

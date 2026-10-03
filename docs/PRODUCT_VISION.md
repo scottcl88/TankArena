@@ -12,7 +12,7 @@ A lightweight, skill-driven, open-source multiplayer tank arena game where jumpi
 
 ## The opportunity
 
-Classic BZFlag demonstrated that very simple tank controls can produce deep play when combined with:
+Simple tank controls can produce deep play when combined with:
 
 - constrained vehicle movement;
 - simple fixed-forward tank-and-aim control;
@@ -27,7 +27,7 @@ Classic BZFlag demonstrated that very simple tank controls can produce deep play
 - custom maps and server rules;
 - leagues and community identity.
 
-The project should preserve those **design principles**, not BZFlag's implementation, brand, assets, source code, UI, maps, or exact tuning.
+The project develops these design principles through independently specified mechanics, tuning, original arenas and clear presentation.
 
 The modernization opportunity is larger than "old game with new graphics." Modern graphics alone are not enough. The differentiator should be a modern combination of:
 
@@ -42,17 +42,9 @@ The modernization opportunity is larger than "old game with new graphics." Moder
 
 ## Competitive context
 
-### BZFlag
+### Arcade arena games
 
-BZFlag remains maintained as software, but its player population is small compared with its historical peak. The lesson is that maintenance alone does not preserve a multiplayer community.
-
-### BZ-Next
-
-BZ-Next is a modernization effort focused heavily on replacing/improving rendering while maintaining BZFlag compatibility. TankArena should not compete by merely becoming another compatibility-focused renderer refresh.
-
-### Rezarus
-
-Rezarus is a modern, actively developed arcade tank arena competitor and an important reference point. Its existence reinforces that "modern BZFlag-like tank combat" is not, by itself, a sufficient differentiation strategy. TankArena should avoid copying Rezarus and should differentiate through community ownership, creation, discoverability, openness, and polished low-friction play.
+TankArena needs a useful experience and a recognizable identity of its own. Readable combat, low-population bot support, community ownership, creation and accessible hosting are its design priorities. Technical maintenance and graphics alone do not answer the product questions of onboarding, discovery and sustained play. Design-history credit belongs in [RESEARCH_CONTEXT.md](RESEARCH_CONTEXT.md).
 
 ### Large tank games
 
@@ -141,12 +133,12 @@ The base game is intended to be free and open source. Possible future revenue ca
 Primary audience:
 
 - players who enjoy skill-based arena games;
-- former/current BZFlag players who miss its style of play;
+- players who enjoy compact vehicle combat and unusual arena mechanics;
 - players who prefer community servers and creator-driven games;
 - friend groups that want quick, understandable multiplayer;
 - technically inclined communities that enjoy hosting/modding.
 
-The game should also be approachable to players with no knowledge of BZFlag.
+The game should be approachable without prior knowledge of the genre.
 
 ## Visual direction
 

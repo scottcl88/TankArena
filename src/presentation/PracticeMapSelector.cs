@@ -1,4 +1,5 @@
 using Godot;
+using TankArena.Preferences;
 
 namespace TankArena.Presentation;
 
@@ -14,6 +15,8 @@ public partial class PracticeMapSelector : Node3D
     private static readonly string[] LayoutNames = { "CIRCUIT", "CAUSEWAY", "SWITCHBACK" };
     private static int _selectedLayout;
     private Button _menuButton;
+    private Button _settingsButton;
+    private SettingsPanel _settingsPanel;
 
     public int MapIndex => _selectedLayout;
     public string MapName => LayoutNames[_selectedLayout];
@@ -47,12 +50,29 @@ public partial class PracticeMapSelector : Node3D
             Size = new Vector2(220, 48), Visible = false };
         _menuButton.Pressed += () => GetTree().ChangeSceneToFile("res://scenes/main_menu.tscn");
         overlay.AddChild(_menuButton);
+        var settingsOverlay = new CanvasLayer { Name = "SettingsOverlay", Layer = 30 };
+        AddChild(settingsOverlay);
+        _settingsPanel = new SettingsPanel { Name = "SettingsPanel", InMatch = true };
+        settingsOverlay.AddChild(_settingsPanel);
+        _settingsButton = new Button { Name = "Settings", Text = "Settings", Position = new Vector2(250, 820),
+            Size = new Vector2(220, 48), Visible = false };
+        _settingsButton.Pressed += () => { _settingsPanel.Open(); UpdateMenuVisibility(); };
+        _settingsPanel.Closed += () => { UpdateMenuVisibility(); _settingsButton.GrabFocus(); };
+        overlay.AddChild(_settingsButton);
     }
 
-    public override void _Process(double delta) => _menuButton.Visible = Input.MouseMode != Input.MouseModeEnum.Captured;
+    public override void _Process(double delta) => UpdateMenuVisibility();
+
+    private void UpdateMenuVisibility()
+    {
+        bool visible = Input.MouseMode != Input.MouseModeEnum.Captured && !_settingsPanel.Visible;
+        _menuButton.Visible = visible;
+        _settingsButton.Visible = visible;
+    }
 
     public override void _UnhandledKeyInput(InputEvent @event)
     {
+        if (PlayerSettings.GameplayInputBlocked) return;
         if (@event is not InputEventKey key || !key.Pressed || key.Echo || key.Keycode != Key.F6) return;
         _selectedLayout = (_selectedLayout + 1) % LayoutPaths.Length;
         GetViewport().SetInputAsHandled();

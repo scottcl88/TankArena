@@ -4,7 +4,7 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 if (-not $GodotPath) { $GodotPath = Join-Path $env:USERPROFILE 'Downloads\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64.exe' }
 $log = Join-Path $projectRoot '.godot\host-stability.log'
 $port = Get-Random -Minimum 30000 -Maximum 58000
-$arguments = @('--path',('"'+$projectRoot+'"'),'--log-file',('"'+$log+'"'),'--script','res://tests/host_stability_smoke.gd','--',"$port")
+$arguments = @('--path',('"'+$projectRoot+'"'),'--log-file',('"'+$log+'"'),'--script','res://tests/host_stability_smoke.gd','--',"$port",'--no-player-settings')
 $probe = Start-Process -FilePath $GodotPath -ArgumentList $arguments -WindowStyle Hidden -PassThru
 try {
     $null = $probe.Handle

@@ -1,0 +1,38 @@
+# M10 Windows dependency and notice inventory
+
+This is the first M10 implementation slice, dated 2026-10-03. It inventories the existing Windows x64 export and stages upstream notices. It does not select TankArena's license or clear public distribution.
+
+## Reviewed components
+
+| Component | Actual version / evidence | Notice coverage |
+|---|---|---|
+| Godot engine / GodotSharp | 4.7.2, official ed1daf0bf; Windows .NET export templates from the official release | MIT engine text plus complete built-in copyright/license database |
+| Microsoft.NETCore.App.Runtime.win-x64 | 10.0.12; repository dotnet/dotnet, commit 95017c711e6afc1085133d440e42b4bd78155701 from package metadata | Exact package LICENSE.TXT and THIRD-PARTY-NOTICES.TXT, including native-runtime notices |
+| TankArena assembly, scenes and presentation | Project-authored code, primitives, shader and synthesized PCM | Owner source/content license still undecided |
+| Optional D3D12 Agility / PIX / ANGLE libraries | Absent from the reviewed export | Any later addition fails the inventory guard and requires review |
+
+All 187 exported managed/native .NET runtime files match the installed NuGet package byte-for-byte, including msquic, hostfxr, createdump and diagnostic libraries. `dotnet nuget verify --all` passes its Microsoft author and NuGet repository signatures; package SHA-512 content hash is retained in `packaging/dependency-inventory.json`. This is provenance evidence for that package, not a vulnerability audit. The development SDK remains 10.0.401.
+
+Godot engine/GodotSharp notices come from the matching engine's `Engine.get_license_text`, `get_copyright_info` and `get_license_info` APIs. The original developer extraction script is `packaging/capture_engine_notices.gd`. It emits the complete component copyrights, file associations, license expressions and referenced license texts. This conservative upstream database includes editor/other-platform components; it does not claim every listed component is linked or used by this game. No competitor source was consulted.
+
+The official template archive's previously verified release SHA-256 is 92f8681e349ef1f90891b792da95e3b2b0bd1ed610b78018c58feb2d87e15a9d. The catalog pins the actual exported engine/GodotSharp hashes alongside the 187 runtime hashes. It is an external-binary inventory, not a complete machine-readable dependency graph or proof of reproducible builds.
+
+## Sources and preservation
+
+- [Official Godot 4.7.2 templates](https://github.com/godotengine/godot-builds/releases/tag/4.7.2-stable).
+- [Godot's notice guidance](https://docs.godotengine.org/en/stable/about/complying_with_licenses.html) describes engine notice APIs and accompanying desktop license files.
+- [Microsoft runtime package](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.12); exact notices were copied from the signed installed package without editing.
+
+The four texts under `packaging/notices` are retained upstream license/notice material, not game content or a newly introduced runtime dependency. Their SHA-256 hashes and package origin are recorded before inclusion in a build. Godot's database text is formatted by the extractor; its copyright strings and license texts are preserved. Runtime notices remain byte-identical to the package files. Their terms apply to upstream software, not to TankArena's original source or assets.
+
+## Staging and regression checks
+
+`Stage-WindowsPackage.ps1` now verifies all 189 upstream executable/library hashes, rejects added/removed binaries and changed runtime versions, and copies `THIRD_PARTY_NOTICES.txt` plus four license files before recording the package manifest. The own TankArena assembly may change. Staging is offline and never downloads notice text. `packaging/*` is excluded from the PCK; player notices are accompanying files.
+
+`Test-WindowsPackage.ps1` verifies the notice inventory and contents as well as the existing manifest. Historical private.1–3 packages need explicit `-AllowLegacyWithoutNotices` for local inventory checks. That switch does not grant distribution approval. New staging always requires notices.
+
+Run `tests/Test-ThirdPartyNotices.ps1 -PackagePath <build-folder>` to check rejection of damaged notices, changed runtime version, changed native-library bytes and an added unreviewed DLL. It modifies only a unique ignored copy. Future dependency changes must refresh provenance and notice review before updating hashes; do not blindly bless a failing export.
+
+## Remaining M10 work
+
+Review security/authority, malformed packets and resource bounds, dependency advisories, logs/privacy, secrets and release provenance. Establish a private disclosure route and release checklist; obtain owner license, public-name and sharing-scope decisions. Clean Windows-profile and real cross-machine/group gates remain open. Notice staging alone does not establish internet safety, source-license compatibility with an unselected license, or permission to share the build.

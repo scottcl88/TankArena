@@ -2,11 +2,11 @@
 
 This document captures current decisions and clearly separates locked direction from tentative ideas.
 
-## D-001 — Independent spiritual successor, not a BZFlag fork
+## D-001 — Independent game and original identity
 
 **Status:** Locked unless project owner explicitly changes it.
 
-TankArena will independently implement its gameplay and architecture. BZFlag is a design-history reference, not a source-code base.
+TankArena will independently implement its gameplay and architecture, with its own assets, terminology, tuning, maps and brand. Design-history inspiration is recorded in RESEARCH_CONTEXT.md.
 
 Reasoning:
 
@@ -45,7 +45,7 @@ Core ingredients to prototype:
 - behavior-changing powerups;
 - community-hosted/customizable play in later phases.
 
-These are not commitments to exact BZFlag values, presentation, names, or source behavior.
+Values, presentation, names and behavior are specified independently for TankArena.
 
 ## D-005 — Godot + C#
 
@@ -145,11 +145,11 @@ Project is intended to be free/open source. MPL 2.0 is a candidate, but no AI ag
 
 Do not assume it is legally clear or market-ready. Final name requires independent trademark/brand clearance.
 
-## D-018 — Rezarus is a competitor/reference, not an implementation source
+## D-018 — Product research and implementation provenance
 
 **Status:** Locked.
 
-Study product positioning and public player experience only. Do not copy its assets, UI, code, names, maps, or distinctive presentation.
+Study product positioning and public player experience only. Do not copy another game's assets, UI, code, names, maps, or distinctive presentation. This preserves the original competitor-specific restriction across all product references.
 
 ## D-019 — Coupled horizontal aim is the default control model
 
@@ -233,7 +233,7 @@ The following are intentionally unresolved:
 - future scripting/mod runtime;
 - backend/cloud architecture;
 - monetization/pricing;
-- BZFlag map interoperability/import tooling;
+- third-party map interoperability/import tooling;
 - Steam/other storefront strategy.
 
 
@@ -430,7 +430,7 @@ M9 combines solo and multiplayer into one application and normal GUI launch: Pla
 
 ## D-060 — One player GUI with an embedded authority for host-and-play
 
-**Status:** Implemented and locally validated on 2026-10-02 after owner authorization to continue; owner playtest acceptance pending.
+**Status:** Implemented and locally validated on 2026-10-02; owner accepted the unified flow and latest resizing/host movement correction after D-063.
 
 Normal launch opens Play Solo, Host a Match, Join a Match, Controls and Quit. Solo preserves accepted practice; multiplayer retains authoritative rules and protocol 14. Host starts the existing authority in a separate physics world and custom multiplayer subtree in the same Godot process, then connects the visible client through loopback. This keeps ordinary client admission/prediction and counts the host toward eight-human capacity. Leaving returns to the title and closes both transports; guests receive the existing disconnect feedback. LAN access defaults on with a checkbox to choose loopback only; no firewall changes or public-reachability claim. Keep dedicated operator/test launchers advanced. Do not merge bot behavior or retune combat as part of this UX slice. Private Windows export/runtime validation, settings/onboarding, real other-machine/group evidence and applicable M10 gates remain open. No runtime dependency, external asset or licensing decision is added.
 
@@ -439,3 +439,48 @@ Normal launch opens Play Solo, Host a Match, Join a Match, Controls and Quit. So
 **Status:** Corrective M9 slice on 2026-10-02 after owner reports host jitter and resizing trouble; locally validated, owner retest pending.
 
 Reassert zero/unlimited incoming and outgoing ENet host bandwidth after successful server creation to work around the pinned engine's incorrect receive limit. Preserve ordinary ENet congestion adaptation, server authority, protocol 14, prediction and application input/rate/resource caps; no transport bypass or engine upgrade. Start the native window at 1280×720 rather than 1920×1080, retaining fixed 1600×900 rendering, Mobile/D3D12 and resize/maximize support. The exact owner resize failure remains unreproduced; programmatic title/practice/host checks pass, and manual/editor-embedding observations remain open. Record measured correction/outage limits without claiming perfect smoothness, every-run reconnect reliability or cross-machine readiness. No new dependency, external asset/source or license decision.
+
+## D-062 — Preserve grounded camera smoothing and distinguish editor sizing
+
+**Status:** Focused corrective patch written on 2026-10-02; agent execution deferred at the owner's request. Initially followed by partial improvement and severe startup jitter; the subsequent D-063 correction and resizing are now owner accepted. Extended fixtures remain unrun by the agent.
+
+Ordinary floor contact must not discard a soft camera correction. NetworkMovement now clears translation offsets only for wall or ceiling contact, keeping existing correction tuning, immediate authoritative body reconciliation and zero independent camera rotation. Extend the host fixture with grounded correction retention/decay/convergence and synthetic normal-reader input. Validate before claiming smoothness or changing host architecture. No dependency, asset, wire or toolchain change.
+
+The small static game area was reproduced in Godot's maximized run window. Document Game Window Options → Keep Aspect Ratio rather than changing native resolution again: the editor defaults to Fixed Size and controls its own wrapper. No editor preference was changed automatically. Further local build/run/desktop automation is excluded for this session by the owner's explicit instruction; record the unvalidated state and resume checks only when execution is authorized.
+
+## D-063 — Deliver the host's validated movement once per simulation tick
+
+**Status:** Corrective patch owner accepted on 2026-10-02 with “That works now. Accepted. Continue with plan.” Agent build/run and extended regression execution remain deferred under the no-build session instruction.
+
+Keep host ENet admission, player capacity, server snapshots/reconciliation and combat, but deliver its movement intent directly to the same server validator in the same process. Locally bind after Join initializes; clear binding on session reset. The server's movement priority is -9, after host movement/input (-10) and before motors (0). Preserve ready-human/map checks and all intent/sequence/rate caps; do not submit client positions or expose local wiring through RPC. Guests/dedicated clients continue using network movement. This addresses the coalesced-input acknowledgement hazard during frame catch-up without a new protocol or authoritative-view architecture. Add immediate held-input/catch-up and paused-polling regressions. Keep the existing grounded-camera correction. No new dependency, external asset/source or gameplay tuning. Owner smoothness acceptance now permits packaging preparation; no local builds or desktop automation this session.
+
+## D-064 — Stage the complete pinned Windows export before distribution
+
+**Status:** Implemented as source/configuration on 2026-10-02 after owner accepts D-063 and continues M9. Export/startup and clean-machine checks are unexecuted.
+
+Use the official pinned Godot .NET Windows x64 exporter and its complete runtime output, separate PCK and explicit D3D12 support. Do not replace the accepted renderer, hand-copy development binaries, require player scripts or introduce an installer/updater. Stage into a fresh ignored version folder; include original player instructions and a relative SHA-256/source-state manifest. Add layout/self-contained runtime validation and an optional bounded exported C# menu startup probe. Private build labels follow major.minor.patch-private.number; they do not select a public release version. Preserve existing user data during complete-folder updates. Actual exported dependency versions/notices must be reviewed before distribution. No download/archive/publication automation, new dependency, license/name choice or gameplay tuning. Keep M9 open until package GUI, clean-profile/machine and later settings/onboarding gates pass; record static-only validation during the owner's no-build session.
+
+## D-065 — Client preferences with reversible display changes
+
+**Status:** Source preparation implemented on 2026-10-02 after owner continuation; unbuilt/unplaytested under the continuing no-build/no-desktop-automation instruction. Package validation stays open while this source slice advances.
+
+Add title-menu settings for native fullscreen, master volume and mouse sensitivity plus a dismissible first-run guide. Persist a bounded strict version-1 local JSON file through a client autoload; keep unknown/invalid files intact, use defaults and block replacement after failed load. Atomic explicit saves retain prior settings on failure. Headless servers skip player preferences. Apply sensitivity through the shared local input reader without changing aim resources or server authority. Defaults preserve windowed startup, existing sound levels and 0.12°/pixel steering. Fullscreen changes need 15-second confirmation with rollback on timeout/Escape/revert/focus loss/teardown. F11 forces a safe decorated window and mouse release even when saving fails, overriding pending preview. Embedded-editor display controls are disabled; retain the previous embedding-sizing guidance. Key remapping, graphics-quality menus and in-match settings are later refinements. No new dependency, asset, protocol, toolchain or public license/name choice.
+
+## D-066 — Reuse settings during play and clarify private LAN invitations
+
+**Status:** Source preparation implemented on 2026-10-02 after owner continuation. New behavior and extended probes are unbuilt/unplaytested under the no-build/no-desktop-automation session instruction.
+
+Expose the same settings after Escape in practice and network play. An owned modal input block suppresses local intent and mouse recapture, including local roster respawns, and releases on close/teardown/session failure. Uncaptured practice input also becomes zero intent; arena physics/momentum/bots/networking continue. Closing settings does not resume capture or fire. Preserve the existing display confirmation, client preferences and server authority. Show separate LAN address/port and an explicit address-only copy action, suppress invites for loopback/unavailable addresses, and explain Join fields/retry. Keep firewall/network configuration, discovery, protocol, default LAN hosting, tuning, license/name and dependencies unchanged. Real other-machine/group evidence and package validation remain open.
+
+## D-067 — Let hosts choose among local invite addresses
+
+**Status:** Source preparation implemented on 2026-10-02 after owner continuation; unbuilt/unplaytested under the continuing no-build/no-desktop-automation session restriction.
+
+Retain default all-interface GUI hosting and the first eligible IPv4 suggestion, but offer a session-local Address to share selector after Escape when multiple addresses exist. Filter/deduplicate/bound candidates through an independently implemented pure helper; a specific bind offers only its address. Never infer adapter reachability, change the bind when selecting, or persist the choice. Show brief feedback for an explicit address-only clipboard copy. Keep loopback/no-address behavior, separate ports, authority/protocol/tuning and firewall/network configuration unchanged. Add pure rule checks to the existing PR/main gameplay-test path and conditional GUI checks without clipboard writes. No external dependency/asset or license/name decision; real adapter, other-machine and package evidence remain open.
+
+## D-068 — Validate restricted exports through isolated QA resource packs
+
+- Date: 2026-10-03
+- Status: Implemented; local validation passes
+- Decision: Preserve pinned official templates' external path/script restrictions. Check normal graphical launch separately; use developer-only QA copies for scripted exported flow/persistence. Keep EXE/DLL/runtime bytes and original gameplay resources unchanged, verify hashes, and add only QA fixtures/class registration/packed entry-and-data identity override to the copy. Do not include probes in the normal export or distribute QA copies. Preparation uses the matching editor/PCKPacker but never builds/re-exports game source. Save bounded owned-process logs and keep original package hashes intact.
+- Validation: Final private.3 normal launch from a folder with spaces, exported QA menu/solo/host/join/cleanup and disk persistence/recovery pass. Isolated data/two same-build folders are not clean Windows profile/machine or future schema-migration evidence. Owner final playtest and clean-profile gate remain; other-machine/group and notice/public-sharing review stay distinct. No product tuning, new dependency, public license/name decision or gameplay authority change.

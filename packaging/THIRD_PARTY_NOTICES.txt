@@ -1,0 +1,25 @@
+TankArena - third-party software notices
+
+This private Windows x64 build includes Godot Engine / GodotSharp 4.7.2
+and Microsoft.NETCore.App.Runtime.win-x64 10.0.12. Retain this file and
+the complete licenses folder when copying the build.
+
+Godot Engine and GodotSharp: MIT license.
+  licenses/GODOT_LICENSE.txt
+Godot bundled components: respective licenses and copyright notices.
+  licenses/GODOT_COPYRIGHT.txt
+  The engine's complete upstream database includes components for other
+  platforms/editor features; inclusion here does not mean each is used.
+.NET runtime (including its native libraries): MIT and respective
+third-party licenses and copyright notices.
+  licenses/DOTNET_LICENSE.txt
+  licenses/DOTNET_THIRD_PARTY_NOTICES.txt
+
+Sources:
+  https://github.com/godotengine/godot-builds/releases/tag/4.7.2-stable
+  https://godotengine.org/license
+  https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.12
+
+These notices cover the named upstream software. They do not select or
+grant a license for TankArena's own source, maps, artwork or other content.
+Project license, public name and distribution approval remain pending.

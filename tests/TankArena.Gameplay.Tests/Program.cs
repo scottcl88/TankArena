@@ -22,6 +22,8 @@ internal static class Program
             ServerSettingsTests.Run();
             ServerOperatorTests.Run();
             SavedServerListTests.Run();
+            HostInviteAddressesTests.Run();
+            PlayerPreferencesTests.Run();
             FfaMatchRulesTests.Run();
             PlayerNameRulesTests.Run();
             CombatToneSynthesisTests.Run();

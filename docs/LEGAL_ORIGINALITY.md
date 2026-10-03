@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TankArena is intentionally designed as an **independent game inspired by general gameplay ideas**, not as a BZFlag fork or unofficial sequel.
+TankArena is an **independent game with original implementation and expressive content**. General gameplay ideas may inform its own specifications.
 
 These are conservative project rules intended to reduce copyright, trademark, licensing, and provenance risk. They are not legal advice. Before a public/commercial launch or any questionable interoperability/branding decision, obtain qualified legal review if warranted.
 
@@ -10,23 +10,20 @@ These are conservative project rules intended to reduce copyright, trademark, li
 
 As of the September 2026 review:
 
-- BZFlag's official repository states that BZFlag is distributed under either **GNU LGPL 2.1** or **Mozilla Public License 2.0**, at the user's option.
 - The U.S. Copyright Office states that the **idea for a game** and the **methods for playing it** are not protected by copyright, while sufficiently original textual, pictorial, software, audiovisual, and other expressive elements can be protected.
 - U.S. copyright law generally distinguishes unprotected ideas/processes/methods of operation from protected expression.
 - Trademark is a separate issue. The USPTO explains that marks need not be identical to create a likelihood of confusion; similarity in appearance, sound, meaning, or commercial impression can matter when goods/services are related.
 
 ### Primary reference links
 
-- BZFlag repository: https://github.com/BZFlag-Dev/bzflag
-- BZFlag COPYING file: https://github.com/BZFlag-Dev/bzflag/blob/2.4/COPYING
 - U.S. Copyright Office — Games: https://www.copyright.gov/register/tx-games.html
 - U.S. Copyright Office — Copyright FAQ: https://www.copyright.gov/help/faq/faq-protect.html
 - 17 U.S.C. §102 overview: https://www.copyright.gov/title17/92chap1.html
 - USPTO — Likelihood of confusion: https://www.uspto.gov/trademarks/search/likelihood-confusion
 
-## Why we are not basing TankArena on BZFlag source
+## Independent implementation policy
 
-Although BZFlag's open-source licensing may legally permit substantial code reuse when its license terms are followed, TankArena currently chooses **not to use BZFlag code**.
+TankArena does not use competitor source code. Another project's open-source status does not override TankArena's provenance policy or authorize reuse without explicit review.
 
 Reasons:
 
@@ -38,7 +35,7 @@ Reasons:
 - easier explanation to contributors and future users;
 - reduced chance that an AI agent accidentally mixes copied implementation details into original code.
 
-If the project owner later decides to reuse BZFlag code, that must be a deliberate, documented licensing decision rather than an incidental AI shortcut.
+Any later decision to reuse another game's code must be a deliberate, documented owner licensing decision.
 
 ## Mechanics vs expression
 
@@ -78,26 +75,28 @@ What the project should **not** copy merely because the mechanics are allowed:
 
 There is no useful project rule such as "change 30%" or "make seven things different." Originality should come from independently specifying and implementing our own game.
 
-## BZFlag-specific restrictions for this project
+## Restrictions for other games
+
+These restrictions explicitly include BZFlag, Rezarus and every other competitor. Inspiration credit does not authorize source, asset or brand reuse.
 
 Without explicit project-owner approval, do not:
 
-- clone/copy source from `BZFlag-Dev/bzflag`;
-- ask an AI model to translate BZFlag C/C++ into C#;
-- inspect specific BZFlag functions to reproduce their behavior;
-- ship BZFlag maps or transformed versions of them;
-- ship BZFlag textures/sounds/models/icons/UI assets;
-- use the BZFlag logo/tank icon;
-- use "BZFlag" in the product name;
-- market TankArena as BZFlag 2, official BZFlag successor, or endorsed by BZFlag;
-- reproduce exact BZFlag documentation/tutorial text;
-- use BZFlag network services/protocols for interoperability without a deliberate technical/legal review.
+- clone/copy another game's source;
+- ask an AI model to translate another game's implementation;
+- inspect specific competitor functions to reproduce their behavior;
+- ship competitor maps or transformed versions of them;
+- ship competitor textures/sounds/models/icons/UI assets;
+- use another game's logo/tank icon;
+- use another game's name in the product name;
+- market TankArena as another game's sequel, official successor or endorsed product;
+- reproduce another game's documentation/tutorial text;
+- use another game's network services/protocols for interoperability without a deliberate technical/legal review.
 
 It is acceptable to study public, player-facing descriptions of game behavior and then design our own specification.
 
 ## Competitor restrictions
 
-The same principle applies to Rezarus and every other game.
+The same principle applies to every product reference.
 
 Do not:
 
@@ -122,17 +121,17 @@ Before final branding:
 5. check domain/social availability only after conflict screening;
 6. consider attorney clearance before meaningful marketing investment.
 
-Avoid names that suggest affiliation with BZFlag.
+Avoid names that suggest affiliation with another game.
 
 ## Maps and compatibility/importers
 
-A future BZW/map importer may be technically possible, but file-format understanding does not automatically grant rights to redistribute every community-created map or asset.
+A future third-party map importer may be technically possible, but file-format understanding does not automatically grant rights to redistribute every community-created map or asset.
 
 If an importer is pursued:
 
 - review interoperability/legal considerations first;
 - do not bundle third-party maps without permission/license evidence;
-- do not automatically bundle referenced BZFlag assets;
+- do not automatically bundle referenced external assets;
 - keep conversion code independently implemented;
 - let users import content they are authorized to use;
 - document unsupported/proprietary/unclear dependencies.
@@ -193,7 +192,7 @@ Before adding a dependency:
 - avoid code copied from random snippets without known licensing/provenance;
 - favor official packages and documentation.
 
-A future `THIRD_PARTY_NOTICES`/SBOM process should be established before public release.
+The Windows notice inventory/staging process is documented in [DEPENDENCY_NOTICES.md](DEPENDENCY_NOTICES.md). Re-review it when binaries change; owner license selection and remaining release review stay open.
 
 ## Project license status
 
@@ -209,7 +208,7 @@ Asset licensing may differ from source-code licensing and should be stated clear
 
 - Gameplay and presentation code in this repository was created specifically for TankArena from the project's own written specifications.
 - Scenes use original in-engine Godot primitives, simple project-authored materials, and text labels.
-- No copied BZFlag, Rezarus, or other competitor source, maps, UI, documentation text, tuning data, or assets are included.
+- No copied competitor source, maps, UI, documentation text, tuning data, or assets are included.
 - No third-party models, textures, audio, fonts, map files, or code snippets are included.
 - The only declared build dependency is the official `Godot.NET.Sdk` version pinned in `TankArena.csproj`; the project otherwise uses Godot and .NET APIs.
 - The final project source license remains undecided, so the archive must not be represented as released under MPL 2.0 or another license.
@@ -244,3 +243,19 @@ When an implementation or asset creates a question such as:
 **Stop. Record the question. Ask the project owner.**
 
 Do not let schedule convenience decide a licensing question.
+
+## Windows packaging preparation — 2026-10-02
+
+The Windows preset, staging/check scripts and player instructions are project-authored. No external asset or dependency is added and no exported binary is checked in. The pinned exporter will bundle existing Godot/.NET and selected D3D12 support. Inventory actual exported versions and upstream license/notice requirements, including Godot built-in third parties, .NET runtime, Agility SDK and PIX, before distributing any package. No package export/distribution or license/name decision occurred in this slice. See WINDOWS_PACKAGING.md.
+
+## Actual local Windows inventory — 2026-10-03
+
+The owner authorized local validation/export. Official Godot 4.7.2 .NET templates were downloaded from godotengine/godot-builds' 4.7.2-stable release and release SHA-256 verified: 92f8681e349ef1f90891b792da95e3b2b0bd1ed610b78018c58feb2d87e15a9d. Matching Windows x64 templates, version metadata and ICU data were installed without overwriting existing files. Engine/GodotSharp version 4.7.2 (ed1daf0bf); actual bundled Microsoft.NETCore.App runtime 10.0.12, commit 95017c711e6afc1085133d440e42b4bd78155701. SDK remains 10.0.401.
+
+Final private.3 stays local/ignored. Its manifest inventories actual files; optional Agility/PIX DLLs and standalone upstream license/third-party-notice texts are absent. Actual Godot/built-in/.NET/native-runtime notice review remains open before copying to testers or distribution. No legal clearance or public source-license/name selection is inferred.
+
+QA tools are project-authored and consult official pinned Godot APIs, resource-pack format and command-line/export behavior. No competitor material, third-party source file or new dependency/asset is added. QA copies are explicitly marked and never player-distribution builds. Full details/source links are in WINDOWS_PACKAGING.md.
+
+## M10 notice and wording checkpoint — 2026-10-03
+
+Private.4 includes verified engine/runtime notices and rejects unreviewed binary changes. Exact signed-package and engine notice evidence is recorded in DEPENDENCY_NOTICES.md. These upstream notices do not choose TankArena's license or clear sharing. Documentation, comments, notes and metadata should lead with TankArena; named references belong only in necessary inspiration credit or specific provenance/legal records. All no-copy constraints remain in force.

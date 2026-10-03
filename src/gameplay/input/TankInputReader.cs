@@ -1,5 +1,6 @@
 using Godot;
 using TankArena.Gameplay.Aim;
+using TankArena.Preferences;
 
 namespace TankArena.Gameplay.Input;
 
@@ -36,6 +37,7 @@ public partial class TankInputReader : Node, ITankIntentSource
     public override void _UnhandledInput(InputEvent @event)
     {
         if (@event is InputEventMouseMotion mouseMotion
+            && !PlayerSettings.GameplayInputBlocked
             && Godot.Input.MouseMode == Godot.Input.MouseModeEnum.Captured)
         {
             _pendingMouseMotion += mouseMotion.ScreenRelative;
@@ -44,6 +46,13 @@ public partial class TankInputReader : Node, ITankIntentSource
 
     public override void _PhysicsProcess(double delta)
     {
+        if (PlayerSettings.GameplayInputBlocked || Godot.Input.MouseMode != Godot.Input.MouseModeEnum.Captured)
+        {
+            _pendingMouseMotion = Vector2.Zero;
+            _wasMouseCaptured = false;
+            CurrentIntent = TankInputIntent.None;
+            return;
+        }
         float throttle = Godot.Input.GetAxis(MoveReverseAction, MoveForwardAction);
         float turn = Godot.Input.GetAxis(TurnLeftAction, TurnRightAction);
         bool jumpPressed = Godot.Input.IsActionJustPressed(JumpAction);
@@ -60,7 +69,7 @@ public partial class TankInputReader : Node, ITankIntentSource
 
         float sensitivity = AimTuning is null
             ? 0.0f
-            : AimTuning.MouseSensitivityDegreesPerPixel;
+            : AimTuning.MouseSensitivityDegreesPerPixel * PlayerSettings.MouseSensitivityMultiplier;
         float lookYawDeltaDegrees = TankAimMath.GetMouseYawDeltaDegrees(
             mouseMotion.X,
             sensitivity);

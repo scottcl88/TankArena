@@ -1,9 +1,11 @@
 using Godot;
 using System.Net;
 using System.Net.Sockets;
+using System.Linq;
 using TankArena.Networking;
 using TankArena.Gameplay.Combat;
 using TankArena.Presentation.Radar;
+using TankArena.Preferences;
 
 namespace TankArena.Presentation;
 
@@ -20,6 +22,20 @@ public partial class ConnectionScreen : Control
     private ConnectionSession _session = null!;
     private Label _status = null!;
     private Label _hostHelp = null!;
+    private Label _joinHelp;
+    private Button _joinButton;
+    private Button _hostButton;
+    private Button _settingsButton;
+    private Button _copyAddress;
+    private OptionButton _inviteAddress;
+    private Label _inviteHelp;
+    private string[] _shareAddresses = System.Array.Empty<string>();
+    private float _copyFeedbackRemaining;
+    private const float CopyFeedbackSeconds = 2;
+    private SettingsPanel _settingsPanel;
+    private string _shareAddress = "";
+    private int _sharePort;
+    private bool _hostIsLocalOnly;
     private NetworkPlayerRoster _roster;
     private VBoxContainer _panel;
     private VBoxContainer _arenaPanel;
@@ -36,7 +52,8 @@ public partial class ConnectionScreen : Control
     {
         _session = GetNode<ConnectionSession>("Session");
         _roster = GetNodeOrNull<NetworkPlayerRoster>("Roster");
-        string[] args = ReadStartupArguments ? OS.GetCmdlineUserArgs() : System.Array.Empty<string>();
+        string[] args = ReadStartupArguments ? OS.GetCmdlineUserArgs()
+            .Where(arg => arg != "--no-player-settings" && arg != "--safe-window").ToArray() : System.Array.Empty<string>();
         if (args.Length == 2 && (args[0] == "--server-config" || args[0] == "--check-server-config"))
         {
             try
@@ -107,9 +124,13 @@ public partial class ConnectionScreen : Control
         var nameInput = new LineEdit { Name = "PlayerName", Text = PlayerNameRules.DefaultName, PlaceholderText = "Your name", MaxLength = PlayerNameRules.MaximumLength };
         panel.AddChild(nameInput);
         panel.AddChild(new Label { Text = "Enter the host's address", Visible = MenuMode != "Host" });
-        var address = new LineEdit { Name = "JoinAddress", Text = "127.0.0.1", PlaceholderText = "Server address", MaxLength = 253 };
+        var address = new LineEdit { Name = "JoinAddress", Text = MenuMode == "Join" ? "" : "127.0.0.1",
+            PlaceholderText = "Host's address (without the port)", MaxLength = 253 };
         panel.AddChild(address);
         address.Visible = MenuMode != "Host";
+        _joinHelp = new Label { Name = "JoinHelp", Text = "Ask your host for their address and port, then enter them separately.\nFor a nearby host, use the same local network and a matching game build.",
+            AutowrapMode = TextServer.AutowrapMode.WordSmart, Visible = MenuMode == "Join" };
+        panel.AddChild(_joinHelp);
         var portInput = new SpinBox { Name = "ServerPort", MinValue = 1024, MaxValue = 65535, Value = ConnectionProtocol.DefaultPort, Step = 1 };
         panel.AddChild(new Label { Text = "Port", Visible = MenuMode != "All" });
         panel.AddChild(portInput);
@@ -117,8 +138,14 @@ public partial class ConnectionScreen : Control
         panel.GetNode<Control>("SavedServersRow").Visible = MenuMode != "Host";
         panel.GetNode<Control>("SavedServerNotice").Visible = MenuMode != "Host";
         var join = new Button { Name = "JoinButton", Text = "Join server" };
+        _joinButton = join;
+        if (MenuMode == "Join") join.Text = "Join match";
         join.Visible = MenuMode != "Host";
-        join.Pressed += () => { LeaveSession(); _session.RequestedPlayerName = nameInput.Text; _session.Join(address.Text, (int)portInput.Value); };
+        join.Pressed += () =>
+        {
+            if (_session.State == "Connecting") return;
+            LeaveSession(); _session.RequestedPlayerName = nameInput.Text; _session.Join(address.Text, (int)portInput.Value);
+        };
         panel.AddChild(join);
         panel.AddChild(new Label { Text = "Host and play in this window", Visible = MenuMode != "Join" });
         var bindAddress = new LineEdit { Name = "HostBindAddress", Text = "127.0.0.1",
@@ -132,16 +159,18 @@ public partial class ConnectionScreen : Control
             AutowrapMode = TextServer.AutowrapMode.WordSmart };
         panel.AddChild(_hostHelp);
         _hostHelp.Visible = MenuMode != "Join";
-        if (MenuMode == "Host") _hostHelp.Text = "You will join automatically. Other players can join using this computer's address.";
+        if (MenuMode == "Host") _hostHelp.Text = "Start the match and play in this window. A bot fills in until a friend joins.\nLocal-network access lets nearby players join using your address and port.\nYou may need to allow TankArena through Windows Firewall; no firewall settings are changed here.";
         var hostMap = new OptionButton { Name = "HostMap", TooltipText = "Map for the hosted match" };
         for (int id = 0; id < BuiltInMaps.Count; id++) hostMap.AddItem($"Map: {BuiltInMaps.NameFor(id)}", id);
         panel.AddChild(hostMap);
         hostMap.Visible = MenuMode != "Join";
         var host = new Button { Name = "HostButton", Text = "Host on selected address" };
+        _hostButton = host;
         host.Text = "Start match";
         host.Visible = MenuMode != "Join";
         host.Pressed += () =>
         {
+            if (_session.State == "Connecting") return;
             _session.RequestedPlayerName = nameInput.Text;
             StartVisibleHost(MenuMode == "Host" ? (lan.ButtonPressed ? "0.0.0.0" : "127.0.0.1") : bindAddress.Text,
                 (int)portInput.Value, hostMap.Selected);
@@ -224,7 +253,7 @@ public partial class ConnectionScreen : Control
             AddChild(matchBackground);
             MoveChild(matchBackground, _arenaPanel.GetIndex());
             _matchBackground = matchBackground;
-            _arenaStatus = new Label();
+            _arenaStatus = new Label { Name = "ArenaStatus", AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(500, 0) };
             _arenaPanel.AddChild(_arenaStatus);
             _matchStatus = new Label { Name = "MatchStatus" };
             _arenaPanel.AddChild(_matchStatus);
@@ -241,6 +270,39 @@ public partial class ConnectionScreen : Control
             var returnMenu = new Button { Name = "ReturnMenu", Text = "Return to menu" };
             returnMenu.Pressed += ReturnToMenu;
             _arenaPanel.AddChild(returnMenu);
+            var settingsLayer = new CanvasLayer { Name = "SettingsOverlay", Layer = 30 };
+            AddChild(settingsLayer);
+            _settingsPanel = new SettingsPanel { Name = "SettingsPanel", InMatch = true };
+            settingsLayer.AddChild(_settingsPanel);
+            _settingsButton = new Button { Name = "Settings", Text = "Settings" };
+            _settingsButton.Pressed += () => _settingsPanel.Open();
+            _settingsPanel.Closed += () =>
+            {
+                if (_arenaPanel.Visible) _settingsButton.GrabFocus();
+                else _panel.GetNode<Button>("ReturnMenu").GrabFocus();
+            };
+            _arenaPanel.AddChild(_settingsButton);
+            _inviteHelp = new Label { Name = "InviteHelp", Visible = false, AutowrapMode = TextServer.AutowrapMode.WordSmart,
+                Text = "Address to share\nSeveral network addresses were found. Choose the one on your friend's network. If they cannot join, try another." };
+            _arenaPanel.AddChild(_inviteHelp);
+            _inviteAddress = new OptionButton { Name = "InviteAddress", Visible = false };
+            _inviteAddress.ItemSelected += index =>
+            {
+                if (!IsHosting || index < 0 || index >= _shareAddresses.Length) return;
+                _shareAddress = _shareAddresses[(int)index];
+                _hostingAddress = $"{_shareAddress}:{_sharePort}";
+                _copyFeedbackRemaining = 0;
+            };
+            _arenaPanel.AddChild(_inviteAddress);
+            _copyAddress = new Button { Name = "CopyAddress", Text = "Copy address for a friend", Visible = false };
+            _copyAddress.Pressed += () =>
+            {
+                if (!IsHosting || _shareAddress.Length == 0) return;
+                DisplayServer.ClipboardSet(_shareAddress);
+                _copyFeedbackRemaining = CopyFeedbackSeconds;
+                _copyAddress.Text = "Address copied";
+            };
+            _arenaPanel.AddChild(_copyAddress);
         }
     }
 
@@ -275,7 +337,7 @@ public partial class ConnectionScreen : Control
             if (index == 0) return;
             var endpoint = list.Servers[(int)index - 1];
             address.Text = endpoint.Address; port.Value = endpoint.Port;
-            notice.Text = "Address selected. Press Join server when ready.";
+            notice.Text = "Address selected. Press Join when ready.";
         };
         void Commit(SavedServerList updated)
         {
@@ -295,9 +357,24 @@ public partial class ConnectionScreen : Control
     {
         if (_hostedMatch != null && (_session.State == "Failed" || _session.State == "Idle")) StopHostedMatch();
         _localCueRemaining = Mathf.Max(0, _localCueRemaining - (float)delta);
+        _copyFeedbackRemaining = Mathf.Max(0, _copyFeedbackRemaining - (float)delta);
+        if (_copyAddress != null) _copyAddress.Text = _copyFeedbackRemaining > 0 ? "Address copied" : "Copy address for a friend";
         if (_localCue != null) _localCue.Visible = _localCueRemaining > 0 && _session.State == "Connected";
         if (_status != null)
             _status.Text = _session.Status + (_session.IsServer ? $"\nConnected clients: {_session.ConnectedClientCount}" : "");
+        if (_joinButton != null)
+        {
+            bool connecting = _session.State == "Connecting";
+            _joinButton.Disabled = connecting;
+            _hostButton.Disabled = connecting;
+            if (MenuMode == "Join")
+            {
+                _joinButton.Text = connecting ? "Joining…" : _session.State == "Failed" ? "Try again" : "Join match";
+                _joinHelp.Text = _session.State == "Failed"
+                    ? "Check that the host is running, the address and port are correct, and your builds match.\nFor a local-network match, both computers must be on the same network; the host may need firewall access.\nYou can edit the details and try again, or return to the menu."
+                    : "Ask your host for their address and port, then enter them separately.\nFor a nearby host, use the same local network and a matching game build.";
+            }
+        }
         if (_roster != null && _arenaPanel != null)
         {
             bool joined = _session.State == "Connected" || _session.State == "Listening";
@@ -305,6 +382,7 @@ public partial class ConnectionScreen : Control
             if (_connectionBackground != null) _connectionBackground.Visible = !joined;
             _arenaPanel.Visible = joined;
             _matchBackground.Visible = joined;
+            if (!joined && _settingsPanel.Visible) _settingsPanel.Close();
             CharacterBody3D radarTank = null;
             bool hasLocalTank = !_session.IsServer && _session.State == "Connected"
                 && _roster.Players.TryGetValue(_roster.LocalPeerId, out radarTank);
@@ -316,7 +394,11 @@ public partial class ConnectionScreen : Control
                     ? $"Hosting on all interfaces • UDP {_session.ListeningPort} • {_session.ConnectedClientCount} connected\nJoin with this computer's LAN IPv4 address"
                     : $"Hosting {_session.ListeningAddress}:{_session.ListeningPort} • {_session.ConnectedClientCount} connected\nOpen another game window to join this address")
                     : _roster.PlayerCount == 0 ? "Waiting for a clear spawn..." : "W/S drive • A/D or mouse steer • Space jump\nEscape releases mouse • click arena to resume\nClick left mouse to fire");
-            if (IsHosting) _arenaStatus.Text += $"\nHosting • {_hostingAddress}";
+            if (IsHosting)
+                _arenaStatus.Text += _shareAddress.Length != 0
+                    ? $"\nHosting • {_hostingAddress}\nFriends on this local network can join:\nAddress: {_shareAddress} • Port: {_sharePort}"
+                    : _hostIsLocalOnly ? $"\nHosting • {_hostingAddress}\nLocal-only match; other computers cannot join."
+                    : $"\nLocal-network hosting on port {_sharePort}\nNo LAN address was found. Check your network connection to invite a friend.";
             if (!_session.IsServer && _roster.Players.TryGetValue(_roster.LocalPeerId, out var localTank))
             {
                 var damage = localTank.GetNode<TankDamageReceiver>("DamageReceiver");
@@ -329,12 +411,18 @@ public partial class ConnectionScreen : Control
             _matchStatus.Text = _roster.GetNode<NetworkMatch>("Match").MatchText;
             _scoreboard.Text = "FFA score\n" + (scores.Length == 0 ? "Waiting for players..." : scores);
             _arenaPanel.GetNode<Button>("ReturnMenu").Visible = MenuMode == "All" || Input.MouseMode != Input.MouseModeEnum.Captured;
+            _settingsButton.Visible = MenuMode == "All" || Input.MouseMode != Input.MouseModeEnum.Captured;
+            _copyAddress.Visible = IsHosting && _shareAddress.Length != 0 && Input.MouseMode != Input.MouseModeEnum.Captured;
+            bool chooseAddress = IsHosting && _shareAddresses.Length > 1 && Input.MouseMode != Input.MouseModeEnum.Captured;
+            _inviteHelp.Visible = chooseAddress;
+            _inviteAddress.Visible = chooseAddress;
             _matchBackground.Size = new Vector2(520, _arenaPanel.Size.Y + 16);
         }
     }
 
     public override void _UnhandledInput(InputEvent @event)
     {
+        if (PlayerSettings.GameplayInputBlocked) return;
         if (@event is InputEventKey key && key.Pressed && key.Keycode == Key.Escape)
             Input.MouseMode = Input.MouseModeEnum.Visible;
         else if (@event is InputEventMouseButton button && button.Pressed && button.ButtonIndex == MouseButton.Left
@@ -369,14 +457,17 @@ public partial class ConnectionScreen : Control
             return;
         }
         _hostingAddress = $"{ip}:{port}";
-        if (ip.Equals(IPAddress.Any))
-        {
-            foreach (string local in IP.GetLocalAddresses())
-                if (IPAddress.TryParse(local, out var candidate) && candidate.AddressFamily == AddressFamily.InterNetwork
-                    && !IPAddress.IsLoopback(candidate) && candidate.GetAddressBytes()[0] != 169)
-                { _hostingAddress = $"{local}:{port}"; break; }
-        }
-        _session.Join(ip.Equals(IPAddress.Any) ? "127.0.0.1" : ip.ToString(), port);
+        _shareAddresses = HostInviteAddresses.Build(ip.Equals(IPAddress.Any) ? IP.GetLocalAddresses() : new[] { ip.ToString() });
+        _shareAddress = _shareAddresses.Length == 0 ? "" : _shareAddresses[0];
+        _sharePort = port;
+        _hostIsLocalOnly = IPAddress.IsLoopback(ip);
+        if (_shareAddress.Length != 0) _hostingAddress = $"{_shareAddress}:{port}";
+        _inviteAddress.Clear();
+        foreach (string local in _shareAddresses) _inviteAddress.AddItem(local);
+        if (_shareAddresses.Length != 0) _inviteAddress.Select(0);
+        if (_session.Join(ip.Equals(IPAddress.Any) ? "127.0.0.1" : ip.ToString(), port))
+            _roster.GetNode<NetworkMovement>("Movement").BindLocalAuthority(
+                _hostedMatch.ServerRoster.GetNode<NetworkMovement>("Movement"));
     }
 
     private void StopHostedMatch()
@@ -385,6 +476,12 @@ public partial class ConnectionScreen : Control
         _hostedMatch.Stop();
         _hostedMatch.QueueFree();
         _hostedMatch = null;
+        _shareAddress = "";
+        _shareAddresses = System.Array.Empty<string>();
+        _inviteAddress?.Clear();
+        _copyFeedbackRemaining = 0;
+        _sharePort = 0;
+        _hostIsLocalOnly = false;
     }
 
     private void LeaveSession() { _session.Disconnect(); StopHostedMatch(); }

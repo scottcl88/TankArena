@@ -1,197 +1,45 @@
-# TankArena — Research Context and Lessons
+# TankArena — Design Research Context
 
-## Why this document exists
+## Inspiration credit and scope
 
-This captures the product lessons from the initial BZFlag/competitor research so future contributors and AI agents understand the reasoning behind the product direction.
+Classic community arena games, including [BZFlag](https://www.bzflag.org/), inspired an interest in approachable tank combat and player-run communities. This is design-history credit. TankArena's implementation, assets, interface, maps, terminology and tuning are independently developed.
 
-It is background context, not permission to copy another game's implementation or assets. `LEGAL_ORIGINALITY.md` and `AGENTS.md` control what may be reused.
+Research is background context; `LEGAL_ORIGINALITY.md` and `AGENTS.md` govern provenance. Product research never authorizes copying implementation or expressive content. Named comparisons should be limited to necessary credit or specific provenance records, rather than repeated in product descriptions, comments, notes or search metadata. TankArena should be described through its own player experience.
 
-## BZFlag: what matters to this project
+## Simple systems can create mastery
 
-BZFlag is historically important to TankArena because it proved that a mechanically simple first-person tank game can support deep, long-lived community play.
+Constrained vehicle movement, visible shots, jump timing, radar and ricochet geometry can interact to create a high skill ceiling. Players should understand the basics quickly and discover new decisions through play. Behavioral powerups may later change situations without adding equipment grind.
 
-The aspects worth learning from at a **design level** include:
+Maps are part of the weapon and movement systems. Angles, ramps, cover and lanes should support memorable shots and recognizable play styles. The current original BANK/PASS surface mix tests timing and deliberate bank angles as part of TankArena's identity; fresh-player evidence remains open.
 
-- constrained tank movement paired with simple, direct aiming controls;
-- jumping despite tanks being unrealistic candidates for jumping;
-- visible projectiles and dodge timing;
-- ricochet geometry that rewards prediction and map knowledge;
-- radar as a meaningful second information channel;
-- very fast death/respawn rhythm;
-- unusual flags/powerups that change behavior rather than just stats;
-- capture-the-flag and compact arena modes;
-- player-run servers;
-- configurable server rules;
-- custom maps;
-- plugins/extensibility;
-- leagues and community identity.
+## A useful game at small populations
 
-The lesson is not "copy BZFlag." The lesson is that a few simple interacting systems can produce a high skill ceiling and a strong creator/server community.
+Technical maintenance and improved rendering alone cannot establish a durable community. New-player clarity, discovery, a useful solo experience and low-friction hosting are product questions that need observed play.
 
-## BZFlag is maintained, but maintenance did not preserve population
+Bots make quiet sessions useful. The practice opponent uses conventional rules and the same motor, weapon and lifecycle contracts as the player. The multiplayer filler bot yields to a second human. Their different navigation capabilities remain documented rather than hidden behind a broad parity claim.
 
-The official BZFlag repository is still maintained and contains a very long development history. This is important because it weakens a simplistic theory that the community declined only because "the developers stopped updating it."
+Community servers offer ownership and variety, but too many empty destinations can fragment a small audience. Later discovery work should help players find active matches without removing advanced hosting control.
 
-Product implication:
+## Readability before breadth
 
-> Keeping software technically alive is not enough to keep a multiplayer ecosystem socially alive.
+A new player needs to understand movement, what caused a death, how radar helps, and when a shot banks or passes. Clear visual/audio feedback, practice, fast respawns and short rounds support learning. Test with unfamiliar players before assuming the interface explains itself.
 
-A successor needs better onboarding, population handling, discovery, creator workflow, and modern community UX in addition to competent software maintenance.
+Do not add modes, progression or platform complexity to compensate for unclear or unfun combat. Keep geometry, sound and visuals original and manageable for a small team.
 
-## BZ-Next lesson
+## Community creation, when justified
 
-Prior research identified BZ-Next as a serious renderer/modernization experiment that aims to preserve BZFlag compatibility and gameplay while modernizing rendering/technology.
-
-Product implication:
-
-> TankArena should not justify itself merely as "BZFlag with a newer renderer."
-
-Its differentiation should be an independently designed modern game/platform with creator/community features and low-friction play.
-
-## Rezarus lesson
-
-Rezarus is a modern arcade tank-arena competitor and is actively relevant to this idea.
-
-It demonstrates that:
-
-- modern visuals/engine technology can be applied to this genre;
-- the general first-person arcade tank concept is not unique to TankArena;
-- simply modernizing the surface-level shooter formula does not guarantee a large or durable population.
-
-Product implication:
-
-TankArena's long-term differentiation should emphasize:
-
-- open source;
-- community-operated servers;
-- integrated creation tools;
-- configurable rules;
-- strong low-population bot support;
-- Quick Play/discovery;
-- groups/events/leagues if the community justifies them;
-- easy self-hosting;
-- a recognizable original identity.
-
-Rezarus is a competitor/product reference only, never an implementation or asset source.
-
-## WinBolo 2.0 lesson
-
-The earlier research also identified WinBolo 2.0 as a useful modernization precedent for an older multiplayer tank game. Relevant ideas included modern networking, cross-platform play, creator/editor features, optional accounts, stats, replays, bots/programming concepts, and a supporter-style funding model while keeping the game free/open.
-
-Product implication:
-
-> A respectful modernization can preserve community ownership while adding modern infrastructure and usability.
-
-This is a strategic precedent, not a template to copy.
-
-## Why players liked BZFlag-like play
-
-Themes from historical/community research:
-
-### Simple rules with emergent mastery
-
-The player can understand "drive, aim, shoot, capture" quickly, while mastery comes from timing, angles, movement, prediction, and information.
-
-### Ricochets create memorable skill expression
-
-Geometry turns the map itself into part of the weapon system. Skilled players can intentionally create indirect shots rather than relying only on line-of-sight aim.
-
-### Radar changes the cognitive game
-
-Players are not simply reacting to what the camera sees. Radar creates anticipation and lets skilled players reason about threats and positions outside the immediate view.
-
-### Weird powerups create situations rather than grind
-
-Powerups that alter how weapons/movement/information work create tactical shifts without requiring RPG progression or weapon-stat spreadsheets.
-
-### Community servers make players participants
-
-A server can represent a specific community, map rotation, physics preference, league, or social group. Players can operate the ecosystem rather than merely queue into a publisher-controlled playlist.
-
-### Maps have personalities
-
-Simple geometry and rules can create recognizable play styles. This supports creator identity and replayability without requiring massive AAA content production.
-
-## Important weaknesses/risks learned from the old ecosystem
-
-### New-player friction
-
-Veterans can understand radar, map angles, ricochets, server conventions, and movement at a level that makes a newcomer die repeatedly without understanding why.
-
-TankArena response:
-
-- clear visual/audio feedback;
-- bot training;
-- approachable Quick Play;
-- readable radar;
-- sensible newcomer experiences;
-- fast respawn;
-- later matchmaking/discovery decisions that avoid throwing every new player directly into veteran-heavy environments.
-
-### Population fragmentation
-
-Community servers and custom experiences are powerful, but a small population split among many servers looks dead.
-
-TankArena response:
-
-- bots;
-- Quick Play;
-- featured rotations;
-- scheduled events;
-- active-match visibility;
-- community servers remain available without making a giant list of empty servers the only entrance.
-
-### Creator friction
-
-Classic community creation often requires external editors, manual files, hosting knowledge, and separate websites/forums.
-
-TankArena long-term response:
+Long-term creation should reduce the friction of external editors, manual files and specialist hosting workflows:
 
 > Create → Test → Invite → Publish
 
-The map editor and server configuration should eventually feel like part of the product, not a specialist side project.
+Community maps, rules, events and safe extensions should follow evidence of real needs. Accounts, integrated social systems and backend infrastructure remain deferred. Self-hosting and openness are product priorities; they do not establish a selected project license or public release.
 
-### Externalized community systems
+## Evidence to gather
 
-Historically, leagues, stats, forums, events, and identity often lived outside the game.
+- Can a fresh player explain the goal, last death and match result without coaching?
+- Does one-human bot play invite another attempt?
+- Can friends join, leave, reconnect and finish rounds across real machines?
+- What do players remember about TankArena's own surfaces, arenas and presentation?
+- Which creation or hosting tasks actually prevent community participation?
 
-TankArena response:
-
-Integrate the most valuable social/community functions over time, but only after core gameplay earns an audience. Do not build a social network before building a fun tank game.
-
-## Design thesis derived from the research
-
-TankArena should aim to become:
-
-> A lightweight open multiplayer tank arena platform where the immediate game is easy and ridiculous, mastery comes from movement/aim/radar/geometry, and the long-term ecosystem is powered by community servers, maps, rules, events, and safe extensibility.
-
-It should **not** become:
-
-> A realistic tank combat game with a BZFlag nostalgia skin.
-
-It should also **not** become:
-
-> A prettier clone that assumes old mechanics alone will regenerate the old player population.
-
-## Current application to the prototype
-
-The accepted M3 work applies the low-population lesson directly: the practice opponent uses conventional rule-based behavior and the same tank/weapon/lifecycle contracts as the player. M4 now begins with a separate local connection experiment. No external competitor implementation was consulted for steering, firing, collision, respawn, or networking code.
-
-The current bot is intentionally small. Stabilizing collision, safe respawn, understandable aim, and imperfect reactions is more important than adding pathfinding infrastructure or content breadth. This preserves the research conclusion—bots matter—without treating another game's bot behavior as an implementation template.
-
-## Research sources to revisit deliberately
-
-When product research is needed, useful starting points include:
-
-- https://www.bzflag.org/
-- https://forums.bzflag.org/ (may use anti-bot protection; manual review may be needed)
-- https://github.com/BZFlag-Dev/bzflag
-- BZFlag community/wiki/history materials
-- BZ-Next project materials
-- Rezarus public store/community materials
-- WinBolo 2.0 public project/store materials
-- historical BZFlag mailing-list/SourceForge/community discussions
-
-Remember: product-level research does not authorize copying implementation or expressive content.
-
-No new third-party research material, competitor code, maps, assets, UI, text, or tuning was incorporated in the current prototype handoff.
+Owner acceptance establishes the local prototype checkpoint. Separate-machine/group play and fresh-player identity evidence remain deferred gates. No competitor source, expressive material or exact tuning entered the prototype through this research.

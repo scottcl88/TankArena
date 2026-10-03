@@ -6,9 +6,11 @@ This file is the primary instruction set for AI coding agents working on TankAre
 
 ## 1. Project mission
 
-TankArena is an independently implemented, free and open-source, multiplayer arcade tank arena game inspired by the *general design philosophy* that made classic games such as BZFlag fun: easy-to-understand tank combat, high skill ceiling, jumping, ricocheting projectiles, radar awareness, fast respawns, strange powerups, community servers, custom maps, configurable rules, leagues/groups, and extensibility.
+TankArena is an independently implemented, free and open-source, multiplayer arcade tank arena game: easy-to-understand tank combat, high skill ceiling, jumping, ricocheting projectiles, radar awareness, fast respawns, strange powerups, community servers, custom maps, configurable rules, leagues/groups, and extensibility.
 
-TankArena is **not** a BZFlag remake, fork, sequel, compatibility layer, or reimplementation of BZFlag source code. It must develop its own identity, implementation, assets, UI, terminology, tuning, maps, networking, tools, and brand.
+TankArena must develop its own identity, implementation, assets, UI, terminology, tuning, maps, networking, tools, and brand. General design-history inspiration is credited in `docs/RESEARCH_CONTEXT.md`.
+
+Documentation, comments, notes, metadata and promotional text should lead with TankArena's own goals. Limit named references to other games to necessary inspiration credit or a specific provenance/legal record. Avoid repeated comparisons, successor/clone framing, keyword targeting or disparaging commentary. This wording policy preserves every no-copy rule below, including for BZFlag, Rezarus and other competitors.
 
 The intended experience is playful, quick, colorful, and skill-based. It is **not** a military simulator and must not drift toward realistic warfare, armor simulation, tech trees, ammunition simulation, historical factions, gritty combat, or complex vehicle progression.
 
@@ -18,15 +20,14 @@ These are engineering constraints, not optional style preferences.
 
 ### Never do the following without explicit human approval
 
-- Copy or translate BZFlag source code into this project.
-- Open BZFlag source files in order to reproduce their implementation details.
-- Copy code from Rezarus or another competing game.
-- Copy BZFlag or competitor maps, map layouts, meshes, textures, sounds, music, icons, logos, UI, documentation text, names, or other expressive assets.
+- Copy or translate another game's source code into this project.
+- Open another game's source files in order to reproduce their implementation details.
+- Copy competitor maps, map layouts, meshes, textures, sounds, music, icons, logos, UI, documentation text, names, or other expressive assets.
 - Recreate a distinctive asset or interface merely by tracing or closely matching a reference screenshot.
-- Use the BZFlag name, logo, tank icon, or branding in a way that suggests affiliation, endorsement, continuation, or official compatibility.
+- Use another game's name, logo, tank icon, or branding in a way that suggests affiliation, endorsement, continuation, or official compatibility.
 - Use a public third-party asset unless its license/provenance is documented and compatible with this project.
 - Treat an asset as safe merely because it is publicly downloadable.
-- Let an AI image/audio/model generator imitate a named living artist, a competitor's distinctive visual assets, or BZFlag's protected artwork.
+- Let an AI image/audio/model generator imitate a named living artist or a competitor's distinctive visual assets or protected artwork.
 - Add a third-party dependency, source file, model, audio file, texture, font, or other asset when its license is unclear.
 
 ### Allowed and encouraged
@@ -173,7 +174,7 @@ Until that answer is convincingly yes, avoid accounts, Steam integration, clans,
 - First-person/tank-height view is the primary balance target initially.
 - A third-person camera may be tested later and could become a server/ruleset option.
 
-These values are design starting points, not attempts to duplicate BZFlag's exact physics.
+These values are independently selected design starting points and remain subject to playtesting.
 
 ## 9. Decision hierarchy
 

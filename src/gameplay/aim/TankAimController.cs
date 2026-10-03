@@ -1,4 +1,5 @@
 using Godot;
+using TankArena.Preferences;
 
 namespace TankArena.Gameplay.Aim;
 
@@ -41,6 +42,7 @@ public partial class TankAimController : Node3D
 
     public override void _Input(InputEvent @event)
     {
+        if (PlayerSettings.GameplayInputBlocked) return;
         if (@event.IsActionPressed(CancelAction))
         {
             Godot.Input.MouseMode = Godot.Input.MouseModeEnum.Visible;
@@ -51,6 +53,7 @@ public partial class TankAimController : Node3D
 
     public override void _UnhandledInput(InputEvent @event)
     {
+        if (PlayerSettings.GameplayInputBlocked) return;
         if (@event is InputEventMouseButton mouseButton
             && mouseButton.ButtonIndex == MouseButton.Left
             && mouseButton.Pressed
@@ -77,6 +80,7 @@ public partial class TankAimController : Node3D
 
     private static void CaptureMouse()
     {
+        if (PlayerSettings.GameplayInputBlocked) return;
         Godot.Input.MouseMode = Godot.Input.MouseModeEnum.Captured;
     }
 
