@@ -1,0 +1,30 @@
+# TankArena — Release checklist
+
+Use this per candidate; record actual source revision, package version, date, reviewer and evidence. Unchecked items remain gates. This checklist does not authorize publishing.
+
+## Private local candidate
+
+- [ ] Preserve a reviewed clean source checkpoint; record commit, pinned engine/SDK and exact exported runtime. Run source guardrails, restore/audit, warning-free build, gameplay tests and relevant engine/network regressions.
+- [ ] Resolve the native advisory/source mapping in SECURITY_REVIEW.md; document affected/unaffected decisions against the actual shipped binaries. Do not use managed NuGet audit as native clearance.
+- [ ] Export the normal player package from that checkpoint. Verify hashes, actual external-binary inventory and all third-party notices; include reviewed player-readable privacy information and validate its presence/content.
+- [ ] Launch the unchanged complete package; separately identify any modified QA-copy evidence. Never distribute QA copies, private server/operator files, development logs or credentials.
+- [ ] Record the M9 clean Windows-profile result. Keep conditional other-machine, physical focus, interface/clipboard and round/map-transition evidence distinct.
+
+Private.4 has notices and local package evidence, but predates the current security changes. No candidate containing these fixes has completed this checklist.
+
+## Sharing source or a build beyond the current private workspace
+
+- [ ] Owner selects the source license, confirms compatible dependency/asset terms, and approves contributor terms appropriate to the scope. Add actual license text; provenance records alone do not license project code.
+- [ ] Owner selects the intended name and approves the specific sharing scope; retain necessary credit and originality constraints while presenting the project's own identity.
+- [ ] Establish and test the private vulnerability-reporting contact route; update SECURITY.md with actual supported releases and contact details.
+- [ ] Review PRIVACY.md against the candidate and intended hosting/log retention. Supply it with the player build and accessible source documentation.
+- [ ] Review the exact public artifact for secrets, personal data, local paths and private configuration; attach hash/source/runtime/notice evidence and open limitations.
+- [ ] Obtain approval for the concrete publication/visibility/distribution action. A private source push is not public-release approval.
+
+## Multiplayer invitations and server exposure
+
+- [ ] Complete deferred M5/M7 cross-machine reachability, join/rejoin, bot handoff, rotating rounds, operator removal and sustained group play. Local multi-process tests do not substitute for this evidence.
+- [ ] For any internet exposure, separately assess native decoding, connection churn/floods, resource/log limits, host identity/unencrypted traffic and operator controls. Define the hosting boundary and operating procedure before exposure.
+- [ ] Give testers the intended network/privacy limitations, reporting route and a verified complete normal package; share only the approved address/scope.
+
+M11 audience testing follows applicable gates. No accounts, hosted backend, marketing outreach or new game mode is required to finish this review.

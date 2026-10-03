@@ -88,6 +88,7 @@ public partial class NetworkScoreboard : Node
     public void ReceiveScores(int revision, int[] peers, int[] kills, int[] deaths, string[] names)
     {
         if (_session.IsServer || Multiplayer.GetRemoteSenderId() != 1 || revision <= _revision
+            || peers is null || kills is null || deaths is null || names is null
             || peers.Length > ConnectionProtocol.MaximumClients || peers.Length != kills.Length
             || peers.Length != deaths.Length || peers.Length != names.Length
             || peers.Distinct().Count() != peers.Length)

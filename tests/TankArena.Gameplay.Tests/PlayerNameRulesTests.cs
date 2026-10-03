@@ -12,6 +12,8 @@ internal static class PlayerNameRulesTests
         Check(PlayerNameRules.Normalize("<Ace>!") == "Ace", "Markup punctuation should be removed");
         Check(PlayerNameRules.Normalize(new string('A', 40)) == "Pilot", "Oversized requests should fall back");
         Check(PlayerNameRules.Normalize("   ") == "Pilot", "Blank names should fall back");
+        Check(PlayerNameRules.Normalize(null!) == "Pilot", "Null name should fall back");
+        Check(PlayerNameRules.Normalize(new string(' ', 100000)) == "Pilot", "Oversized whitespace should fall back");
         Check(PlayerNameRules.Normalize("1234567890123456789") == "1234567890123456", "Names should be bounded");
         Check(PlayerNameRules.MakeUnique("Pilot", new[] { "Pilot", "pilot 2" }) == "Pilot 3", "Duplicate names need a suffix");
         Check(PlayerNameRules.MakeUnique("1234567890123456", new[] { "1234567890123456" }) == "12345678901234 2",

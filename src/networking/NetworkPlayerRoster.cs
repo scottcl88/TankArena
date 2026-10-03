@@ -207,7 +207,6 @@ public partial class NetworkPlayerRoster : Node3D
             || !PlayerSpawnSlots.IsValidSnapshot(peers, slots, _spawns.Length))
         {
             RejectedRosterMessages++;
-            GD.Print("PLAYER_ROSTER_REJECTED");
             return;
         }
         Rebuild(peers, slots);

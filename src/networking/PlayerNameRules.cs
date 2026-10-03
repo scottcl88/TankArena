@@ -14,7 +14,7 @@ public static class PlayerNameRules
 
     public static string Normalize(string requested)
     {
-        if (string.IsNullOrWhiteSpace(requested) || requested.Length > MaximumRequestLength)
+        if (requested is null || requested.Length > MaximumRequestLength || string.IsNullOrWhiteSpace(requested))
             return DefaultName;
         var name = new StringBuilder(MaximumLength);
         bool pendingSpace = false;

@@ -22,6 +22,7 @@ public partial class NetworkCombat : Node
     public int RejectedCombatMessages { get; private set; }
     public int RejectedImpactMessages { get; private set; }
     public int RejectedFireRequests { get; private set; }
+    public int FireRequestPeerCount => _fireRequests.Count;
     public int ProtectedHitCount { get; private set; }
     public int LastProtectedHitShooter { get; private set; }
     public int Revision(int peer) => _revisions.GetValueOrDefault(peer);
@@ -31,7 +32,7 @@ public partial class NetworkCombat : Node
     private ConnectionSession _session = null!;
     private NetworkMovement _movement = null!;
     private readonly Dictionary<int, int> _revisions = new(), _available = new();
-    private readonly Dictionary<int, int> _lastFireRequest = new();
+    private readonly Dictionary<int, NetworkFireRequestGate> _fireRequests = new();
     private readonly Dictionary<int, (int Owner, StandardProjectile Shot)> _shots = new();
     private readonly Dictionary<int, Node3D> _replicas = new();
     private readonly Dictionary<int, (Vector3 From, Vector3 To, float Elapsed)> _shellFrames = new();
@@ -119,11 +120,12 @@ public partial class NetworkCombat : Node
     {
         int sender = Multiplayer.GetRemoteSenderId();
         if (!_session.IsServer || mapRevision != _roster.MapRevision || !MatchActive || !_session.ReadyClientIds.Contains(sender)
-            || !_roster.Players.TryGetValue(sender, out var tank) || _roster.IsBot(sender)
-            || sequence <= _lastFireRequest.GetValueOrDefault(sender)
-            || (long)sequence - _lastFireRequest.GetValueOrDefault(sender) > NetworkIntentBuffer.MaximumSequenceAdvance)
+            || !_roster.Players.TryGetValue(sender, out var tank) || _roster.IsBot(sender))
         { RejectedFireRequests++; return; }
-        _lastFireRequest[sender] = sequence;
+        if (!_fireRequests.TryGetValue(sender, out var gate))
+            _fireRequests.Add(sender, gate = new NetworkFireRequestGate());
+        if (!gate.Accept(sequence, Time.GetTicksMsec() / 1000.0))
+        { RejectedFireRequests++; return; }
         tank.GetNode<TankWeapon>("Weapon").TryFire();
     }
 
@@ -146,7 +148,7 @@ public partial class NetworkCombat : Node
     public override void _PhysicsProcess(double delta)
     {
         foreach (int peer in _revisions.Keys.Where(id => !_roster.Players.ContainsKey(id)).ToArray())
-        { _revisions.Remove(peer); _available.Remove(peer); _lastFireRequest.Remove(peer); }
+        { _revisions.Remove(peer); _available.Remove(peer); _fireRequests.Remove(peer); }
         if (!_session.IsServer || _session.State != "Listening") return;
         foreach (int id in _shots.Where(pair => !_roster.Players.ContainsKey(pair.Value.Owner)).Select(pair => pair.Key).ToArray())
         { _shots[id].Shot.QueueFree(); _shots.Remove(id); _dirty = true; }
@@ -198,6 +200,8 @@ public partial class NetworkCombat : Node
         Vector3[] positions, float[] headings, int[] available, int[] ids, int[] owners, Vector3[] shotPositions, Vector3[] velocities)
     {
         if (_session.IsServer || Multiplayer.GetRemoteSenderId() != 1 || tick <= _lastSnapshot
+            || peers is null || revisions is null || states is null || remaining is null || positions is null
+            || headings is null || available is null || ids is null || owners is null || shotPositions is null || velocities is null
             || peers.Length > ConnectionProtocol.MaximumClients || peers.Distinct().Count() != peers.Length
             || revisions.Length != peers.Length || states.Length != peers.Length || remaining.Length != peers.Length
             || positions.Length != peers.Length || headings.Length != peers.Length || available.Length != peers.Length
@@ -207,10 +211,15 @@ public partial class NetworkCombat : Node
         for (int i = 0; i < peers.Length; i++)
             if (peers[i] <= 1 || revisions[i] < 0 || states[i] < 0 || states[i] > 2 || !float.IsFinite(remaining[i])
                 || remaining[i] < 0 || remaining[i] > 2 || !positions[i].IsFinite() || !float.IsFinite(headings[i])
+                || positions[i].LengthSquared() > ConnectionProtocol.MaximumSnapshotMagnitude * ConnectionProtocol.MaximumSnapshotMagnitude
                 || available[i] < 0 || available[i] > 4)
             { RejectedCombatMessages++; return; }
         for (int i = 0; i < ids.Length; i++)
             if (ids[i] <= 0 || !peers.Contains(owners[i]) || !shotPositions[i].IsFinite() || !velocities[i].IsFinite())
+            { RejectedCombatMessages++; return; }
+        for (int i = 0; i < ids.Length; i++)
+            if (shotPositions[i].LengthSquared() > ConnectionProtocol.MaximumSnapshotMagnitude * ConnectionProtocol.MaximumSnapshotMagnitude
+                || velocities[i].LengthSquared() > ConnectionProtocol.MaximumSnapshotMagnitude * ConnectionProtocol.MaximumSnapshotMagnitude)
             { RejectedCombatMessages++; return; }
         _lastSnapshot = tick;
         for (int i = 0; i < peers.Length; i++)
@@ -284,7 +293,7 @@ public partial class NetworkCombat : Node
     {
         foreach (var entry in _shots.Values) if (GodotObject.IsInstanceValid(entry.Shot)) entry.Shot.QueueFree();
         foreach (var shot in _replicas.Values) if (GodotObject.IsInstanceValid(shot)) shot.QueueFree();
-        _shots.Clear(); _replicas.Clear(); _shellFrames.Clear(); _shellVelocities.Clear(); _revisions.Clear(); _available.Clear(); _lastFireRequest.Clear();
+        _shots.Clear(); _replicas.Clear(); _shellFrames.Clear(); _shellVelocities.Clear(); _revisions.Clear(); _available.Clear(); _fireRequests.Clear();
         _nextShot = _tick = _lastSnapshot = _impactSequence = _lastImpactSequence = 0;
         ProtectedHitCount = LastProtectedHitShooter = 0; _dirty = false; MatchActive = true;
     }

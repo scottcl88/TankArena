@@ -17,6 +17,8 @@ internal static class PlayerSpawnSlotsTests
         Check(roster.Remove(2) && roster.Assignments.ContainsKey(3), "Leave removed another peer");
         Check(roster.TryAssign(4, new[] { 0, 1 }, out slot) && slot == 0, "Freed slot not reusable");
         Check(PlayerSpawnSlots.IsValidSnapshot(new[] { 3, 4 }, new[] { 1, 0 }, 2), "Valid roster rejected");
+        Check(!PlayerSpawnSlots.IsValidSnapshot(null!, Array.Empty<int>(), 2), "Null peers accepted");
+        Check(!PlayerSpawnSlots.IsValidSnapshot(Array.Empty<int>(), null!, 2), "Null slots accepted");
         Check(!PlayerSpawnSlots.IsValidSnapshot(new[] { 3, 3 }, new[] { 0, 1 }, 2), "Duplicate peer accepted");
         Check(!PlayerSpawnSlots.IsValidSnapshot(new[] { 3, 4 }, new[] { 0, 0 }, 2), "Overlapping slot accepted");
         Check(!PlayerSpawnSlots.IsValidSnapshot(new[] { 1 }, new[] { 0 }, 2), "Reserved peer accepted");

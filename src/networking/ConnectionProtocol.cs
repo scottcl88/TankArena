@@ -10,6 +10,8 @@ public static class ConnectionProtocol
     public const int DefaultPort = 28740;
     public const int MaximumClients = 8;
     public const double TimeoutSeconds = 5.0;
+    // Generous envelope for this prototype's 64-unit arenas and ordinary shell speeds.
+    public const float MaximumSnapshotMagnitude = 1000;
 
     public static bool IsValidPort(int port) => port >= 1024 && port <= 65535;
 

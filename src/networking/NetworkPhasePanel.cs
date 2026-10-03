@@ -55,7 +55,6 @@ public partial class NetworkPhasePanel : Node
             || phaseTime < 0 || phaseTime >= _panel.CycleSeconds)
         {
             RejectedSnapshots++;
-            GD.Print("NETWORK_PHASE_REJECTED");
             return;
         }
         _lastReceivedSequence = sequence;

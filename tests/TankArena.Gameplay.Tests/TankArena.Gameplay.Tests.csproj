@@ -18,6 +18,7 @@
     <Compile Include="../../src/networking/ServerSettings.cs" Link="Networking/ServerSettings.cs" />
     <Compile Include="../../src/networking/NetworkSmoothingRules.cs" Link="Networking/NetworkSmoothingRules.cs" />
     <Compile Include="../../src/networking/NetworkIntentBuffer.cs" Link="Networking/NetworkIntentBuffer.cs" />
+    <Compile Include="../../src/networking/NetworkFireRequestGate.cs" Link="Networking/NetworkFireRequestGate.cs" />
     <Compile Include="../../src/networking/PlayerSpawnSlots.cs" Link="Networking/PlayerSpawnSlots.cs" />
     <Compile Include="../../src/networking/ConnectionProtocol.cs" Link="Networking/ConnectionProtocol.cs" />
     <Compile Include="../../src/networking/FfaMatchRules.cs" Link="Networking/FfaMatchRules.cs" />

@@ -29,6 +29,7 @@ internal static class Program
             CombatToneSynthesisTests.Run();
             PlayerSpawnSlotsTests.Run();
             NetworkIntentBufferTests.Run();
+            NetworkFireRequestGateTests.Run();
             NetworkSmoothingTests.Run();
             BotRecoveryTests.Run();
             EncounterTests.Run();

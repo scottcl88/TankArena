@@ -32,7 +32,7 @@ public sealed class PlayerSpawnSlots
 
     public static bool IsValidSnapshot(int[] peers, int[] slots, int capacity)
     {
-        if (peers.Length != slots.Length || peers.Length > capacity) return false;
+        if (peers is null || slots is null || peers.Length != slots.Length || peers.Length > capacity) return false;
         var peerSet = new HashSet<int>();
         var slotSet = new HashSet<int>();
         for (int i = 0; i < peers.Length; i++)

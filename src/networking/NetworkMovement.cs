@@ -181,12 +181,17 @@ public partial class NetworkMovement : Node
         float[] speeds, int[] grounded, int[] acknowledgements, int[] revisions)
     {
         if (_session.IsServer || Multiplayer.GetRemoteSenderId() != 1 || mapRevision != _roster.MapRevision || tick <= _lastReceivedTick
+            || peers is null || positions is null || headings is null || velocities is null
+            || speeds is null || grounded is null || acknowledgements is null || revisions is null
             || peers.Length > ConnectionProtocol.MaximumClients || positions.Length != peers.Length
             || headings.Length != peers.Length || velocities.Length != peers.Length || acknowledgements.Length != peers.Length
             || revisions.Length != peers.Length || speeds.Length != peers.Length || grounded.Length != peers.Length || peers.Distinct().Count() != peers.Length)
         { RejectedStateMessages++; return; }
         for (int i = 0; i < peers.Length; i++)
             if (peers[i] <= 1 || revisions[i] < 0 || !positions[i].IsFinite() || !velocities[i].IsFinite()
+                || positions[i].LengthSquared() > ConnectionProtocol.MaximumSnapshotMagnitude * ConnectionProtocol.MaximumSnapshotMagnitude
+                || velocities[i].LengthSquared() > ConnectionProtocol.MaximumSnapshotMagnitude * ConnectionProtocol.MaximumSnapshotMagnitude
+                || Math.Abs(speeds[i]) > ConnectionProtocol.MaximumSnapshotMagnitude
                 || !float.IsFinite(headings[i]) || !float.IsFinite(speeds[i]) || grounded[i] < 0 || grounded[i] > 1 || acknowledgements[i] < 0)
             { RejectedStateMessages++; return; }
         _lastReceivedTick = tick;
