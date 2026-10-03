@@ -49,6 +49,8 @@ The owner accepted the preceding M10 slice and directed continuation. See [SECUR
 
 Root SECURITY.md and PRIVACY.md plus RELEASE_CHECKLIST.md document current reporting/data behavior and applicable release gates. No new dependency/asset or provenance concern was introduced by the code. Native DiaSymReader advisory version/source mapping remains unresolved; managed audit is not native clearance. No new export: private.4 lacks these fixes. Smallest next step is native patch/source disposition, then a clean fixed package with player privacy information. No publication or internet exposure is authorized by this review.
 
+Private source checkpoint `5eb525269a1efd443455cfe9a0294f9a3ebd36c1` and [hosted main CI](https://github.com/scottcl88/TankArena/actions/runs/37156892834) pass. Source guardrails, all-project audits, analyzer-enabled Release builds and gameplay tests completed successfully. Follow-up changes record evidence only.
+
 ## 2026-10-03 — M10 notices and documentation identity
 
 See [M10_NOTICES_CHECKPOINT.md](M10_NOTICES_CHECKPOINT.md) for changed files, exact provenance, validation and remaining gates. Private.4 packages the reviewed notices. Private source checkpoint 162c155 is pushed and [hosted main CI](https://github.com/scottcl88/TankArena/actions/runs/37155241829) passes. Graphical editor/main, package flow and notice regressions pass; gameplay tuning and owner license/name decisions are unchanged.
