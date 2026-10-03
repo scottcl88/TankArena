@@ -1,6 +1,6 @@
 # Private Windows packaging
 
-Local validation is authorized and passed on 2026-10-02–03. Current build: **dist/TankArena-0.1.0-private.3-windows-x64**. Players open **TankArena.exe** with its complete folder. Source checks, normal graphical launch, exported QA flow and persistence pass. The owner accepted the delivered local checkpoint on 2026-10-03. Clean-profile/machine coverage and distribution notices remain open. See [M9_CLOSEOUT.md](M9_CLOSEOUT.md).
+Local validation is authorized and passed on 2026-10-02–03. Current notices-equipped build: **dist/TankArena-0.1.0-private.4-windows-x64**; private.3 remains the owner-accepted M9 baseline. Players open **TankArena.exe** with its complete folder. Source checks, normal graphical launch, exported QA flow and persistence pass. The owner accepted the delivered local checkpoint on 2026-10-03. Clean-profile/machine coverage and the remaining M10 release review stay open. Private.4 notice guard, normal launch and exported player/helper flow pass. See [M9_CLOSEOUT.md](M9_CLOSEOUT.md).
 
 ## Developer workflow
 
