@@ -51,6 +51,7 @@ try {
     Write-Host "Godot import and export diagnostics pass. Logs: $logFolder"
 
     Copy-Item -LiteralPath (Join-Path $projectRoot 'packaging\PLAYER_README.txt') -Destination (Join-Path $packagePath 'READ_ME.txt')
+    & (Join-Path $projectRoot 'packaging\Stage-PlayerPrivacy.ps1') -PackagePath $packagePath
     & (Join-Path $projectRoot 'packaging\Stage-ThirdPartyNotices.ps1') -PackagePath $packagePath
     $files = @(Get-ChildItem -LiteralPath $packagePath -Recurse -File -Force | Sort-Object FullName | ForEach-Object {
         [ordered]@{
@@ -70,6 +71,7 @@ try {
         target = 'windows-x64'
         distributionReview = 'pending'
         noticeInventory = 'godot-4.7.2-dotnet-10.0.12-windows-x64'
+        privacyReview = 'prototype-2026-10-03'
         files = $files
     } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $packagePath 'build-manifest.json') -Encoding UTF8
     & (Join-Path $projectRoot 'tests\Test-WindowsPackage.ps1') -PackagePath $packagePath

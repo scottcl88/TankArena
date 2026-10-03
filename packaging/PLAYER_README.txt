@@ -31,6 +31,8 @@ This is an unsigned private prototype using the internal TankArena codename.
 Distribution review and the project's public license/name decision are pending.
 Godot license information: https://godotengine.org/license
 Bundled software notices: THIRD_PARTY_NOTICES.txt and the licenses folder.
+Privacy information: PRIVACY.txt describes saved files, logs, network sharing
+and clipboard use. Connections are unencrypted; use trusted hosts/networks.
 Keep this staging build local until its bundled notices and sharing scope
 have been reviewed. Report the version and source revision from
 build-manifest.json with any problem. Share logs only after checking them

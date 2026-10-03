@@ -4,6 +4,7 @@ param(
     [switch]$Startup,
     [switch]$PlayerFlow,
     [switch]$AllowLegacyWithoutNotices,
+    [switch]$AllowLegacyWithoutPrivacy,
     [string]$GodotPath
 )
 $ErrorActionPreference = 'Stop'
@@ -40,6 +41,13 @@ foreach ($entry in $manifestFiles) {
         (Get-FileHash -LiteralPath $filePath -Algorithm SHA256).Hash -ine $entry.sha256) { throw "Package file changed: $($entry.path)" }
 }
 Write-Host 'Package layout, self-contained runtime declaration and SHA-256 inventory pass.'
+if ($manifest.PSObject.Properties.Name -contains 'privacyReview') {
+    if ($manifest.privacyReview -ne 'prototype-2026-10-03') { throw 'Unknown package privacy review.' }
+    & (Join-Path (Split-Path -Parent $PSScriptRoot) 'packaging\Stage-PlayerPrivacy.ps1') -PackagePath $PackagePath -VerifyOnly
+} else {
+    if (-not $AllowLegacyWithoutPrivacy) { throw 'Package lacks reviewed privacy information. Use -AllowLegacyWithoutPrivacy only for historical local evidence.' }
+    Write-Host 'Historical package has no reviewed privacy information; distribution review remains pending.'
+}
 if ($manifest.PSObject.Properties.Name -contains 'noticeInventory') {
     if ($manifest.noticeInventory -ne 'godot-4.7.2-dotnet-10.0.12-windows-x64') { throw 'Unknown package notice inventory.' }
     & (Join-Path (Split-Path -Parent $PSScriptRoot) 'packaging\Stage-ThirdPartyNotices.ps1') -PackagePath $PackagePath -VerifyOnly
@@ -127,5 +135,5 @@ try {
 }
 
 # Reread the inventory after all owned processes exit; probes must not alter the package.
-& $PSCommandPath -PackagePath $PackagePath
-if ($Startup) { & $PSCommandPath -PackagePath $normalPath }
+& $PSCommandPath -PackagePath $PackagePath -AllowLegacyWithoutPrivacy:$AllowLegacyWithoutPrivacy -AllowLegacyWithoutNotices:$AllowLegacyWithoutNotices
+if ($Startup) { & $PSCommandPath -PackagePath $normalPath -AllowLegacyWithoutPrivacy:$AllowLegacyWithoutPrivacy -AllowLegacyWithoutNotices:$AllowLegacyWithoutNotices }
