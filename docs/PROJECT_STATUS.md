@@ -49,7 +49,7 @@ The owner approved pushing and continuing. The previous checkpoint is pushed wit
 
 [STATIC_NATIVE_INPUT_REVIEW.md](STATIC_NATIVE_INPUT_REVIEW.md) records actual editor map contributions from AccessKit/EGL/GLES/NIR/ANGLE, embedded Rust versions and ANGLE's Chromium zlib fork. Notice aggregation/advisory closure and template map evidence remain open. Files changed: native build helper, lifecycle and bounds patches/manifests, reusable PowerShell/GDScript regression and review/status/roadmap/decision docs. No C# gameplay, tuning, new product dependency, installed-tool or private.5/catalog change.
 
-Smallest next step: exact static Windows dependency closure and required notice/advisory review, then a reviewed clean-source player package. Shipped SVG, broader coverage, environment/multiplayer and owner release gates remain open. This increment's local validation does not establish its hosted CI until pushed.
+Smallest next step: exact static Windows dependency closure and required notice/advisory review, then a reviewed clean-source player package. Shipped SVG, broader coverage, environment/multiplayer and owner release gates remain open. Private checkpoint `4706dab8d5baa884c291f16e49f26732916db89f` is pushed; [hosted main CI](https://github.com/scottcl88/TankArena/actions/runs/37233189859) passes source guardrails, pinned restore/audit, game build, gameplay tests and relay build. Final native records match build-helper/output hashes; original private.5 package layout, privacy, 189 binary hashes and four notices pass. Hosted CI does not compile the custom native engine.
 
 ## 2026-10-04 — M10 isolated patched engine built and validated
 
