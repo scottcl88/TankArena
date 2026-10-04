@@ -38,7 +38,7 @@ This evidence is same-machine local testing, with targeted RPC payloads after de
 
 **Current broader finding:** [BROAD_NATIVE_REVIEW.md](BROAD_NATIVE_REVIEW.md) records an open ThorVG SVG parser advisory in the pinned engine source, plus caller/platform exclusions and incomplete advisory coverage. Private.5 remains local with distribution review pending. Prepare reviewed engine remediation before external distribution or untrusted creator-content ingestion.
 
-**Prepared remediation, 2026-10-04:** [SVG_BACKPORT_REVIEW.md](SVG_BACKPORT_REVIEW.md) records a licensed exact-source backport and passing focused native boundary tests. No installed editor/templates or player binaries changed; complete engine build/regressions and finding closure remain pending.
+**Prepared remediation, 2026-10-04:** [SVG_BACKPORT_REVIEW.md](SVG_BACKPORT_REVIEW.md) records a licensed exact-source backport and passing focused native boundary tests. The later [isolated custom-engine increment](CUSTOM_ENGINE_BUILD.md) builds/validates editor/release template plus an original size-query caller guard. Installed tools/player binaries remain unchanged; input notices/linkage, shutdown diagnostic, catalog/player-package promotion and closure remain pending.
 
 **Follow-up, 2026-10-03:** The specific DiaSymReader/MsQuic version/source questions below are now mapped and dispositioned in [NATIVE_ADVISORY_REVIEW.md](NATIVE_ADVISORY_REVIEW.md). Signed-runtime hash equality and exact source dependency metadata identify the patched DiaSymReader package; independent MsQuic Schannel package hash equality resolves its version/variant. No toolchain change. The original investigation below is historical; broader native review and release gates remain.
 

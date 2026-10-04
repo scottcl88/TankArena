@@ -1,6 +1,6 @@
 # M10 — Targeted SVG backport preparation
 
-Prepared and tested 2026-10-04. **The source backport is reviewable and locally tested; no replacement engine or fixed player package has been built. The shipped dependency finding remains open.**
+Prepared and tested 2026-10-04. **The backport and original caller guard have a locally validated isolated editor/release-template/research export; see [CUSTOM_ENGINE_BUILD.md](CUSTOM_ENGINE_BUILD.md). Installed tools/private.5 are unchanged; the shipped finding remains open.**
 
 ## Change and provenance
 
@@ -24,6 +24,8 @@ Native log: `.godot/svg-native-final.log`; final native fixture: `.godot/svg-bac
 Earlier attempts encountered Windows line-ending conversion, incomplete compiler environment, upstream/extraction warnings, and one Application Control launch rejection. Those attempts are not passing evidence. The final standard compile/run succeeds with no policy change or security-control bypass. No hostile SVG was loaded into the installed editor or player package. These are focused prefix tests, not full SVG parsing, sanitizer/fuzz coverage, rendering correctness or a complete engine build. No relevant C# changes occurred, so restore/build/gameplay/editor checks were not rerun locally for this source-only increment; prior evidence remains historical.
 
 ## Promotion gate and next step
+
+The subsequent [full-engine increment](CUSTOM_ENGINE_BUILD.md) supersedes the build-environment uncertainty below and adds the original size-query caller guard and native/managed/API/SVG/editor/game/network/research-export evidence. This page preserves the focused-check checkpoint; promotion/notices/package review remains open.
 
 The prepared direction is a custom Godot .NET 4.7.2 build with this minimal backport, preserving the pinned SDK and game contract. Before replacing the official editor/templates or package catalog, record the explicit toolchain decision and establish a complete reproducible native build environment. Build editor and appropriate export templates from the exact engine source, retain patch/build provenance and licenses, review resulting binary inventory/notices, then repeat import, gameplay/network regression, clean-source export, normal graphical launch and package validation. Inspect complete parser behavior against the upstream fixes before closing the advisory disposition.
 

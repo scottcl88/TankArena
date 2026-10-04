@@ -17,16 +17,22 @@ foreach ($file in $manifest.baseline.PSObject.Properties) {
     Assert-Hash (Join-Path $source $file.Name) $file.Value
 }
 # A fixture may contain only the three verified inputs, so no Git checkout is required.
-& git -c core.autocrlf=false -c core.eol=lf -C $source apply --check -- $patch
-if ($LASTEXITCODE -ne 0) { throw 'Patch dry-run failed.' }
 $fixture = Join-Path $projectRoot ('.godot/svg-backport-' + [Guid]::NewGuid().ToString('N'))
 foreach ($file in $manifest.baseline.PSObject.Properties) {
     $target = Join-Path $fixture $file.Name
     New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $source $file.Name) -Destination $target
 }
-& git -c core.autocrlf=false -c core.eol=lf -C $fixture apply -- $patch
-if ($LASTEXITCODE -ne 0) { throw 'Fixture patch application failed.' }
+$previousCeiling = $env:GIT_CEILING_DIRECTORIES
+try {
+    # A fixture inside the project must not discover its parent repository and
+    # silently skip patches whose paths fall outside Git's subdirectory prefix.
+    $env:GIT_CEILING_DIRECTORIES = $projectRoot
+    & git -c core.autocrlf=false -c core.eol=lf -C $fixture apply --check -- $patch
+    if ($LASTEXITCODE -ne 0) { throw 'Fixture patch dry-run failed.' }
+    & git -c core.autocrlf=false -c core.eol=lf -C $fixture apply -- $patch
+    if ($LASTEXITCODE -ne 0) { throw 'Fixture patch application failed.' }
+} finally { $env:GIT_CEILING_DIRECTORIES = $previousCeiling }
 foreach ($file in $manifest.patched.PSObject.Properties) {
     Assert-Hash (Join-Path $fixture $file.Name) $file.Value
 }

@@ -1,0 +1,10 @@
+{
+  "godotCommit": "ed1daf0bf001b61586d9930840f2f1394092c079",
+  "sourceFile": "modules/svg/image_loader_svg.cpp",
+  "baselineSha256": "e4b3bb5735fcd0ceddb01af4ad14d170611b1d86041614407f2c919edf3684bb",
+  "patchedSha256": "c658a53159249365ba65b3726923625912d85285a74af45a68a71c0a652f1107",
+  "patchSha256": "3876384cf75d4f0e3431c94700b1e9b62db49b279b82531bff4dc722523b5651",
+  "provenance": "Original TankArena caller validation in the existing MIT-licensed Godot source; not an upstream advisory fix.",
+  "licensePath": "packaging/notices/GODOT_LICENSE.txt",
+  "licenseSha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80"
+}

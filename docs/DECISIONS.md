@@ -478,6 +478,13 @@ Expose the same settings after Escape in practice and network play. An owned mod
 
 Retain default all-interface GUI hosting and the first eligible IPv4 suggestion, but offer a session-local Address to share selector after Escape when multiple addresses exist. Filter/deduplicate/bound candidates through an independently implemented pure helper; a specific bind offers only its address. Never infer adapter reachability, change the bind when selecting, or persist the choice. Show brief feedback for an explicit address-only clipboard copy. Keep loopback/no-address behavior, separate ports, authority/protocol/tuning and firewall/network configuration unchanged. Add pure rule checks to the existing PR/main gameplay-test path and conditional GUI checks without clipboard writes. No external dependency/asset or license/name decision; real adapter, other-machine and package evidence remain open.
 
+## D-069 — Build an isolated Godot 4.7.2 SVG remediation candidate
+
+- Date: 2026-10-04
+- Status: Custom build/validation authorized by owner continuation after the reviewed patch and proposed full-engine next step; production promotion pending evidence.
+- Decision: Build the exact Godot source `ed1daf0bf001b61586d9930840f2f1394092c079` with the two-file maintainer SVG backport and original caller size-query guard found during full-loader validation, using the complete installed Windows x64 Build Tools. Keep all downloaded build inputs and resulting editor/templates in ignored workspace directories. Preserve Godot.NET.Sdk 4.7.2, .NET SDK 10.0.401, net10.0, C# 12 and the game renderer/authority contract. Record exact archive hashes, upstream sources/licenses, build flags, compiler/SDK versions, patched source and output hashes.
+- Gate: A successful compilation is not promotion or native clearance. Validate complete SVG behavior, generated managed API compatibility, editor/gameplay/network behavior and a clean export with reviewed binary inventory/notices before replacing official tools/catalogs or closing the shipped finding. Owner public license/name/contact/sharing and other environment/multiplayer gates remain separate.
+
 ## D-068 — Validate restricted exports through isolated QA resource packs
 
 - Date: 2026-10-03

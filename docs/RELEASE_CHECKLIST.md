@@ -10,7 +10,7 @@ Use this per candidate; record actual source revision, package version, date, re
 - [x] Launch the unchanged complete package; separately identify any modified QA-copy evidence. Private.5 normal startup and isolated QA flow pass. Never distribute QA copies, private server/operator files, development logs or credentials.
 - [ ] Record the M9 clean Windows-profile result. Keep conditional other-machine, physical focus, interface/clipboard and round/map-transition evidence distinct.
 - [ ] Disposition/remediate the open ThorVG SVG finding and incomplete native coverage in BROAD_NATIVE_REVIEW.md before distribution. A source-group version inventory and passing startup are not native clearance. No new untrusted SVG/image/font or creator-script ingestion until relevant review.
-  The prepared patch and native prefix evidence are in SVG_BACKPORT_REVIEW.md; full-engine build, provenance and regression/package validation remain required before closure.
+  SVG_BACKPORT_REVIEW.md records patch/prefix evidence; CUSTOM_ENGINE_BUILD.md records passing isolated full-engine/managed/API/SVG/game/network/research-export checks. Input notices/linkage, transient shutdown diagnostic and reviewed clean-source player package remain required before promotion/closure.
 
 Private.5 contains the accepted security fixes and reviewed privacy information, with clean source provenance and passing local package evidence. This checklist remains incomplete: clean-profile and applicable distribution/multiplayer gates are open. Private.4 predates the fixes.
 

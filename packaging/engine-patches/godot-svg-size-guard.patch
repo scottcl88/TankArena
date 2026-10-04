@@ -1,0 +1,18 @@
+diff --git a/modules/svg/image_loader_svg.cpp b/modules/svg/image_loader_svg.cpp
+index 13bda43..9c55730 100644
+--- a/modules/svg/image_loader_svg.cpp
++++ b/modules/svg/image_loader_svg.cpp
+@@ -86,8 +86,11 @@ Error ImageLoaderSVG::create_image_from_utf8_buffer(Ref<Image> p_image, const ui
+ 		tvg::Paint::rel(picture);
+ 		return ERR_INVALID_DATA;
+ 	}
+-	float fw, fh;
+-	picture->size(&fw, &fh);
++	float fw = 0.0f, fh = 0.0f;
++	if (picture->size(&fw, &fh) != tvg::Result::Success || !Math::is_finite(fw) || !Math::is_finite(fh) || fw <= 0.0f || fh <= 0.0f) {
++		tvg::Paint::rel(picture);
++		return ERR_INVALID_DATA;
++	}
+ 
+ 	uint32_t width = MAX(1, std::round(fw * p_scale));
+ 	uint32_t height = MAX(1, std::round(fh * p_scale));
