@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory)][string]$InputsPath,
     [ValidateSet('editor','template_debug','template_release')][string]$Target = 'editor',
     [ValidateRange(1,12)][int]$Jobs = 6,
-    [switch]$ConfigureOnly
+    [switch]$ConfigureOnly,
+    [switch]$LinkageReport
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
@@ -15,6 +16,10 @@ $patchManifest = Get-Content (Join-Path $bundle 'svg-backport.json') -Raw | Conv
 $patch = Join-Path $bundle 'thorvg-svg-bounds.patch'
 $guardManifest = Get-Content (Join-Path $bundle 'svg-loader-guard.json') -Raw | ConvertFrom-Json
 $guardPatch = Join-Path $bundle 'godot-svg-size-guard.patch'
+$editorManifest = Get-Content (Join-Path $bundle 'editor-doc-lifecycle.json') -Raw | ConvertFrom-Json
+$editorPatch = Join-Path $bundle 'godot-editor-doc-lifecycle.patch'
+$boundsManifest = Get-Content (Join-Path $bundle 'empty-bounds-guard.json') -Raw | ConvertFrom-Json
+$boundsPatch = Join-Path $bundle 'thorvg-empty-bounds-guard.patch'
 function Assert-Hash([string]$Path, [string]$Hash) {
     if (!(Test-Path -LiteralPath $Path -PathType Leaf) -or (Get-FileHash -LiteralPath $Path).Hash -ne $Hash) {
         throw "Engine build input mismatch: $Path"
@@ -47,6 +52,12 @@ Assert-Hash (Join-Path $bundle 'THORVG_LICENSE.txt') $patchManifest.licenseSha25
 if ($guardManifest.godotCommit -ne $patchManifest.godotCommit) { throw 'Caller guard targets a different engine.' }
 Assert-Hash $guardPatch $guardManifest.patchSha256
 Assert-Hash (Join-Path $projectRoot $guardManifest.licensePath) $guardManifest.licenseSha256
+if ($editorManifest.godotCommit -ne $patchManifest.godotCommit) { throw 'Editor guard targets a different engine.' }
+Assert-Hash $editorPatch $editorManifest.patchSha256
+Assert-Hash (Join-Path $projectRoot $editorManifest.licensePath) $editorManifest.licenseSha256
+if ($boundsManifest.godotCommit -ne $patchManifest.godotCommit) { throw 'Bounds guard targets a different engine.' }
+Assert-Hash $boundsPatch $boundsManifest.patchSha256
+Assert-Hash (Join-Path $projectRoot $boundsManifest.licensePath) $boundsManifest.licenseSha256
 foreach ($archive in $inputs.archives) {
     $archivePath = Join-Path $projectRoot $archive.path
     Assert-Hash $archivePath $archive.sha256
@@ -70,7 +81,7 @@ if ($changed.Count -eq 0) {
     & (Join-Path $projectRoot 'tests/Test-ThorvgSvgBackport.ps1') -SourcePath $source
     & git -c core.autocrlf=false -c core.eol=lf -C $source apply -- $patch
     if ($LASTEXITCODE -ne 0) { throw 'Cannot apply reviewed backport.' }
-} elseif (@($changed | Where-Object { $_ -notin $patchManifest.patched.PSObject.Properties.Name -and $_ -ne $guardManifest.sourceFile }).Count) {
+} elseif (@($changed | Where-Object { $_ -notin $patchManifest.patched.PSObject.Properties.Name -and $_ -ne $guardManifest.sourceFile -and $_ -ne $editorManifest.sourceFile -and $_ -ne $boundsManifest.sourceFile }).Count) {
     throw 'Unreviewed engine source changes.'
 }
 foreach ($file in $patchManifest.patched.PSObject.Properties) {
@@ -84,6 +95,22 @@ if ((Get-FileHash $guardSource).Hash -eq $guardManifest.baselineSha256) {
     if ($LASTEXITCODE -ne 0) { throw 'Caller guard application failed.' }
 }
 Assert-Hash $guardSource $guardManifest.patchedSha256
+$editorSource = Join-Path $source $editorManifest.sourceFile
+if ((Get-FileHash $editorSource).Hash -eq $editorManifest.baselineSha256) {
+    & git -c core.autocrlf=false -c core.eol=lf -C $source apply --check -- $editorPatch
+    if ($LASTEXITCODE -ne 0) { throw 'Editor guard dry-run failed.' }
+    & git -c core.autocrlf=false -c core.eol=lf -C $source apply -- $editorPatch
+    if ($LASTEXITCODE -ne 0) { throw 'Editor guard application failed.' }
+}
+Assert-Hash $editorSource $editorManifest.patchedSha256
+$boundsSource = Join-Path $source $boundsManifest.sourceFile
+if ((Get-FileHash $boundsSource).Hash -eq $boundsManifest.baselineSha256) {
+    & git -c core.autocrlf=false -c core.eol=lf -C $source apply --check -- $boundsPatch
+    if ($LASTEXITCODE -ne 0) { throw 'Bounds guard dry-run failed.' }
+    & git -c core.autocrlf=false -c core.eol=lf -C $source apply -- $boundsPatch
+    if ($LASTEXITCODE -ne 0) { throw 'Bounds guard application failed.' }
+}
+Assert-Hash $boundsSource $boundsManifest.patchedSha256
 if ((dotnet --version).Trim() -ne '10.0.401' -or $LASTEXITCODE -ne 0) { throw 'Pinned .NET SDK unavailable.' }
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
 $vs = (& $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath).Trim()
@@ -117,14 +144,18 @@ for ($i=0; $i -lt $buildArguments.Count; $i++) {
     }
 }
 if ($ConfigureOnly) { $buildArguments += '-n' }
+if ($LinkageReport) { $buildArguments += 'linkflags=/MAP /VERBOSE:LIB' }
 $record = [ordered]@{
     godotCommit=$patchManifest.godotCommit; patchSha256=$patchManifest.patchSha256
     callerGuardSha256=$guardManifest.patchSha256
+    editorLifecycleSha256=$editorManifest.patchSha256
+    emptyBoundsSha256=$boundsManifest.patchSha256
     inputManifestSha256=(Get-FileHash $inputsFile).Hash.ToLowerInvariant()
     compilerVersion=(Get-Item $compiler).VersionInfo.FileVersion
     compilerSha256=(Get-FileHash $compiler).Hash.ToLowerInvariant()
     dotnetSdk='10.0.401'; pythonVersion=(& python --version); sconsVersion='4.10.1'
     buildName=$env:BUILD_NAME; target=$Target; arguments=$buildArguments; configureOnly=$ConfigureOnly.IsPresent
+    linkageReport=$LinkageReport.IsPresent
     compilerSelectionHookSha256=(Get-FileHash (Join-Path $PSScriptRoot 'engine-build/site_init.py')).Hash.ToLowerInvariant()
     buildScriptSha256=(Get-FileHash $PSCommandPath).Hash.ToLowerInvariant()
     msgfmtAdapterSha256=(Get-FileHash (Join-Path $PSScriptRoot 'engine-build/msgfmt.py')).Hash.ToLowerInvariant()

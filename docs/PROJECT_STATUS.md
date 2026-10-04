@@ -39,9 +39,17 @@ Do not silently retarget or upgrade these values. Confirm the installed versions
 | M7 — Community Server Foundation | Local feature slices owner accepted; integration checkpoint passes | Saved settings, server-selected maps, and optional round-boundary rotation are implemented. Local terminal controls are accepted; saved server addresses are implemented. Saved-address workflow is owner accepted. Broader moderation as justified and real cross-machine/group validation remain open. |
 | M8 — Repository and Contribution Readiness | Foundation checkpoint complete | Private backup, contributor guidance, clean-checkout validation and first pinned Windows CI run pass. PR/main guardrails, change-aware tests, analyzers and audits implemented; full hosted main validation passes. Actual PR event/optional AI review remain unexercised; M9 unified GUI is locally validated. |
 | M9 — Standalone Desktop Experience | Owner-accepted local desktop checkpoint; clean-profile validation open | Owner accepted the delivered private.3 build/checkpoint on 2026-10-03. Pinned source, engine, normal export/launch, isolated QA flow and persistence checks pass. Clean Windows profile, conditional other-machine coverage and detailed adapter/clipboard/round-map-transition evidence remain unverified. Notices/public-sharing gates belong to M10. |
-| M10 — Security, Licensing, and Release Review | Patched engine candidate locally validated; promotion open | Editor/template, managed/API/SVG and graphical gameplay/network/research export pass. Original caller guard added. Input notices/linkage, transient editor shutdown diagnostic, reviewed catalog/package and broader gates remain; private.5 unchanged. |
+| M10 — Security, Licensing, and Release Review | Patched engine candidate locally validated; promotion open | Editor/template, managed/API/SVG and graphical gameplay/network/research export pass. Original caller guard added. Input notice/advisory closure, template linkage, reviewed catalog/package and broader gates remain; private.5 unchanged. |
 | M11 — Limited Marketing and Audience Test | Planned | Limited opt-in feedback after accessible multiplayer, a usable build, and public-sharing review; no outreach has begun. |
 | M12–M14 — Creator, Social, Extensibility | Later | Their conditional gates remain. |
+
+## 2026-10-04 — M10 editor lifecycle and static linkage increment
+
+The owner approved pushing and continuing. The previous checkpoint is pushed with passing CI. [EDITOR_DOC_LIFECYCLE_REVIEW.md](EDITOR_DOC_LIFECYCLE_REVIEW.md) records reproduction of the editor shutdown access violation, exact linker-map diagnosis, an original MIT editor-only lifecycle patch and isolated portable-profile regression. The lifecycle editor passes 16 stale imports across two batches and Windows crash-event checks. Repeated SVG validation then exposed unwritten bounds inside ThorVG; a separately recorded original MIT bounds-query guard fixes that path. Both native targets rebuild cleanly. The final editor passes another eight stale imports, cold/warm imports, unchanged native API, ten consecutive SVG rendering/rejection/recovery runs and strict graphical editor/main checks. Pinned restore/build/gameplay tests also pass with zero warnings/errors. Refreshed normal research export matches the rebuilt template and runs graphically for 90 frames without warnings/errors; it is not a clean-source player package. No new human playtest is claimed.
+
+[STATIC_NATIVE_INPUT_REVIEW.md](STATIC_NATIVE_INPUT_REVIEW.md) records actual editor map contributions from AccessKit/EGL/GLES/NIR/ANGLE, embedded Rust versions and ANGLE's Chromium zlib fork. Notice aggregation/advisory closure and template map evidence remain open. Files changed: native build helper, lifecycle and bounds patches/manifests, reusable PowerShell/GDScript regression and review/status/roadmap/decision docs. No C# gameplay, tuning, new product dependency, installed-tool or private.5/catalog change.
+
+Smallest next step: exact static Windows dependency closure and required notice/advisory review, then a reviewed clean-source player package. Shipped SVG, broader coverage, environment/multiplayer and owner release gates remain open. This increment's local validation does not establish its hosted CI until pushed.
 
 ## 2026-10-04 — M10 isolated patched engine built and validated
 
@@ -53,7 +61,7 @@ Files: Build-PatchedGodot.ps1, engine-build tooling/input records, original call
 
 Next: actual native linkage/input notice aggregation/advisory review and investigation of one unexplained editor shutdown diagnostic (repeat import/graphical checks clean), then reviewed catalog and clean-source player package/exported-flow checks. Shipped SVG finding, incomplete native coverage, M9 environments, real multiplayer and owner license/name/contact/sharing gates remain open.
 
-Local source/guardrail, syntax/hash/document-link/whitespace and wording-policy checks pass. Private backup and hosted CI for this increment are pending; local native/application validation above does not establish hosted validation.
+Local source/guardrail, syntax/hash/document-link/whitespace and wording-policy checks pass. Private checkpoint `25112019a50e9b13d76d278f77a1e74584b5dfe7` was pushed after explicit owner approval; [hosted main CI](https://github.com/scottcl88/TankArena/actions/runs/37230656841) passes. Hosted application CI does not build the custom native engine.
 
 ## 2026-10-04 — M10 SVG backport prepared and tested
 

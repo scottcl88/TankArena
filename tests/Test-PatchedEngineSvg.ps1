@@ -8,6 +8,7 @@ if (!$record.completed -or $record.configureOnly -or $record.target -ne 'editor'
     $record.godotCommit -ne 'ed1daf0bf001b61586d9930840f2f1394092c079' -or
     $record.patchSha256 -ne 'aed625da714bb5e23c91513fb9ed3ce35512447e7976a9c2ec55924aa37438d3' -or
     $record.callerGuardSha256 -ne '3876384cf75d4f0e3431c94700b1e9b62db49b279b82531bff4dc722523b5651' -or
+    $record.emptyBoundsSha256 -ne 'ca25aac246409066cbfbb3e7364e77ea2a249ea1f1d1e5960994afe33a91b6fa' -or
     $record.buildName -ne 'tankarena-svg2' -or
     @($record.outputs | Where-Object { $_.name -eq (Split-Path -Leaf $engine) -and $_.sha256 -eq $hash }).Count -ne 1) {
     throw 'SVG fixture requires a completed reviewed native editor build with matching executable hash.'

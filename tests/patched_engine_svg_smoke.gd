@@ -33,8 +33,8 @@ func _initialize() -> void:
 		print("PATCHED_SVG_EXPECTED_INVALID_BEGIN case=", index)
 		var image := Image.new()
 		var error := image.load_svg_from_buffer(buffers[index])
-		# ThorVG explicitly defaults dimensionless documents to 1 x 1. A failed
-		# size query must be rejected, rather than allocating from unwritten values.
+		# A dimensionless buffer may retain a 1 x 1 default or fail cleanly.
+		# Failed or empty bounds must never allocate from unwritten values.
 		if (error == OK and image.get_size() != Vector2i(1, 1)) or (error != OK and not image.is_empty()):
 			push_error("Dimensionless SVG produced unexpected canvas dimensions.")
 			quit(1)

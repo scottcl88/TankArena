@@ -4,7 +4,8 @@
 # Preserve upstream notice bytes for their recorded hashes, including final blank lines.
 packaging/notices/* -text whitespace=-blank-at-eof,cr-at-eol
 packaging/engine-patches/THORVG_LICENSE.txt -text whitespace=-blank-at-eof,cr-at-eol
-*.patch text eol=lf whitespace=-blank-at-eol,-space-before-tab
+# Patch context can end in a source blank line and retain indentation.
+*.patch text eol=lf whitespace=-blank-at-eof,-blank-at-eol,-space-before-tab
 *.py text eol=lf
 *.cs text eol=lf
 *.gd text eol=lf

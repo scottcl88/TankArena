@@ -1,0 +1,11 @@
+{
+  "godotCommit": "ed1daf0bf001b61586d9930840f2f1394092c079",
+  "sourceFile": "editor/doc/editor_help.cpp",
+  "baselineSha256": "52ec5bc7720d7f35d61d99a35354bddae8eb23963c8da06abc4f449e5571725e",
+  "patchedSha256": "1a3bae471ae723c24d6d8284b5643cdf251c0d001a1523171fbf2117b54e0cb0",
+  "patchSha256": "8bca2e52989d3d91c44e8223a764ee9cc93f6c146b0451dfcb590ce14aeb21d3",
+  "provenance": "Original TankArena lifecycle checks in existing MIT Godot editor documentation code; not attributed to an upstream fix.",
+  "licensePath": "packaging/notices/GODOT_LICENSE.txt",
+  "licenseSha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80",
+  "scope": "editor-only; reject deferred cache work after editor or documentation teardown"
+}
