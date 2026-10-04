@@ -3,6 +3,9 @@
 
 # Preserve upstream notice bytes for their recorded hashes, including final blank lines.
 packaging/notices/* -text whitespace=-blank-at-eof,cr-at-eol
+packaging/engine-patches/THORVG_LICENSE.txt -text whitespace=-blank-at-eof,cr-at-eol
+*.patch text eol=lf whitespace=-blank-at-eol
+*.py text eol=lf
 *.cs text eol=lf
 *.gd text eol=lf
 *.gdshader text eol=lf

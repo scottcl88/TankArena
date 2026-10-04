@@ -37,4 +37,6 @@ Run `tests/Test-ThirdPartyNotices.ps1 -PackagePath <build-folder>` to check reje
 
 ## Remaining M10 work
 
+The source-only [SVG backport bundle](../packaging/engine-patches/README.md) retains its upstream MIT notice and exact fix/target/hash provenance. It is excluded from player exports and has not replaced a runtime. A future custom-engine build requires fresh binary and notice review; existing catalog hashes are not automatically updated by preparation.
+
 Review security/authority, malformed packets and resource bounds, dependency advisories, logs/privacy, secrets and release provenance. Establish a private disclosure route and release checklist; obtain owner license, public-name and sharing-scope decisions. Clean Windows-profile and real cross-machine/group gates remain open. Notice staging alone does not establish internet safety, source-license compatibility with an unselected license, or permission to share the build.

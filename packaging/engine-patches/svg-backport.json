@@ -1,0 +1,16 @@
+{
+  "godotCommit": "ed1daf0bf001b61586d9930840f2f1394092c079",
+  "upstreamFix": "8b054ced971d8a1a964594093437f27acbf5ed54",
+  "baseline": {
+    "thirdparty/thorvg/src/loaders/svg/tvgSvgLoader.cpp": "bf819638a342649941a8397f95d1f7f51bba38484f47aa978b4373b92c07bcca",
+    "thirdparty/thorvg/src/loaders/svg/tvgXmlParser.cpp": "eef142ac757dfb3a5a5ed39aa457f4db95bfb2b6e5f78db61c857b1705e8441c",
+    "thirdparty/thorvg/src/loaders/svg/tvgXmlParser.h": "fc116fc8aee0032c19520de6793ae98931ca9e8920ea72629bfe357535aca561"
+  },
+  "patched": {
+    "thirdparty/thorvg/src/loaders/svg/tvgSvgLoader.cpp": "5ec6b90c21f66a97b0a8dbc760902351a9f27a97ce0b9a8b8691019de7a504c2",
+    "thirdparty/thorvg/src/loaders/svg/tvgXmlParser.cpp": "ae4ff6fd332dfccac5d62fc0f291d8dba607c11a7aee1d5d0bfab883b84dab0c",
+    "thirdparty/thorvg/src/loaders/svg/tvgXmlParser.h": "fc116fc8aee0032c19520de6793ae98931ca9e8920ea72629bfe357535aca561"
+  },
+  "patchSha256": "aed625da714bb5e23c91513fb9ed3ce35512447e7976a9c2ec55924aa37438d3",
+  "licenseSha256": "74242cdc4ccaebc73fa04fbd52a538429eae2be7a231f9eaf1dbf59d2bedc16b"
+}

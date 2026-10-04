@@ -38,6 +38,8 @@ This evidence is same-machine local testing, with targeted RPC payloads after de
 
 **Current broader finding:** [BROAD_NATIVE_REVIEW.md](BROAD_NATIVE_REVIEW.md) records an open ThorVG SVG parser advisory in the pinned engine source, plus caller/platform exclusions and incomplete advisory coverage. Private.5 remains local with distribution review pending. Prepare reviewed engine remediation before external distribution or untrusted creator-content ingestion.
 
+**Prepared remediation, 2026-10-04:** [SVG_BACKPORT_REVIEW.md](SVG_BACKPORT_REVIEW.md) records a licensed exact-source backport and passing focused native boundary tests. No installed editor/templates or player binaries changed; complete engine build/regressions and finding closure remain pending.
+
 **Follow-up, 2026-10-03:** The specific DiaSymReader/MsQuic version/source questions below are now mapped and dispositioned in [NATIVE_ADVISORY_REVIEW.md](NATIVE_ADVISORY_REVIEW.md). Signed-runtime hash equality and exact source dependency metadata identify the patched DiaSymReader package; independent MsQuic Schannel package hash equality resolves its version/variant. No toolchain change. The original investigation below is historical; broader native review and release gates remain.
 
 Managed restore audit passed, but it does not establish clearance of all native binaries in the exported runtime. Godot's [advisory page](https://github.com/godotengine/godot/security/advisories) had no published advisories at review time; absence is not evidence that its code has no vulnerabilities.
@@ -52,4 +54,4 @@ The inventory also includes `msquic.dll` version `2.5.10.154561281`; record sour
 
 [PRIVACY.md](../PRIVACY.md) is now staged byte-for-byte as player-readable PRIVACY.txt, referenced by READ_ME.txt and required by new package validation. Historical packages without it require explicit -AllowLegacyWithoutPrivacy for inventory-only evidence. Follow [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). Specific native mapping is dispositioned; prepare and verify a fixed clean local candidate. Owner license/name/sharing decisions and broader native review remain required before public release.
 
-All implementation and test code is original project work using existing Godot/.NET APIs. No new dependency, external asset or competitor material was introduced.
+The application security implementation and its test code are original project work using existing Godot/.NET APIs. That slice introduced no dependency, external asset or competitor material. The later prepared engine backport separately records upstream MIT source provenance in SVG_BACKPORT_REVIEW.md.

@@ -45,6 +45,8 @@ The official release listing checked on 2026-10-03 still identifies 4.7.2 as the
 
 ## Validation and next work
 
+**2026-10-04 follow-up:** [SVG_BACKPORT_REVIEW.md](SVG_BACKPORT_REVIEW.md) records a prepared maintainer-fix backport, source/license hashes and passing focused native prefix tests. No installed engine or player binary changed. Full-engine promotion and the shipped finding remain open.
+
 The existing exported startup fixture now probes only trusted original SVG/regex inputs in an isolated QA PCK. Actual production EXE/DLL files are unchanged. Private.5 reports `PACKAGED_NATIVE_CAPABILITIES svg=true regex=true`; normal graphical startup and package/privacy/notice hashes pass before and after. Logs: `.godot/packaged-check-d60831fd41f6490b89cd9378d5ec4d60`. This establishes capabilities, not vulnerability remediation. No new normal package was produced for this review.
 
 Private source checkpoint `836d76a5edd2c9bbc4371186f608ec4e6fafa521` is pushed; [hosted main CI](https://github.com/scottcl88/TankArena/actions/runs/37162304824) passes source guardrails, managed audits, analyzer-enabled Release builds and gameplay tests. Review JSON parsing, local document links, whitespace and the final original-package recheck pass. Follow-up changes record evidence only.

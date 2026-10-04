@@ -1,0 +1,69 @@
+--- a/thirdparty/thorvg/src/loaders/svg/tvgSvgLoader.cpp
++++ b/thirdparty/thorvg/src/loaders/svg/tvgSvgLoader.cpp
+@@ -3190,22 +3190,13 @@
+     loader->level++;
+     attrs = xmlFindAttributesTag(content, length);
+ 
+-    if (!attrs) {
+-        //Parse the empty tag
+-        attrs = content;
+-        while ((attrs != nullptr) && *attrs != '>') attrs++;
+-        if (empty) attrs--;
+-    }
+-
+-    if (attrs) {
+-        //Find out the tag name starting from content till sz length
+-        sz = attrs - content;
+-        while ((sz > 0) && (isspace(content[sz - 1]))) sz--;
+-        if ((unsigned)sz >= sizeof(tagName)) return;
+-        strncpy(tagName, content, sz);
+-        tagName[sz] = '\0';
+-        attrsLength = length - sz;
+-    }
++    //Find out the tag name starting from content till sz length
++    sz = attrs - content;
++    while ((sz > 0) && (isspace((unsigned char)content[sz - 1]))) sz--;
++    if ((unsigned)sz >= sizeof(tagName)) return;
++    strncpy(tagName, content, sz);
++    tagName[sz] = '\0';
++    attrsLength = length - sz;
+ 
+     if ((method = _findGroupFactory(tagName))) {
+         //Group
+@@ -3649,20 +3640,12 @@
+     loader->level++;
+     attrs = xmlFindAttributesTag(content, length);
+ 
+-    if (!attrs) {
+-        //Parse the empty tag
+-        attrs = content;
+-        while ((attrs != nullptr) && *attrs != '>') attrs++;
+-    }
+-
+-    if (attrs) {
+-        sz = attrs - content;
+-        while ((sz > 0) && (isspace((unsigned char)content[sz - 1]))) sz--;
+-        if ((unsigned)sz >= sizeof(tagName)) return false;
+-        strncpy(tagName, content, sz);
+-        tagName[sz] = '\0';
+-        attrsLength = length - sz;
+-    }
++    sz = attrs - content;
++    while ((sz > 0) && (isspace((unsigned char)content[sz - 1]))) sz--;
++    if ((unsigned)sz >= sizeof(tagName)) return false;
++    strncpy(tagName, content, sz);
++    tagName[sz] = '\0';
++    attrsLength = length - sz;
+ 
+     if ((method = _findGroupFactory(tagName))) {
+         if (!loader->doc) {
+--- a/thirdparty/thorvg/src/loaders/svg/tvgXmlParser.cpp
++++ b/thirdparty/thorvg/src/loaders/svg/tvgXmlParser.cpp
+@@ -558,5 +558,5 @@
+         }
+     }
+ 
+-    return nullptr;
+-}
++    return itrEnd;
++}
