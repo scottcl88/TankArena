@@ -51,6 +51,8 @@ Files: packaging/engine-patches bundle, Test-ThorvgSvgBackport.ps1, thorvg_svg_b
 
 Next: explicit custom Godot .NET 4.7.2 backport/build direction, complete editor/template build provenance and relevant regression/package validation before replacement or finding closure. The shipped SVG finding and distribution review remain open; M9 environment, broader native coverage, real multiplayer and owner license/name/contact/sharing gates remain.
 
+Private checkpoint `c7e9a878bedcf489a3ddbcd66fffa08468c2d050` and [hosted main CI](https://github.com/scottcl88/TankArena/actions/runs/37224219298) pass: source review/guardrails, pinned SDK, restore/audit, game build, gameplay rule tests and relay build. This hosted application build is not a custom native engine build. Committed patch/license hashes, Python/PowerShell syntax, document links and whitespace pass; only the three established necessary inspiration/provenance references remain.
+
 ## 2026-10-03 — M10 broader native review and open SVG finding
 
 The owner accepted private.5 and the prior mapping/package slice, then directed continuation. [BROAD_NATIVE_REVIEW.md](BROAD_NATIVE_REVIEW.md) records exact engine source metadata, 67 source groups, the actual native output, 11 Windows-runtime advisory dispositions and targeted input-facing library review. This is a completed review increment with findings, not comprehensive native clearance.
