@@ -18,6 +18,8 @@ Offline and full ignored source/archive/object evidence checks pass. Ten native 
 
 Next: complete ANGLE derived-work source/header coverage and exact-fork advisory review, followed by Mesa and fixed-runtime notice closure. Distribution remains pending; existing shipped findings, M9 environments, real multiplayer and owner release gates remain open.
 
+Private implementation checkpoint `9f0b31b04c712aafcd89668bcec59f3989111cc9` is pushed. Full [hosted CI run 37373843715](https://github.com/scottcl88/TankArena/actions/runs/37373843715) passes source guardrails, pinned SDK verification, dependency restore/audit, Release game build/gameplay tests and relay build. Notice/source/object and package guard evidence above is local; CI does not build the custom engine or run graphical probes. The seven retained legal/attribution files also match their recorded hashes directly in the Git commit.
+
 ## M10 fixed engine integration checkpoint — 2026-10-04
 
 The isolated editor and release template now link the fixed Rust 1.97.1 AccessKit component. Forced relinks, exact single-member archive substitution, preserved prior outputs and restored supplied SDK bytes are implemented. Ordinary/diagnostic code sections match; both maps contain 1,997 AccessKit public-symbol entries. See [FIXED_ENGINE_INTEGRATION.md](FIXED_ENGINE_INTEGRATION.md) and `packaging/engine-build/fixed-engine-review.json` for exact records, hashes and limitations.
