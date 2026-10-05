@@ -11,6 +11,18 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 $source = (Resolve-Path -LiteralPath $SourcePath).Path
 $inputsFile = (Resolve-Path -LiteralPath $InputsPath).Path
 $inputs = Get-Content -LiteralPath $inputsFile -Raw | ConvertFrom-Json
+$replacement = $null
+if ($inputs.PSObject.Properties.Name -contains 'accesskitReplacement') {
+    $replacement = $inputs.accesskitReplacement
+    $fixed = Get-Content (Join-Path $PSScriptRoot 'engine-build/accesskit-fixed-review.json') -Raw | ConvertFrom-Json
+    if (!$fixed.build.completed -or $replacement.sha256 -ne $fixed.build.librarySha256 -or
+        $replacement.archivePath -ne '.godot/engine-build/archives/accesskit-c-0.22.3.zip' -or
+        $replacement.sourceRevision -ne $fixed.build.sourceRevision -or $replacement.rustVersion -ne '1.97.1' -or
+        $replacement.originalSha256 -ne '298e80ac2837631fd5ed6ebffee3f61d622725459d64aebe1a6693dde11878e7' -or
+        $replacement.archiveEntry -ne 'accesskit-c-0.22.3/lib/windows/x86_64/msvc/static/accesskit.lib') {
+        throw 'Unreviewed AccessKit replacement.'
+    }
+}
 $bundle = Join-Path $PSScriptRoot 'engine-patches'
 $patchManifest = Get-Content (Join-Path $bundle 'svg-backport.json') -Raw | ConvertFrom-Json
 $patch = Join-Path $bundle 'thorvg-svg-bounds.patch'
@@ -25,7 +37,7 @@ function Assert-Hash([string]$Path, [string]$Hash) {
         throw "Engine build input mismatch: $Path"
     }
 }
-function Assert-ExtractedArchive([string]$ArchivePath, [string]$ExtractedPath) {
+function Assert-ExtractedArchive([string]$ArchivePath, [string]$ExtractedPath, [string]$RelativeArchivePath) {
     $directory = [IO.Path]::GetFullPath($ExtractedPath) + [IO.Path]::DirectorySeparatorChar
     $zip = [IO.Compression.ZipFile]::OpenRead($ArchivePath)
     try {
@@ -36,6 +48,10 @@ function Assert-ExtractedArchive([string]$ArchivePath, [string]$ExtractedPath) {
             $stream = $entry.Open()
             try { $expected = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream)) }
             finally { $stream.Dispose() }
+            if ($replacement -and $RelativeArchivePath -eq $replacement.archivePath -and $entry.FullName -eq $replacement.archiveEntry) {
+                if ($expected.ToLowerInvariant() -ne $replacement.originalSha256) { throw 'Replacement differs from publisher archive baseline.' }
+                $expected = $replacement.sha256
+            }
             Assert-Hash $file $expected
         }
     } finally { $zip.Dispose() }
@@ -62,7 +78,7 @@ foreach ($archive in $inputs.archives) {
     $archivePath = Join-Path $projectRoot $archive.path
     Assert-Hash $archivePath $archive.sha256
     if ($archive.extractedPath) {
-        Assert-ExtractedArchive $archivePath (Join-Path $projectRoot $archive.extractedPath)
+        Assert-ExtractedArchive $archivePath (Join-Path $projectRoot $archive.extractedPath) $archive.path
     }
 }
 foreach ($library in $inputs.libraries) {
@@ -151,6 +167,7 @@ $record = [ordered]@{
     editorLifecycleSha256=$editorManifest.patchSha256
     emptyBoundsSha256=$boundsManifest.patchSha256
     inputManifestSha256=(Get-FileHash $inputsFile).Hash.ToLowerInvariant()
+    accesskitReplacement=$replacement
     compilerVersion=(Get-Item $compiler).VersionInfo.FileVersion
     compilerSha256=(Get-FileHash $compiler).Hash.ToLowerInvariant()
     dotnetSdk='10.0.401'; pythonVersion=(& python --version); sconsVersion='4.10.1'

@@ -19,3 +19,7 @@ The Windows AccessKit subset and retained license/advisory evidence are now reco
 `tests/inspect_native_linkage.py` records static map contributions only after verifying diagnostic and baseline code identity; it rejects different code. Successful local template evidence and changed-code rejection checks pass.
 
 Next: review a fixed-compiler AccessKit rebuild and finish toolchain coverage, Mesa/ANGLE per-component notices and exact-fork advisory review. None of these observations updates the package catalog or closes a finding. Installed tools and private.5 are unchanged; public sharing, owner license/name/contact decisions and environment/multiplayer gates remain open.
+
+## Fixed AccessKit integration — 2026-10-04
+
+The original maps/inputs above remain historical evidence. [FIXED_ENGINE_INTEGRATION.md](FIXED_ENGINE_INTEGRATION.md) records the subsequent fixed-library editor/template maps, each with 1,997 AccessKit public-symbol entries, ordinary/diagnostic code identity and passing native regressions. Supplied SDK inputs are restored. Native notice/advisory closure and package promotion remain open.

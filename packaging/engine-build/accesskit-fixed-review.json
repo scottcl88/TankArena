@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "checkedDate": "2026-10-04",
-  "status": "rebuilt component; engine integration and distribution review pending",
+  "status": "rebuilt component integrated into isolated editor/template; locally validated; distribution review pending",
   "build": {
     "completed": true,
     "purpose": "isolated candidate; native integration and distribution review pending",
@@ -105,7 +105,7 @@
     }
   ],
   "remaining": [
-    "Integrate rebuilt library into isolated engine editor/template and validate accessibility, SVG, shutdown, API, graphical game/network and normal export",
+    "Complete new-runtime supplemental source/notice closure and reviewed player packaging",
     "Finish new-runtime supplemental source/notice closure and Mesa/ANGLE coverage",
     "Reviewed catalog, clean-source package and owner release gates"
   ],
@@ -118,5 +118,6 @@
   "wrapperNoticeFiles": [
     "packaging/engine-build/accesskit-notices/accesskit-LICENSE-MIT.txt",
     "packaging/engine-build/accesskit-notices/accesskit-LICENSE-APACHE.txt"
-  ]
+  ],
+  "engineIntegration": "packaging/engine-build/fixed-engine-review.json"
 }

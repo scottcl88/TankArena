@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 1,
+  "checkedDate": "2026-10-04",
+  "reviewStatus": "isolated candidate locally validated; not distribution clearance",
+  "componentLibrarySha256": "cac98942e8f514413849caaa96872e2465ff94a72528f1226236bfd768a1075e",
+  "suppliedSdkRestoredSha256": "298e80ac2837631fd5ed6ebffee3f61d622725459d64aebe1a6693dde11878e7",
+  "integrationWrapperSha256": "d6bd884afa84117d3148c7c25538683a83da01b95da0d2540b19f70c6a064ad2",
+  "inputManifest": {
+    "purpose": "isolated local candidate, not distribution clearance",
+    "sconsPath": ".godot/engine-build/pythonpackages",
+    "mesaPath": ".godot/engine-build/deps/mesa",
+    "anglePath": ".godot/engine-build/deps/angle",
+    "accesskitPath": ".godot/engine-build/deps/accesskit-root/accesskit-c-0.22.3",
+    "archives": [
+      {
+        "path": ".godot/engine-build/archives/accesskit-c-0.22.3.zip",
+        "sha256": "41b30b1382d03b225b6f7e8721269a32557a68065804f3797bdffc34a3273498",
+        "extractedPath": ".godot/engine-build/deps/accesskit-root"
+      },
+      {
+        "path": ".godot/engine-build/archives/godot-angle-static-x86_64-msvc-release.zip",
+        "sha256": "ccca7ac3d989858f853ad1a84d1a791f10ae5ced0b3b88cadc27204ffe34147b",
+        "extractedPath": ".godot/engine-build/deps/angle"
+      },
+      {
+        "path": ".godot/engine-build/archives/godot-nir-static-x86_64-msvc-release.zip",
+        "sha256": "f7796c97657fab348774906dc938bb46fbfd1e45434244141fc8886e5e4b5530",
+        "extractedPath": ".godot/engine-build/deps/mesa"
+      },
+      {
+        "path": ".godot/engine-build/wheels/scons-4.10.1-py3-none-any.whl",
+        "sha256": "bd9d1c52f908d874eba92a8c0c0a8dcf2ed9f3b88ab956d0fce1da479c4e7126"
+      }
+    ],
+    "libraries": [
+      {
+        "path": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+        "sha256": "4212a16caf5617e75f417387b90459180f6de976d7e33d6a077c629ca04b72ef"
+      },
+      {
+        "path": ".godot/engine-build/deps/angle/libEGL.windows.x86_64.lib",
+        "sha256": "4a5f10be525d991e3d5817ee8449335d46c07a5a7471b4468ed6b4b2cfc54f46"
+      },
+      {
+        "path": ".godot/engine-build/deps/angle/libGLES.windows.x86_64.lib",
+        "sha256": "9de20eea788b323b76b338a724489eda23cd59b08d984ecac8ca9db2b32f24d3"
+      },
+      {
+        "path": ".godot/engine-build/deps/mesa/bin/libNIR.windows.x86_64.lib",
+        "sha256": "ee0d5e29a46d5bf55a5fbdad0192d63a61161dcf7efb8309187c48e7ac8c20a5"
+      },
+      {
+        "path": ".godot/engine-build/deps/accesskit-root/accesskit-c-0.22.3/lib/windows/x86_64/msvc/static/accesskit.lib",
+        "sha256": "cac98942e8f514413849caaa96872e2465ff94a72528f1226236bfd768a1075e"
+      }
+    ],
+    "msgfmtSource": ".godot/engine-build/gettext/msgfmt.py",
+    "msgfmtPath": ".godot/engine-build/gettext",
+    "files": [
+      {
+        "path": ".godot/engine-build/gettext/msgfmt.py",
+        "sha256": "4465cbeac03dc656431b5b876bac00440e9b592234fb7c7cd15167553a7db54f"
+      },
+      {
+        "path": ".godot/engine-build/gettext/CPYTHON_LICENSE",
+        "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
+      }
+    ],
+    "accesskitReplacement": {
+      "archivePath": ".godot/engine-build/archives/accesskit-c-0.22.3.zip",
+      "archiveEntry": "accesskit-c-0.22.3/lib/windows/x86_64/msvc/static/accesskit.lib",
+      "originalSha256": "298e80ac2837631fd5ed6ebffee3f61d622725459d64aebe1a6693dde11878e7",
+      "sha256": "cac98942e8f514413849caaa96872e2465ff94a72528f1226236bfd768a1075e",
+      "sourceRevision": "826d672661f9453c8b269ab3946dbcbae6300555",
+      "rustVersion": "1.97.1",
+      "componentBuildRecordSha256": "0f057a05420a490437d1656a34bf7517e2ac857ab726dd12b70f4336753c2294"
+    }
+  },
+  "builds": {
+    "editor": {
+      "godotCommit": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "patchSha256": "aed625da714bb5e23c91513fb9ed3ce35512447e7976a9c2ec55924aa37438d3",
+      "callerGuardSha256": "3876384cf75d4f0e3431c94700b1e9b62db49b279b82531bff4dc722523b5651",
+      "editorLifecycleSha256": "8bca2e52989d3d91c44e8223a764ee9cc93f6c146b0451dfcb590ce14aeb21d3",
+      "emptyBoundsSha256": "ca25aac246409066cbfbb3e7364e77ea2a249ea1f1d1e5960994afe33a91b6fa",
+      "inputManifestSha256": "d5244881451f35527ec7802bcb7dafedae89f836d24c37484bd6d79ca1f7d71d",
+      "accesskitReplacement": {
+        "archivePath": ".godot/engine-build/archives/accesskit-c-0.22.3.zip",
+        "archiveEntry": "accesskit-c-0.22.3/lib/windows/x86_64/msvc/static/accesskit.lib",
+        "originalSha256": "298e80ac2837631fd5ed6ebffee3f61d622725459d64aebe1a6693dde11878e7",
+        "sha256": "cac98942e8f514413849caaa96872e2465ff94a72528f1226236bfd768a1075e",
+        "sourceRevision": "826d672661f9453c8b269ab3946dbcbae6300555",
+        "rustVersion": "1.97.1",
+        "componentBuildRecordSha256": "0f057a05420a490437d1656a34bf7517e2ac857ab726dd12b70f4336753c2294"
+      },
+      "compilerVersion": "19.51.36257.0",
+      "compilerSha256": "315a654ea116864516a1674858e587e535e3bc3045ff32ed2f2739a2c1ec5640",
+      "dotnetSdk": "10.0.401",
+      "pythonVersion": "Python 3.14.7",
+      "sconsVersion": "4.10.1",
+      "buildName": "tankarena-svg2",
+      "target": "editor",
+      "arguments": [
+        "platform=windows",
+        "target=editor",
+        "arch=x86_64",
+        "module_mono_enabled=yes",
+        "module_text_server_fb_enabled=no",
+        "d3d12=yes",
+        "angle=yes",
+        "accesskit=yes",
+        "winrt=yes",
+        "use_pix=no",
+        "agility_sdk_path=",
+        "debug_symbols=no",
+        "lto=none",
+        "warnings=all",
+        "werror=yes",
+        "mssdk_version=10.0.26100.0",
+        "mesa_libs=C:\\Users\\scott\\Documents\\TankArena\\tank-arena-project-instructions\\.godot\\engine-build\\deps\\mesa",
+        "angle_libs=C:\\Users\\scott\\Documents\\TankArena\\tank-arena-project-instructions\\.godot\\engine-build\\deps\\angle",
+        "accesskit_sdk_path=C:\\Users\\scott\\Documents\\TankArena\\tank-arena-project-instructions\\.godot\\engine-build\\deps\\accesskit-root\\accesskit-c-0.22.3",
+        "-j6",
+        "--site-dir=C:\\Users\\scott\\Documents\\TankArena\\tank-arena-project-instructions\\packaging\\engine-build"
+      ],
+      "configureOnly": false,
+      "linkageReport": false,
+      "compilerSelectionHookSha256": "739333bb1e6f0e38d0b16c423c44cfb807855606895174c8ce4d753bca2b1753",
+      "buildScriptSha256": "1057dc7520d1ceb87334a7411e7aceaa37265801a40d936a06b4ef7531d67eac",
+      "msgfmtAdapterSha256": "c605eada607d5861233a33b031e92aad8cdc11df39385584cc22444001f56a5b",
+      "msgfmtLauncherSha256": "f4de144c2effd935bc4b4140a2b8bed854d2437548ad9d35d2de6e5380f0dd37",
+      "startedUtc": "2026-10-05T02:24:32.3677861Z",
+      "completed": true,
+      "finishedUtc": "2026-10-05T02:24:52.0516055Z",
+      "nativeVersion": "4.7.2.stable.mono.tankarena-svg2.ed1daf0bf",
+      "outputs": [
+        {
+          "name": "godot.windows.editor.x86_64.mono.console.exe",
+          "bytes": 301056,
+          "sha256": "180b4a1050ee1691481ff3dde26645c14f83b01873b1c4fe533197aecf49345a"
+        },
+        {
+          "name": "godot.windows.editor.x86_64.mono.exe",
+          "bytes": 184913920,
+          "sha256": "6e40223e348dfd03f137ed7a21c8104e0c46ad381cdd52082e2129ccee4928f9"
+        }
+      ]
+    },
+    "template_release": {
+      "godotCommit": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "patchSha256": "aed625da714bb5e23c91513fb9ed3ce35512447e7976a9c2ec55924aa37438d3",
+      "callerGuardSha256": "3876384cf75d4f0e3431c94700b1e9b62db49b279b82531bff4dc722523b5651",
+      "editorLifecycleSha256": "8bca2e52989d3d91c44e8223a764ee9cc93f6c146b0451dfcb590ce14aeb21d3",
+      "emptyBoundsSha256": "ca25aac246409066cbfbb3e7364e77ea2a249ea1f1d1e5960994afe33a91b6fa",
+      "inputManifestSha256": "d5244881451f35527ec7802bcb7dafedae89f836d24c37484bd6d79ca1f7d71d",
+      "accesskitReplacement": {
+        "archivePath": ".godot/engine-build/archives/accesskit-c-0.22.3.zip",
+        "archiveEntry": "accesskit-c-0.22.3/lib/windows/x86_64/msvc/static/accesskit.lib",
+        "originalSha256": "298e80ac2837631fd5ed6ebffee3f61d622725459d64aebe1a6693dde11878e7",
+        "sha256": "cac98942e8f514413849caaa96872e2465ff94a72528f1226236bfd768a1075e",
+        "sourceRevision": "826d672661f9453c8b269ab3946dbcbae6300555",
+        "rustVersion": "1.97.1",
+        "componentBuildRecordSha256": "0f057a05420a490437d1656a34bf7517e2ac857ab726dd12b70f4336753c2294"
+      },
+      "compilerVersion": "19.51.36257.0",
+      "compilerSha256": "315a654ea116864516a1674858e587e535e3bc3045ff32ed2f2739a2c1ec5640",
+      "dotnetSdk": "10.0.401",
+      "pythonVersion": "Python 3.14.7",
+      "sconsVersion": "4.10.1",
+      "buildName": "tankarena-svg2",
+      "target": "template_release",
+      "arguments": [
+        "platform=windows",
+        "target=template_release",
+        "arch=x86_64",
+        "module_mono_enabled=yes",
+        "module_text_server_fb_enabled=no",
+        "d3d12=yes",
+        "angle=yes",
+        "accesskit=yes",
+        "winrt=yes",
+        "use_pix=no",
+        "agility_sdk_path=",
+        "debug_symbols=no",
+        "lto=none",
+        "warnings=all",
+        "werror=yes",
+        "mssdk_version=10.0.26100.0",
+        "mesa_libs=C:\\Users\\scott\\Documents\\TankArena\\tank-arena-project-instructions\\.godot\\engine-build\\deps\\mesa",
+        "angle_libs=C:\\Users\\scott\\Documents\\TankArena\\tank-arena-project-instructions\\.godot\\engine-build\\deps\\angle",
+        "accesskit_sdk_path=C:\\Users\\scott\\Documents\\TankArena\\tank-arena-project-instructions\\.godot\\engine-build\\deps\\accesskit-root\\accesskit-c-0.22.3",
+        "-j6",
+        "--site-dir=C:\\Users\\scott\\Documents\\TankArena\\tank-arena-project-instructions\\packaging\\engine-build"
+      ],
+      "configureOnly": false,
+      "linkageReport": false,
+      "compilerSelectionHookSha256": "739333bb1e6f0e38d0b16c423c44cfb807855606895174c8ce4d753bca2b1753",
+      "buildScriptSha256": "1057dc7520d1ceb87334a7411e7aceaa37265801a40d936a06b4ef7531d67eac",
+      "msgfmtAdapterSha256": "c605eada607d5861233a33b031e92aad8cdc11df39385584cc22444001f56a5b",
+      "msgfmtLauncherSha256": "f4de144c2effd935bc4b4140a2b8bed854d2437548ad9d35d2de6e5380f0dd37",
+      "startedUtc": "2026-10-05T02:25:19.4744481Z",
+      "completed": true,
+      "finishedUtc": "2026-10-05T02:25:36.2679412Z",
+      "nativeVersion": "4.7.2.stable.mono.tankarena-svg2.ed1daf0bf",
+      "outputs": [
+        {
+          "name": "godot.windows.template_release.x86_64.mono.console.exe",
+          "bytes": 292352,
+          "sha256": "44b0751fd9a0dc577d79b8658c8bfcff47bcce85e5a7218ab13af5cb80af25cf"
+        },
+        {
+          "name": "godot.windows.template_release.x86_64.mono.exe",
+          "bytes": 83372032,
+          "sha256": "af06681f1fe2c411e78bf1f63cd7eb9ad01d2db1b51040de295dda7616334e96"
+        }
+      ]
+    }
+  },
+  "linkageProof": {
+    "editor": {
+      "scope": "MSVC public-symbol map entries, not runtime usage or exhaustive dependencies",
+      "baselineSha256": "6e40223e348dfd03f137ed7a21c8104e0c46ad381cdd52082e2129ccee4928f9",
+      "diagnosticSha256": "e2daed9169d2923b6b16f1d0860f855294fc5b00c06d842f8ae0a0b6e11e51a1",
+      "mapSha256": "b3da5c466a534798cf4d803bfe271b8d0e0728d99a284f055e9c9ee664b3f1da",
+      "textSectionIdentical": true,
+      "textSection": {
+        "rva": 4096,
+        "rawSize": 103839744,
+        "sha256": "34aac5fe8a8766a677eeb15f35e5486c405eb986ddd0ed87337cb4aa95faabb0"
+      },
+      "publicSymbolCounts": {
+        "accesskit": 1997,
+        "libEGL.windows.x86_64": 20,
+        "libGLES.windows.x86_64": 7015,
+        "libNIR.windows.x86_64": 20632,
+        "libANGLE.windows.x86_64": 55913
+      },
+      "samples": {
+        "accesskit": [
+          {
+            "symbol": "accesskit_custom_action_new",
+            "object": "accesskit:accesskit-457c2fff0ca75c22.accesskit.1e198474d6ad25f6-cgu.0.rcgu.o"
+          },
+          {
+            "symbol": "accesskit_custom_action_set_description",
+            "object": "accesskit:accesskit-457c2fff0ca75c22.accesskit.1e198474d6ad25f6-cgu.0.rcgu.o"
+          },
+          {
+            "symbol": "accesskit_node_add_action",
+            "object": "accesskit:accesskit-457c2fff0ca75c22.accesskit.1e198474d6ad25f6-cgu.0.rcgu.o"
+          }
+        ],
+        "libEGL.windows.x86_64": [
+          {
+            "symbol": "eglBindAPI",
+            "object": "libEGL.windows.x86_64:libEGL_autogen.obj"
+          },
+          {
+            "symbol": "eglChooseConfig",
+            "object": "libEGL.windows.x86_64:libEGL_autogen.obj"
+          },
+          {
+            "symbol": "eglCreateContext",
+            "object": "libEGL.windows.x86_64:libEGL_autogen.obj"
+          }
+        ],
+        "libGLES.windows.x86_64": [
+          {
+            "symbol": "??$_Maklocstr@D@std@@YAPEADPEBDPEADAEBU_Cvtvec@@@Z",
+            "object": "libGLES.windows.x86_64:entry_points_egl_autogen.obj"
+          },
+          {
+            "symbol": "??$_Reallocate_grow_by@V<lambda_65e615be2a453ca0576c979606f46740>@@PEBD_K@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAAAEAV01@_KV<lambda_65e615be2a453ca0576c979606f46740>@@PEBD_K@Z",
+            "object": "libGLES.windows.x86_64:entry_points_egl_autogen.obj"
+          },
+          {
+            "symbol": "??$_Reallocate_grow_by@V<lambda_b986da8d428e4af07c64af60eec09b61>@@_K_KD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAAAEAV01@_KV<lambda_b986da8d428e4af07c64af60eec09b61>@@_K2D@Z",
+            "object": "libGLES.windows.x86_64:entry_points_egl_autogen.obj"
+          }
+        ],
+        "libNIR.windows.x86_64": [
+          {
+            "symbol": "glsl_array_type",
+            "object": "libNIR.windows.x86_64:glsl_types.windows.x86_64.obj"
+          },
+          {
+            "symbol": "glsl_bare_sampler_type",
+            "object": "libNIR.windows.x86_64:glsl_types.windows.x86_64.obj"
+          },
+          {
+            "symbol": "glsl_bare_shadow_sampler_type",
+            "object": "libNIR.windows.x86_64:glsl_types.windows.x86_64.obj"
+          }
+        ],
+        "libANGLE.windows.x86_64": [
+          {
+            "symbol": "??$_Emplace_reallocate@V?$function@$$A6AXPEAX@Z@std@@@?$vector@V?$function@$$A6AXPEAX@Z@std@@V?$allocator@V?$function@$$A6AXPEAX@Z@std@@@2@@std@@QEAAPEAV?$function@$$A6AXPEAX@Z@1@QEAV21@$$QEAV21@@Z",
+            "object": "libANGLE.windows.x86_64:angletypes.windows.x86_64.obj"
+          },
+          {
+            "symbol": "??$_Uninitialized_move@PEAV?$function@$$A6AXPEAX@Z@std@@V?$allocator@V?$function@$$A6AXPEAX@Z@std@@@2@@std@@YAPEAV?$function@$$A6AXPEAX@Z@0@QEAV10@0PEAV10@AEAV?$allocator@V?$function@$$A6AXPEAX@Z@std@@@0@@Z",
+            "object": "libANGLE.windows.x86_64:angletypes.windows.x86_64.obj"
+          },
+          {
+            "symbol": "??0?$BindingPointer@VTexture@gl@@@gl@@QEAA@XZ",
+            "object": "libANGLE.windows.x86_64:angletypes.windows.x86_64.obj"
+          }
+        ]
+      }
+    },
+    "template_release": {
+      "scope": "MSVC public-symbol map entries, not runtime usage or exhaustive dependencies",
+      "baselineSha256": "af06681f1fe2c411e78bf1f63cd7eb9ad01d2db1b51040de295dda7616334e96",
+      "diagnosticSha256": "ac6f8eaae05b2fa25a9c992acc7635a05bbba79d51073c080c7fb2fdeb92d9b0",
+      "mapSha256": "c385478944bec4b5356c69155b4839af6de648d4142d0a54a15092190bb00a63",
+      "textSectionIdentical": true,
+      "textSection": {
+        "rva": 4096,
+        "rawSize": 55710720,
+        "sha256": "b2194983321490071cb9f375fcf9df7ca9cb4fba3ea27c559267a0790f1e0c24"
+      },
+      "publicSymbolCounts": {
+        "accesskit": 1997,
+        "libEGL.windows.x86_64": 20,
+        "libGLES.windows.x86_64": 7028,
+        "libNIR.windows.x86_64": 20657,
+        "libANGLE.windows.x86_64": 55948
+      },
+      "samples": {
+        "accesskit": [
+          {
+            "symbol": "accesskit_custom_action_new",
+            "object": "accesskit:accesskit-457c2fff0ca75c22.accesskit.1e198474d6ad25f6-cgu.0.rcgu.o"
+          },
+          {
+            "symbol": "accesskit_custom_action_set_description",
+            "object": "accesskit:accesskit-457c2fff0ca75c22.accesskit.1e198474d6ad25f6-cgu.0.rcgu.o"
+          },
+          {
+            "symbol": "accesskit_node_add_action",
+            "object": "accesskit:accesskit-457c2fff0ca75c22.accesskit.1e198474d6ad25f6-cgu.0.rcgu.o"
+          }
+        ],
+        "libEGL.windows.x86_64": [
+          {
+            "symbol": "eglBindAPI",
+            "object": "libEGL.windows.x86_64:libEGL_autogen.obj"
+          },
+          {
+            "symbol": "eglChooseConfig",
+            "object": "libEGL.windows.x86_64:libEGL_autogen.obj"
+          },
+          {
+            "symbol": "eglCreateContext",
+            "object": "libEGL.windows.x86_64:libEGL_autogen.obj"
+          }
+        ],
+        "libGLES.windows.x86_64": [
+          {
+            "symbol": "??1failure@ios_base@std@@UEAA@XZ",
+            "object": "libGLES.windows.x86_64:entry_points_egl_autogen.obj"
+          },
+          {
+            "symbol": "??1runtime_error@std@@UEAA@XZ",
+            "object": "libGLES.windows.x86_64:entry_points_egl_autogen.obj"
+          },
+          {
+            "symbol": "??1system_error@std@@UEAA@XZ",
+            "object": "libGLES.windows.x86_64:entry_points_egl_autogen.obj"
+          }
+        ],
+        "libNIR.windows.x86_64": [
+          {
+            "symbol": "util_format_etc1_rgb8_pack_rgba_8unorm",
+            "object": "libNIR.windows.x86_64:u_format_etc.windows.x86_64.obj"
+          },
+          {
+            "symbol": "util_format_etc1_rgb8_pack_rgba_float",
+            "object": "libNIR.windows.x86_64:u_format_etc.windows.x86_64.obj"
+          },
+          {
+            "symbol": "_mesa_key_pointer_equal",
+            "object": "libNIR.windows.x86_64:hash_table.windows.x86_64.obj"
+          }
+        ],
+        "libANGLE.windows.x86_64": [
+          {
+            "symbol": "?getBufferSize@VertexBufferInterface@rx@@QEBAIXZ",
+            "object": "libANGLE.windows.x86_64:VertexBuffer.windows.x86_64.obj"
+          },
+          {
+            "symbol": "??1?$unique_lock@VMutexOnStd@priv@angle@@@std@@QEAA@XZ",
+            "object": "libANGLE.windows.x86_64:Image.windows.x86_64.obj"
+          },
+          {
+            "symbol": "?DebugAnnotationsActive@gl@@YA_NPEBVContext@1@@Z",
+            "object": "libANGLE.windows.x86_64:debug.windows.x86_64.obj"
+          }
+        ]
+      }
+    }
+  },
+  "validation": {
+    "managedRestoreBuildGameplayTests": "pass; zero build warnings/errors",
+    "nativeApi": "identical except custom identity fields",
+    "svg": "three consecutive full rendering/rejection/recovery fixtures pass",
+    "shutdown": "cold/fixture/eight stale/warm pass; zero matching Windows Application errors",
+    "editorAndMain": "graphical 120 frames each; D3D12 Intel Arc; accessibility always",
+    "network": "three-process combat and smoothing pass with graphical client",
+    "normalResearchExport": "executable matches ordinary release template; 120 graphical frames with accessibility always",
+    "ownerPlaytest": "not newly performed",
+    "accessibility": [
+      {
+        "clientExitCode": 0,
+        "nativeInvoke": true,
+        "target": "editor",
+        "mode": "always",
+        "engineExitCode": 0,
+        "namedButton": true,
+        "driver": "accesskit",
+        "engineSha256": "6e40223e348dfd03f137ed7a21c8104e0c46ad381cdd52082e2129ccee4928f9",
+        "evidenceDirectory": ".godot/accesskit-engine-qa-4936c283daac45ff96f194237217c544"
+      },
+      {
+        "clientExitCode": 0,
+        "driver": "accesskit",
+        "namedButton": true,
+        "target": "template_release",
+        "nativeInvoke": true,
+        "engineExitCode": 0,
+        "mode": "always",
+        "engineSha256": "af06681f1fe2c411e78bf1f63cd7eb9ad01d2db1b51040de295dda7616334e96",
+        "evidenceDirectory": ".godot/accesskit-engine-qa-1e2b6af2a14f4daa9b08ce0591149e82"
+      }
+    ],
+    "apiSha256": "109459b4246707cc4d578cd5ff02f4c59102f37aa666f71754ee09fd913cdd21",
+    "shutdownReportSha256": "07862ae827a60010e6e816a7694fa449e399138dc231cb701f59be9ed6878d13"
+  },
+  "compilerFinding": "mitigated in isolated candidate via Rust 1.97.1 rebuild; supplied/shipped inputs remain unchanged",
+  "remaining": [
+    "Complete new-runtime/file-level and Mesa/ANGLE native notice/advisory closure",
+    "Reviewed catalog and clean-source player package with exported-flow validation",
+    "M9 environment, real multiplayer and owner license/name/contact/sharing gates"
+  ]
+}

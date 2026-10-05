@@ -73,3 +73,7 @@ Next: aggregate Mesa/ANGLE/AccessKit input terms and exact advisory coverage, co
 ## Fixed-compiler component preparation — 2026-10-04
 
 [ACCESSKIT_FIXED_BUILD.md](ACCESSKIT_FIXED_BUILD.md) records a warning-free isolated Rust 1.97.1 rebuild of unchanged AccessKit source/lock, identical C header/named exports, clean-output hash identity and passing focused static C ABI probes. The existing engine outputs/input manifest still use the supplied library. Integrate the rebuilt component and repeat native validation before promotion; this component checkpoint does not clear the compiler or release gates.
+
+## Fixed-compiler integration — 2026-10-04
+
+[FIXED_ENGINE_INTEGRATION.md](FIXED_ENGINE_INTEGRATION.md) supersedes the pending integration gate above. Forced relinks of both native targets with the fixed component pass actual linkage/code-identity, accessibility, SVG, shutdown, API, managed/graphical/network and normal research-export checks. Supplied SDK bytes are restored, previous outputs preserved and installed tools/private.5 unchanged. Runtime/Mesa/ANGLE notice closure and reviewed player-package promotion remain next.

@@ -131,14 +131,14 @@
     "scope": "Exact in-tree variant; identically numbered crates.io package is not exact source proof"
   },
   "compilerFinding": {
-    "status": "open; AccessKit trigger not established",
+    "status": "supplied library remains affected; isolated rebuilt candidate mitigated: see fixed-engine-review.json",
     "issue": "https://github.com/rust-lang/rust/issues/159035",
     "fixedRelease": "1.97.1",
     "announcement": "https://blog.rust-lang.org/2026/07/16/Rust-1.97.1/",
     "description": "Critical x64 LLVM miscompilation; empty crate advisory queries do not clear compiler correctness"
   },
   "remaining": [
-    "Review fixed-compiler AccessKit rebuild and validate native outputs before promotion",
+    "Complete fixed-candidate runtime/source notice closure and reviewed promotion; shipped inputs unchanged",
     "Complete file-level/runtime reachability and Mesa/ANGLE coverage",
     "Reviewed catalog, clean-source player package and owner release gates"
   ],
