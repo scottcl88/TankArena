@@ -16,4 +16,6 @@ The pinned source remains `d8c00a9d42834118e90c3a8a7fb562bcf86a7145`. Introduced
 
 No gameplay tuning, dependency version, installed engine, player package/catalog or owner playtest changes. Local C#/native builds, editor import and graphical play were not rerun for this evidence/tooling increment. No new dependency or asset; license compatibility, provider/header/Mesa/fixed-runtime attribution and public release gates remain pending.
 
+Private checkpoint `081b50bbc0457d4986a5a7893b0c73a951ac00ca` is pushed. Full [hosted CI run 37382236944](https://github.com/scottcl88/TankArena/actions/runs/37382236944) passes source guardrails, pinned SDK verification, restore/audit, Release game build/gameplay tests and relay build. All thirteen retained notice/attribution/review files match their hashes directly in that commit. Exact upstream/candidate evidence checks above are local; hosted CI does not build the custom engine or run graphical probes.
+
 Next: examine Godot's exact GLES context creation and shader paths, complete issue-linked fix coverage, then select a bounded remediation/rebuild if warranted. Broader current ANGLE advisories and included-provider coverage remain open. Do not infer safety from Chrome version numbers, the game's default renderer, or a platform description alone.
