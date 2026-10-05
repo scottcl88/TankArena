@@ -16,6 +16,8 @@ The isolated editor and release template now link the fixed Rust 1.97.1 AccessKi
 
 Local pinned restore/build/gameplay tests pass with zero build warnings/errors. Native API identity, three SVG fixtures, portable cold/eight-stale/warm shutdown with zero crash events, graphical editor/main (120 frames), three-process graphical combat/prediction, normal research export/120-frame startup, and native Windows UI Automation button discovery/invocation in editor and exported release template all pass. The template keeps path overrides disabled; its probe uses a separate exported fixture. Current output/helper/SDK restoration checks and altered-replacement rejection pass. Unchanged private.5 package guards pass. No new owner playtest is claimed.
 
+Private implementation checkpoint `3d6ac36a0ad756b1293988b2e9ff1621a6f25f72` is pushed. Full [hosted CI run 37256256776](https://github.com/scottcl88/TankArena/actions/runs/37256256776) passes source guardrails, pinned SDK, dependency restore/audit, Release game build/gameplay tests and relay build. Native relink/accessibility/graphical/export evidence above is local; hosted CI does not compile the custom engine or run those probes.
+
 The compiler issue is mitigated in this isolated candidate; supplied/shipped inputs remain unchanged and distribution review remains open. Next: fixed-runtime/file-level and Mesa/ANGLE native notice/advisory closure, followed by reviewed catalog and clean-source player package/exported-flow validation. Godot/.NET pins, gameplay tuning, installed tools and private.5 are unchanged. M9 environments, real multiplayer and owner release decisions remain separate.
 
 ## M10 fixed-compiler component checkpoint — 2026-10-04

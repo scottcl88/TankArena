@@ -24,3 +24,5 @@ The release template retains its prohibition on command-line path overrides. Its
 ## Remaining gate
 
 Complete fixed-runtime supplemental source/file-level notice coverage and Mesa/ANGLE exact-component notice/advisory closure before staging a reviewed catalog and normal clean-source player package with exported-flow checks. M9 environment evidence, real multiplayer and owner license/name/contact/sharing decisions remain separate. This candidate validation does not clear every compiler/runtime finding or broadly certify accessibility. No gameplay tuning was introduced.
+
+Private implementation checkpoint `3d6ac36a0ad756b1293988b2e9ff1621a6f25f72` is pushed with passing full [hosted CI run 37256256776](https://github.com/scottcl88/TankArena/actions/runs/37256256776). Native integration and graphical probes remain local evidence; hosted CI validates source and managed build/tests.
