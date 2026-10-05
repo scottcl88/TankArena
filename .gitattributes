@@ -10,6 +10,7 @@ packaging/engine-patches/THORVG_LICENSE.txt -text whitespace=-blank-at-eof,cr-at
 *.patch text eol=lf whitespace=-blank-at-eof,-blank-at-eol,-space-before-tab
 *.py text eol=lf
 *.cs text eol=lf
+*.cpp text eol=lf
 *.gd text eol=lf
 *.gdshader text eol=lf
 *.tscn text eol=lf

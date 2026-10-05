@@ -2,12 +2,15 @@
 import json
 from pathlib import Path
 import shutil
+import io
+import tarfile
 import tempfile
 import unittest
 
 from compare_rust_archive_objects import compare, members
 from verify_accesskit_review import verify as accesskit_verify
 from verify_rust_runtime_review import verify as rust_verify
+from verify_accesskit_build_inputs import check_members, isolated
 
 
 class NativeReviewIntegrity(unittest.TestCase):
@@ -49,6 +52,29 @@ class NativeReviewIntegrity(unittest.TestCase):
         library.write_bytes(b"!<arch>\n")
         with self.assertRaisesRegex(ValueError, "No matching compiler-builtins"):
             compare(library, self.root)
+
+    def test_build_input_outside_workspace_rejected(self):
+        with self.assertRaisesRegex(ValueError, "escapes ignored workspace"):
+            isolated(self.root, "../other-project")
+
+    def test_changed_extracted_build_source_rejected(self):
+        archive = self.root / "source.tar.gz"
+        folder = self.root / "source"
+        folder.mkdir()
+        with tarfile.open(archive, "w:gz") as contents:
+            item = tarfile.TarInfo("publisher/source.rs")
+            item.size = len(b"original")
+            contents.addfile(item, io.BytesIO(b"original"))
+        path = folder / "source.rs"
+        path.write_bytes(b"original")
+        check_members(archive, folder, exclude=("target",))
+        path.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "input mismatch"):
+            check_members(archive, folder, exclude=("target",))
+        path.write_bytes(b"original")
+        (folder / "build.rs").write_bytes(b"unreviewed build script")
+        with self.assertRaisesRegex(ValueError, "Unreviewed extracted source"):
+            check_members(archive, folder, exclude=("target",))
 
 
 if __name__ == "__main__":

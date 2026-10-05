@@ -1,6 +1,6 @@
 # M10 — Rust runtime and compiler evidence
 
-Reviewed 2026-10-04 for the isolated AccessKit C 0.22.3 Windows static library. This is partial provenance and candidate notice coverage, not distribution clearance. No compiler was installed or executed, dependency replaced, or project toolchain pin changed.
+Reviewed 2026-10-04 for the isolated AccessKit C 0.22.3 Windows static library. This is partial provenance and candidate notice coverage, not distribution clearance. At this initial evidence checkpoint no compiler was installed or executed, dependency replaced, or project toolchain pin changed. The subsequent isolated component rebuild is recorded in [ACCESSKIT_FIXED_BUILD.md](ACCESSKIT_FIXED_BUILD.md); current engine integration remains pending.
 
 The library embeds Rust source revision `2d8144b7880597b6e6d3dfd63a9a9efae3f533d3`, identified by the official release manifest as Rust 1.97.0. Official Windows MSVC x64 standard-library and compiler archives match that manifest's SHA-256 checksums. `packaging/engine-build/rust-runtime-review.json` retains immutable source, archive, notice and object evidence. Exact legal texts are retained under `packaging/engine-build/rust-notices`; the full 15 MB compiler copyright report is excluded.
 
