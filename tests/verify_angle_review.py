@@ -34,6 +34,7 @@ def verify(workspace, evidence=None, libraries=False):
     if manifest["schemaVersion"] != 1 or not manifest["remaining"]:
         raise ValueError("Expected partial review and remaining gates")
     notice_names = set()
+    source_files = None
     for item in manifest["noticeFiles"]:
         name = Path(item["path"]).name
         if name in notice_names:
@@ -41,7 +42,19 @@ def verify(workspace, evidence=None, libraries=False):
         notice_names.add(name)
         data = verify_hash(checked_path(workspace, item["path"]), item["sha256"])
         if evidence:
-            source = checked_path(evidence, item["evidenceFile"]).read_bytes()
+            if "sourceArchiveMember" in item:
+                from verify_angle_source_review import archive_files, legal_comments
+                if source_files is None:
+                    record = manifest["sourceReview"]["sourceArchive"]
+                    verify_hash(checked_path(evidence, record["evidenceFile"]), record["sha256"])
+                    source_files = archive_files(checked_path(evidence, record["evidenceFile"]),
+                                                 "angle-" + manifest["angleRevision"])
+                source = source_files[item["sourceArchiveMember"]]
+                if item["retention"].startswith("exact legal comment blocks"):
+                    source = b"\n\n".join(block["text"].encode("utf-8") for block in legal_comments(source)
+                                           if "Free Software Foundation" in block["text"])
+            else:
+                source = checked_path(evidence, item["evidenceFile"]).read_bytes()
             if "byteLength" in item:
                 start = item["byteOffset"]
                 source = source[start:start + item["byteLength"]]

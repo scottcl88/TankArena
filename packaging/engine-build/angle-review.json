@@ -56,7 +56,10 @@
       "name": "angle",
       "license": "BSD-3-Clause",
       "notices": [
-        "ANGLE-BSD.txt"
+        "ANGLE-BSD.txt",
+        "ANGLE-AUTHORS.txt",
+        "BISON-GPL.txt",
+        "BISON-PARSER-NOTICE.txt"
       ]
     },
     {
@@ -122,6 +125,27 @@
       "source": "https://chromium.googlesource.com/chromium/src/+/9b7bd962087a6e6c670bfd73f83a5033f690f199/LICENSE",
       "evidenceFile": "angle-legal/chromium-LICENSE",
       "retention": "complete upstream notice bytes"
+    },
+    {
+      "path": "packaging/engine-build/angle-notices/ANGLE-AUTHORS.txt",
+      "sha256": "40badee5ee563bb52300038fb96c900605632ba38c6d599f4ab9e5ecafafcc1f",
+      "source": "https://github.com/google/angle/blob/d8c00a9d42834118e90c3a8a7fb562bcf86a7145/AUTHORS",
+      "sourceArchiveMember": "AUTHORS",
+      "retention": "complete upstream notice bytes"
+    },
+    {
+      "path": "packaging/engine-build/angle-notices/BISON-GPL.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "source": "https://github.com/google/angle/blob/d8c00a9d42834118e90c3a8a7fb562bcf86a7145/tools/flex-bison/third_party/skeletons/LICENSE",
+      "sourceArchiveMember": "tools/flex-bison/third_party/skeletons/LICENSE",
+      "retention": "complete upstream notice bytes"
+    },
+    {
+      "path": "packaging/engine-build/angle-notices/BISON-PARSER-NOTICE.txt",
+      "sha256": "f6cdfc334399cbca9e3f7620d7227e8cee96a22c07507635a0f22ec3b80eda11",
+      "source": "https://github.com/google/angle/blob/d8c00a9d42834118e90c3a8a7fb562bcf86a7145/src/compiler/translator/glslang_tab_autogen.cpp",
+      "sourceArchiveMember": "src/compiler/translator/glslang_tab_autogen.cpp",
+      "retention": "exact legal comment blocks, separated by two LF bytes"
     }
   ],
   "attributions": {
@@ -268,9 +292,35 @@
   ],
   "objectEvidenceScope": "Corresponding named objects in exact supplied static library; not byte-for-byte source reconstruction or proof that every object is reachable in final executables",
   "remaining": [
-    "Complete ANGLE source/header derived-work notice closure and runtime reachability",
+    "Complete ANGLE included-header/generated-input/external-provider notices and runtime reachability; compiled translation units mapped",
     "Review exact Chromium zlib fork and ANGLE advisories; do not substitute a plain upstream zlib version query",
     "Complete Mesa and fixed Rust runtime notice closure",
     "Reviewed catalog, clean-source player package and owner release gates"
-  ]
+  ],
+  "sourceReview": {
+    "path": "packaging/engine-build/angle-source-attributions.json",
+    "sha256": "21d97b065423803a5248f5585f51a88abb899c0db0c00482b699d89f35851e9a",
+    "translationUnits": 369,
+    "legalComments": 23,
+    "sourceArchive": {
+      "source": "https://codeload.github.com/google/angle/tar.gz/d8c00a9d42834118e90c3a8a7fb562bcf86a7145",
+      "revision": "d8c00a9d42834118e90c3a8a7fb562bcf86a7145",
+      "sha256": "7dbaedb4bcac9fcd364605a3ce4d63a119c314e5e74c5fd50b2054e6478ce029",
+      "bytes": 15478882,
+      "evidenceFile": "angle-source-review/angle.tar.gz"
+    },
+    "wrapperArchive": {
+      "source": "https://codeload.github.com/godotengine/godot-angle-static/tar.gz/c7c2bb9a034bc6e31379a987fb2f461d31ec9362",
+      "revision": "c7c2bb9a034bc6e31379a987fb2f461d31ec9362",
+      "sha256": "c1b7905dfee8edce461e539eaf510e751a12e289ca3c2098a92cd37ec8e79769",
+      "bytes": 21206,
+      "evidenceFile": "angle-source-review/wrapper.tar.gz"
+    }
+  },
+  "advisoryReview": {
+    "path": "packaging/engine-build/angle-advisory-review.json",
+    "sha256": "82ab002d5f1edf15c98b4ab2e04155b8188466313f18e7de12271e58505058d6",
+    "auditFindings": 5,
+    "cnaRecords": 3
+  }
 }

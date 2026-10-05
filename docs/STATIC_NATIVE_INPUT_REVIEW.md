@@ -27,3 +27,5 @@ The original maps/inputs above remain historical evidence. [FIXED_ENGINE_INTEGRA
 ## ANGLE notice increment — 2026-10-05
 
 [ANGLE_NATIVE_REVIEW.md](ANGLE_NATIVE_REVIEW.md) retains six exact legal texts and 31 leading attribution comments, including Chromium additions and Intel credits. Immutable wrapper/submodule/source evidence and the unchanged archive/library/member hashes verify all 18 selected zlib translation units plus xxHash. Full ANGLE derived-work/runtime closure and exact-fork advisory coverage remain open, alongside Mesa and fixed-runtime review. These candidate legal records do not expand player-package notice staging automatically.
+
+[ANGLE_SOURCE_ADVISORY_REVIEW.md](ANGLE_SOURCE_ADVISORY_REVIEW.md) now extends this to all 369 ANGLE-named archive members, supplementary parser/AUTHORS notices (nine total), publisher patch provenance and bounded zlib audit/Chrome CNA evidence. Ordinary/diagnostic code identity is rechecked before using current editor/template maps. This closes the compiled-member attribution association gap while leaving headers/providers, exact ANGLE fixes and broader native review open.

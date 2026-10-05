@@ -12,6 +12,9 @@ from verify_accesskit_review import verify as accesskit_verify
 from verify_rust_runtime_review import verify as rust_verify
 from verify_accesskit_build_inputs import check_members, isolated
 from verify_angle_review import verify as angle_verify
+from verify_angle_source_review import verify as angle_source_verify, legal_comments
+from verify_angle_advisory_review import verify as angle_advisory_verify
+import hashlib
 
 
 class NativeReviewIntegrity(unittest.TestCase):
@@ -51,6 +54,38 @@ class NativeReviewIntegrity(unittest.TestCase):
         path.write_text(json.dumps(data), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "coverage differs"):
             angle_verify(self.root)
+
+    def test_nonleading_parser_exception_retained(self):
+        fixture = (b"// Copyright original author\nint own_code;\n"
+                   b"/* Copyright generator author */\nint generated_code;\n"
+                   b"/* As a special exception, larger works have separate terms. */")
+        comments = legal_comments(fixture)
+        self.assertEqual(3, len(comments))
+        self.assertTrue(comments[-1]["text"].startswith("/* As a special exception"))
+        self.assertNotIn("int own_code", "".join(x["text"] for x in comments))
+
+    def test_angle_compiled_attribution_missing_rejected(self):
+        angle_source_verify(self.root)
+        path = self.root / "packaging/engine-build/angle-source-attributions.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["translationUnits"][0]["legalComments"] = []
+        payload = json.dumps(data).encode("utf-8")
+        path.write_bytes(payload)
+        manifest_path = self.root / "packaging/engine-build/angle-review.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["sourceReview"]["sha256"] = hashlib.sha256(payload).hexdigest()
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "compiled-file attribution"):
+            angle_source_verify(self.root)
+
+    def test_angle_advisory_count_change_rejected(self):
+        angle_advisory_verify(self.root)
+        path = self.root / "packaging/engine-build/angle-review.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["advisoryReview"]["auditFindings"] -= 1
+        path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Advisory count differs"):
+            angle_advisory_verify(self.root)
 
     def test_changed_attribution_rejected(self):
         accesskit_verify(self.root)
