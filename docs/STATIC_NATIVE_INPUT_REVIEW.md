@@ -23,3 +23,7 @@ Next: review a fixed-compiler AccessKit rebuild and finish toolchain coverage, M
 ## Fixed AccessKit integration — 2026-10-04
 
 The original maps/inputs above remain historical evidence. [FIXED_ENGINE_INTEGRATION.md](FIXED_ENGINE_INTEGRATION.md) records the subsequent fixed-library editor/template maps, each with 1,997 AccessKit public-symbol entries, ordinary/diagnostic code identity and passing native regressions. Supplied SDK inputs are restored. Native notice/advisory closure and package promotion remain open.
+
+## ANGLE notice increment — 2026-10-05
+
+[ANGLE_NATIVE_REVIEW.md](ANGLE_NATIVE_REVIEW.md) retains six exact legal texts and 31 leading attribution comments, including Chromium additions and Intel credits. Immutable wrapper/submodule/source evidence and the unchanged archive/library/member hashes verify all 18 selected zlib translation units plus xxHash. Full ANGLE derived-work/runtime closure and exact-fork advisory coverage remain open, alongside Mesa and fixed-runtime review. These candidate legal records do not expand player-package notice staging automatically.

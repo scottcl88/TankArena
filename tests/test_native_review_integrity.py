@@ -11,6 +11,7 @@ from compare_rust_archive_objects import compare, members
 from verify_accesskit_review import verify as accesskit_verify
 from verify_rust_runtime_review import verify as rust_verify
 from verify_accesskit_build_inputs import check_members, isolated
+from verify_angle_review import verify as angle_verify
 
 
 class NativeReviewIntegrity(unittest.TestCase):
@@ -27,6 +28,29 @@ class NativeReviewIntegrity(unittest.TestCase):
         path.write_bytes(path.read_bytes() + b"altered")
         with self.assertRaisesRegex(ValueError, "hash mismatch"):
             rust_verify(self.root)
+
+    def test_changed_angle_notice_rejected(self):
+        angle_verify(self.root)
+        path = self.root / "packaging/engine-build/angle-notices/CHROMIUM-BSD.txt"
+        path.write_bytes(path.read_bytes() + b"altered")
+        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+            angle_verify(self.root)
+
+    def test_angle_notice_association_missing_rejected(self):
+        path = self.root / "packaging/engine-build/angle-review.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["components"][2]["notices"] = ["absent.txt"]
+        path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Missing component notice"):
+            angle_verify(self.root)
+
+    def test_angle_source_coverage_missing_rejected(self):
+        path = self.root / "packaging/engine-build/angle-review.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["selectedZlibSources"].pop()
+        path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "coverage differs"):
+            angle_verify(self.root)
 
     def test_changed_attribution_rejected(self):
         accesskit_verify(self.root)

@@ -5,6 +5,7 @@
 packaging/notices/* -text whitespace=-blank-at-eof,cr-at-eol
 packaging/engine-build/accesskit-notices/* -text whitespace=-blank-at-eof,cr-at-eol
 packaging/engine-build/rust-notices/* -text whitespace=-blank-at-eof,cr-at-eol,-blank-at-eol,-space-before-tab
+packaging/engine-build/angle-notices/* -text whitespace=-blank-at-eof,cr-at-eol,-blank-at-eol,-space-before-tab
 packaging/engine-patches/THORVG_LICENSE.txt -text whitespace=-blank-at-eof,cr-at-eol
 # Patch context can end in a source blank line and retain indentation.
 *.patch text eol=lf whitespace=-blank-at-eof,-blank-at-eol,-space-before-tab

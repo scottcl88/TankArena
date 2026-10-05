@@ -2,13 +2,21 @@
 
 ## Snapshot
 
-- **Handoff date:** 2026-10-04
+- **Handoff date:** 2026-10-05
 - **Active milestone:** M10 isolated patched editor/release template and normal research export pass local validation; native provenance/notices and promotion review remain pending, including fixed-runtime and Mesa/ANGLE notice/advisory closure after validated fixed-compiler AccessKit integration. The shipped SVG finding remains open. Private.5/local candidate checkpoint is owner accepted. Exact source-group inventory, runtime advisory dispositions and safe packaged capabilities are recorded; engine remediation and incomplete advisory coverage remain open. M9 clean-profile, real multiplayer and owner license/name/reporting/sharing gates remain separate.
 - **Repository state:** local Git on main; private origin https://github.com/scottcl88/TankArena; initial reviewed backup pushed and verified
 - **Acceptance:** Owner reports the last playtest is "acceptable and fun" and instructs continuation with the plan. M3 is accepted at prototype quality; this supersedes earlier pending M3 gates below. The owner also accepted M4 join/spawn/leave with "Works, continue"; authoritative movement is now owner-playtest accepted. The owner now accepted smoothing/prediction with "Works, continue". The owner also accepted authoritative combat with "Works, continue". The owner accepted issue 6a network resilience with "This works, continue". The owner accepted issue 6b server bots with "That works well". The final local integrated M4 review passed. M4 is complete at prototype quality; cross-machine and group play remain unverified. Acceptance does not imply every historical checklist item was separately tested or prove long-term driver stability.
 - **Local executable validation:** Pinned restore/build/tests and graphical editor import pass. Separate-process connection, reconnect, version rejection, occupied-port handling, server shutdown, and timeout probes pass. Graphical connection screen and return-to-practice checks pass. Practice startup/resize and main-scene checks pass. Two-client roster and authoritative driving/steering/jump/collision/input-timeout checks pass, including real graphical keyboard/mouse controls. The owner accepted join/spawn/leave and movement; smoothing and combat are owner-playtest accepted. Real UDP delay/jitter/loss and outage/reconnect checks pass headless and graphical validation. Server bot integration also passes headless and graphical two-client probes. The final eight-human local capacity/leave/rejoin check passes. The new two-client authoritative combat probes pass in headless and graphical modes, including the actual combat screen. See the dated M4 records below for details.
 
 This is the authoritative short-term status document. It distinguishes implemented code from behavior the project owner has actually accepted in playtesting.
+
+## M10 ANGLE notice checkpoint — 2026-10-05
+
+Six exact upstream legal texts and 31 leading attribution comments are now retained for the candidate's ANGLE wrapper, xxHash and Chromium zlib fork. Immutable wrapper/submodule records match the earlier source research. All 18 selected zlib sources plus xxHash have corresponding objects in the hash-verified supplied library; source headers preserve Chromium/Intel credits and the fork's version differs from the older license-file label. See [ANGLE_NATIVE_REVIEW.md](ANGLE_NATIVE_REVIEW.md) and `packaging/engine-build/angle-review.json`.
+
+Offline and full ignored source/archive/object evidence checks pass. Ten native integrity fixtures pass, including the three new ANGLE rejection cases. Existing fixed-engine hashes/SDK restoration and unchanged private.5 layout/hash/notice/privacy checks pass. Native/C# builds and graphical play were not rerun for this metadata/tooling-only increment. No tuning, installed tools, player package, catalog or owner playtest changes.
+
+Next: complete ANGLE derived-work source/header coverage and exact-fork advisory review, followed by Mesa and fixed-runtime notice closure. Distribution remains pending; existing shipped findings, M9 environments, real multiplayer and owner release gates remain open.
 
 ## M10 fixed engine integration checkpoint — 2026-10-04
 
