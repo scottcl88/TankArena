@@ -40,3 +40,7 @@ Run `tests/Test-ThirdPartyNotices.ps1 -PackagePath <build-folder>` to check reje
 The source-only [SVG backport bundle](../packaging/engine-patches/README.md) retains its upstream MIT notice and exact fix/target/hash provenance. It is excluded from player exports and has not replaced a runtime. A future custom-engine build requires fresh binary and notice review; existing catalog hashes are not automatically updated by preparation.
 
 Review security/authority, malformed packets and resource bounds, dependency advisories, logs/privacy, secrets and release provenance. Establish a private disclosure route and release checklist; obtain owner license, public-name and sharing-scope decisions. Clean Windows-profile and real cross-machine/group gates remain open. Notice staging alone does not establish internet safety, source-license compatibility with an unselected license, or permission to share the build.
+
+## Isolated native candidate follow-up
+
+[ACCESSKIT_NATIVE_REVIEW.md](ACCESSKIT_NATIVE_REVIEW.md) records 22 Windows dependency roots including conservative compile-time coverage, 20 checksum-verified archives, eleven retained license texts and dated exact-version advisory checks. [STATIC_NATIVE_INPUT_REVIEW.md](STATIC_NATIVE_INPUT_REVIEW.md) records actual editor/release-template static linkage. These candidate records do not replace the reviewed player inventory or expand its four staged notices automatically. Remaining archive, toolchain, Mesa/ANGLE and promotion gates stay open.

@@ -29,3 +29,7 @@ export_credentials.cfg
 exports/
 dist/
 *.log
+
+# Python validation-tool bytecode.
+__pycache__/
+*.pyc

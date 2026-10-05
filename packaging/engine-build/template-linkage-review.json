@@ -1,0 +1,101 @@
+{
+  "scope": "MSVC public-symbol map entries, not runtime usage or exhaustive dependencies",
+  "baselineSha256": "da22507b9be6d7add4c371ca97664cb858681567b6fec3ac50faeb070b342f21",
+  "diagnosticSha256": "76a5a11d795254e766e28b561ad61ffea1063174a590eb415f4049006a5c0b07",
+  "mapSha256": "8ce1a74e06e31c0cf55c2a66ffa5822ae83c4f7949ca38b301810c72555d9408",
+  "textSectionIdentical": true,
+  "textSection": {
+    "rva": 4096,
+    "rawSize": 55710208,
+    "sha256": "38eeba400f34de712151ccb30bb177171dea800cadf3eed81fd9c76c86477f54"
+  },
+  "publicSymbolCounts": {
+    "accesskit": 1998,
+    "libEGL.windows.x86_64": 20,
+    "libGLES.windows.x86_64": 7028,
+    "libNIR.windows.x86_64": 20657,
+    "libANGLE.windows.x86_64": 55948
+  },
+  "samples": {
+    "accesskit": [
+      {
+        "symbol": "accesskit_custom_action_new",
+        "object": "accesskit:accesskit.accesskit.8f1e2580e426265b-cgu.0.rcgu.o"
+      },
+      {
+        "symbol": "accesskit_custom_action_set_description",
+        "object": "accesskit:accesskit.accesskit.8f1e2580e426265b-cgu.0.rcgu.o"
+      },
+      {
+        "symbol": "accesskit_node_add_action",
+        "object": "accesskit:accesskit.accesskit.8f1e2580e426265b-cgu.0.rcgu.o"
+      }
+    ],
+    "libEGL.windows.x86_64": [
+      {
+        "symbol": "eglBindAPI",
+        "object": "libEGL.windows.x86_64:libEGL_autogen.obj"
+      },
+      {
+        "symbol": "eglChooseConfig",
+        "object": "libEGL.windows.x86_64:libEGL_autogen.obj"
+      },
+      {
+        "symbol": "eglCreateContext",
+        "object": "libEGL.windows.x86_64:libEGL_autogen.obj"
+      }
+    ],
+    "libGLES.windows.x86_64": [
+      {
+        "symbol": "??1failure@ios_base@std@@UEAA@XZ",
+        "object": "libGLES.windows.x86_64:entry_points_egl_autogen.obj"
+      },
+      {
+        "symbol": "??1runtime_error@std@@UEAA@XZ",
+        "object": "libGLES.windows.x86_64:entry_points_egl_autogen.obj"
+      },
+      {
+        "symbol": "??1system_error@std@@UEAA@XZ",
+        "object": "libGLES.windows.x86_64:entry_points_egl_autogen.obj"
+      }
+    ],
+    "libNIR.windows.x86_64": [
+      {
+        "symbol": "util_format_etc1_rgb8_pack_rgba_8unorm",
+        "object": "libNIR.windows.x86_64:u_format_etc.windows.x86_64.obj"
+      },
+      {
+        "symbol": "util_format_etc1_rgb8_pack_rgba_float",
+        "object": "libNIR.windows.x86_64:u_format_etc.windows.x86_64.obj"
+      },
+      {
+        "symbol": "_mesa_key_pointer_equal",
+        "object": "libNIR.windows.x86_64:hash_table.windows.x86_64.obj"
+      }
+    ],
+    "libANGLE.windows.x86_64": [
+      {
+        "symbol": "?getBufferSize@VertexBufferInterface@rx@@QEBAIXZ",
+        "object": "libANGLE.windows.x86_64:VertexBuffer.windows.x86_64.obj"
+      },
+      {
+        "symbol": "??1?$unique_lock@VMutexOnStd@priv@angle@@@std@@QEAA@XZ",
+        "object": "libANGLE.windows.x86_64:Image.windows.x86_64.obj"
+      },
+      {
+        "symbol": "?DebugAnnotationsActive@gl@@YA_NPEBVContext@1@@Z",
+        "object": "libANGLE.windows.x86_64:debug.windows.x86_64.obj"
+      }
+    ]
+  },
+  "godotCommit": "ed1daf0bf001b61586d9930840f2f1394092c079",
+  "patchSha256": "aed625da714bb5e23c91513fb9ed3ce35512447e7976a9c2ec55924aa37438d3",
+  "callerGuardSha256": "3876384cf75d4f0e3431c94700b1e9b62db49b279b82531bff4dc722523b5651",
+  "editorLifecycleSha256": "8bca2e52989d3d91c44e8223a764ee9cc93f6c146b0451dfcb590ce14aeb21d3",
+  "emptyBoundsSha256": "ca25aac246409066cbfbb3e7364e77ea2a249ea1f1d1e5960994afe33a91b6fa",
+  "inputManifestSha256": "d8d18abc0a425f55cc19765baf23ed6c8c73f2fe6d2674b1f5d49cc40766f171",
+  "buildScriptSha256": "7c40c3101a26d4ddf4d1b771c494a8fb80cc39222edaa5529041e126070e8257",
+  "linkageReport": true,
+  "diagnosticBuildRecordSha256": "84a7f110149403c80c16992543adfc3d1ff2ebdaedc253f2b50d610ea36e8ed6",
+  "purpose": "Static linkage evidence only; validated ordinary template restored; no catalog promotion"
+}
