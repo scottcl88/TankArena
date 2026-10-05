@@ -1,11 +1,87 @@
 """Verify bounded ANGLE/zlib advisory evidence; never grant distribution clearance."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
 
 from inspect_native_linkage import text_section
 from verify_angle_review import checked_path, verify_hash
+from verify_angle_source_review import archive_files
+
+
+def verify_fixes(workspace, manifest, advisory, evidence=None, candidate=False):
+    record = manifest["fixReview"]
+    review = json.loads(verify_hash(checked_path(workspace, record["path"]), record["sha256"]))
+    mappings = review["mappings"]
+    if (review["angleRevision"] != manifest["angleRevision"] or
+            review["reviewStatus"] != "partial; not distribution clearance" or not review["remaining"]):
+        raise ValueError("Expected bounded fix review")
+    if (len(mappings) != record["mappings"] or
+            sum(len(x["commits"]) for x in mappings) != record["commits"]):
+        raise ValueError("Fix mapping count differs")
+    if {x["id"] for x in mappings} != {x["id"] for x in advisory["angleCnaRecords"]}:
+        raise ValueError("Fix CVE association differs")
+    coverage_record = manifest["sourceReview"]
+    if review["compiledCoverage"] != {k: coverage_record[k] for k in ("path", "sha256")}:
+        raise ValueError("Fix compiled coverage differs")
+    coverage = json.loads(verify_hash(checked_path(workspace, coverage_record["path"]), coverage_record["sha256"]))
+    units = {x["sourcePath"]: x for x in coverage["translationUnits"]}
+    sources = None
+    map_text = {x["target"]: verify_hash(checked_path(workspace, x["mapPath"]), x["mapSha256"]).decode("utf-8")
+                for x in advisory["candidateMapEvidence"]} if candidate else {}
+    if review["sourceArchive"] != coverage_record["sourceArchive"]:
+        raise ValueError("Fix source archive differs")
+    if evidence:
+        source_record = review["sourceArchive"]
+        source_path = checked_path(evidence, source_record["evidenceFile"])
+        verify_hash(source_path, source_record["sha256"])
+        sources = archive_files(source_path, "angle-" + manifest["angleRevision"])
+    for mapping in mappings:
+        if mapping["status"] != "open" or not mapping["sourceObservations"] or not mapping["commits"]:
+            raise ValueError("Fix mapping must remain open with evidence")
+        issue_url = "https://issues.chromium.org/issues/" + mapping["issue"]
+        if mapping["issueUrl"] != issue_url:
+            raise ValueError("Fix issue association differs")
+        changed = {p for c in mapping["commits"] for p in c["changedPaths"]}
+        added_lines = {}
+        if evidence:
+            snapshot = next(x for x in advisory["primarySnapshots"] if x["file"] == mapping["id"] + ".json")
+            cve = json.loads(verify_hash(checked_path(evidence, snapshot["evidenceFile"]), snapshot["sha256"]))
+            if issue_url not in {x["url"] for x in cve["containers"]["cna"]["references"]}:
+                raise ValueError("CNA fix issue association differs")
+            for commit in mapping["commits"]:
+                data = json.loads(verify_hash(checked_path(evidence, commit["evidenceFile"]), commit["sha256"]))
+                if (data["sha"] != commit["revision"] or
+                        not re.search(r"\bBug:.*\b" + re.escape(mapping["issue"]) + r"\b", data["commit"]["message"]) or
+                        sorted(x["filename"] for x in data["files"]) != commit["changedPaths"]):
+                    raise ValueError("Upstream fix commit association differs")
+                for item in data["files"]:
+                    added_lines.setdefault(item["filename"], []).extend(
+                        line[1:] for line in item.get("patch", "").splitlines() if line.startswith("+"))
+        for observation in mapping["sourceObservations"]:
+            path = observation["path"]
+            if path not in changed or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", observation["introducedIdentifier"]):
+                raise ValueError("Fix source observation differs")
+            unit = units.get(path)
+            if observation["suppliedMember"] != (unit["member"] if unit else None):
+                raise ValueError("Fix supplied member differs")
+            if observation["mapMember"] != Path(path).stem + ".windows.x86_64.obj":
+                raise ValueError("Fix map member differs")
+            if unit and observation["sha256"] != unit["sourceSha256"]:
+                raise ValueError("Fix source association differs")
+            if sources is not None:
+                data = sources[path]
+                if (hashlib.sha256(data).hexdigest() != observation["sha256"] or
+                        data.count(observation["introducedIdentifier"].encode()) != observation["sourceOccurrences"]):
+                    raise ValueError("Fix source identifier observation differs")
+                if not any(observation["introducedIdentifier"] in line for line in added_lines.get(path, [])):
+                    raise ValueError("Fix identifier absent from upstream additions")
+            if candidate:
+                for target, data in map_text.items():
+                    if data.count(observation["mapMember"]) != observation["candidateMapOccurrences"][target]:
+                        raise ValueError("Fix candidate member observation differs")
+    return record["mappings"]
 
 
 def verify(workspace, evidence=None, candidate=False):
@@ -50,7 +126,8 @@ def verify(workspace, evidence=None, candidate=False):
                     actual = len(re.findall(r"^\s+[0-9a-fA-F]{4}:[0-9a-fA-F]{8}\s+" + re.escape(symbol) + r"\s", data, re.M))
                     if actual != expected or (group == "positiveControls" and actual < 1):
                         raise ValueError("Candidate map symbol evidence differs")
-    return {"auditFindings": record["auditFindings"], "cnaRecords": record["cnaRecords"],
+    fixes = verify_fixes(workspace, manifest, review, evidence, candidate)
+    return {"auditFindings": record["auditFindings"], "cnaRecords": record["cnaRecords"], "fixMappings": fixes,
             "distributionReview": "pending"}
 
 

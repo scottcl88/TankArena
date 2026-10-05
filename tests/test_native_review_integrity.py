@@ -94,6 +94,33 @@ class NativeReviewIntegrity(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "hash mismatch"):
             accesskit_verify(self.root)
 
+    def change_fix_review(self, change):
+        path = self.root / "packaging/engine-build/angle-fix-review.json"
+        data = json.loads(path.read_bytes())
+        change(data)
+        payload = json.dumps(data).encode("utf-8")
+        path.write_bytes(payload)
+        manifest_path = self.root / "packaging/engine-build/angle-review.json"
+        manifest = json.loads(manifest_path.read_bytes())
+        manifest["fixReview"]["sha256"] = hashlib.sha256(payload).hexdigest()
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    def test_fix_clearance_claim_rejected(self):
+        angle_advisory_verify(self.root)
+        self.change_fix_review(lambda data: data["mappings"][0].update(status="cleared"))
+        with self.assertRaisesRegex(ValueError, "must remain open"):
+            angle_advisory_verify(self.root)
+
+    def test_fix_member_exclusion_claim_rejected(self):
+        self.change_fix_review(lambda data: data["mappings"][0]["sourceObservations"][0].update(suppliedMember=None))
+        with self.assertRaisesRegex(ValueError, "supplied member differs"):
+            angle_advisory_verify(self.root)
+
+    def test_fix_cve_association_rejected(self):
+        self.change_fix_review(lambda data: data["mappings"][0].update(id="CVE-2099-0001"))
+        with self.assertRaisesRegex(ValueError, "CVE association differs"):
+            angle_advisory_verify(self.root)
+
     def test_notice_association_missing_rejected(self):
         path = self.root / "packaging/engine-build/accesskit-review.json"
         data = json.loads(path.read_text(encoding="utf-8"))
