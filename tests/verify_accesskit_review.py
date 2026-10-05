@@ -29,6 +29,16 @@ def verify(workspace, evidence=None):
             raise ValueError("Missing component notice association")
         if not component["archiveVerified"] and not component.get("reviewLimit"):
             raise ValueError("Unavailable archive lacks a limitation record")
+    attribution = manifest["attributionRecord"]
+    verify_hash(workspace / attribution["path"], attribution["sha256"])
+    headers = json.loads((workspace / attribution["path"]).read_text(encoding="utf-8"))
+    if len(headers) != attribution["headers"]:
+        raise ValueError("Attribution header count differs")
+    for header in headers:
+        if any(line.strip() and not line.strip().startswith("//") for line in header["header"].splitlines()):
+            raise ValueError("Attribution record contains non-comment source")
+        if evidence:
+            verify_hash(evidence / "accesskit-crates" / header["archive"], header["archiveSha256"])
     if evidence:
         verify_hash(evidence / "sources/accesskit-Cargo.lock", manifest["lockSha256"])
         verify_hash(evidence / "sources/accesskit-Cargo.toml", manifest["rootMetadataSha256"])

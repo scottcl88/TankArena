@@ -10,6 +10,14 @@
 
 This is the authoritative short-term status document. It distinguishes implemented code from behavior the project owner has actually accepted in playtesting.
 
+## M10 runtime provenance checkpoint — 2026-10-04
+
+All 22 AccessKit Windows crate archives now verify against the exact publisher lock. Thirteen upstream notices and 17 source attribution headers are retained with provenance. Verified official Rust 1.97.0 archives identify 276 matching compiler-builtins objects (241 Rust / 35 C); ten std import records are distinct from code matches. Nine Rust runtime notice files and a reusable integrity/object-comparison check are retained. See [RUST_RUNTIME_REVIEW.md](RUST_RUNTIME_REVIEW.md).
+
+Local validation passes: AccessKit and Rust retained-evidence checks including verified archives and actual object matches; five owned negative integrity fixtures; unchanged private.5 layout/hash, 189-binary/four-notice and privacy guards with their negative fixtures. Native/C# builds and graphical play were not rerun for this metadata/tooling-only change.
+
+The linked compiler has a critical x64 LLVM miscompilation fixed in Rust 1.97.1. An AccessKit trigger is not established; the finding stays open before promotion. Next: review a fixed-compiler rebuild of the same AccessKit source, then validate native outputs and complete Mesa/ANGLE coverage. No gameplay tuning, project version, installed tool, private.5 or catalog change. No new public license or sharing clearance. This review-only checkpoint does not rerun C# or graphical gameplay; prior validation remains historical.
+
 ## Toolchain contract
 
 | Item | Selected value | Source |

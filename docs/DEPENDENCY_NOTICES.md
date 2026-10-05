@@ -44,3 +44,7 @@ Review security/authority, malformed packets and resource bounds, dependency adv
 ## Isolated native candidate follow-up
 
 [ACCESSKIT_NATIVE_REVIEW.md](ACCESSKIT_NATIVE_REVIEW.md) records 22 Windows dependency roots including conservative compile-time coverage, 20 checksum-verified archives, eleven retained license texts and dated exact-version advisory checks. [STATIC_NATIVE_INPUT_REVIEW.md](STATIC_NATIVE_INPUT_REVIEW.md) records actual editor/release-template static linkage. These candidate records do not replace the reviewed player inventory or expand its four staged notices automatically. Remaining archive, toolchain, Mesa/ANGLE and promotion gates stay open.
+
+## Additional isolated native review material — 2026-10-04
+
+[AccessKit review](ACCESSKIT_NATIVE_REVIEW.md) now verifies all 22 Windows dependency archives and retains derived-work attribution headers plus SDK Chromium BSD/AUTHORS notices. [Rust runtime review](RUST_RUNTIME_REVIEW.md) retains exact publisher runtime legal material and compiler-builtins/LLVM/Unicode supplements. These remain excluded from player exports and the existing four-notice package workflow. Rust 1.97.0 compiler correctness is an open promotion gate; no complete notice/license compatibility determination or public sharing clearance is claimed.

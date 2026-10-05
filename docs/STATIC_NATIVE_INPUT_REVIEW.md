@@ -14,8 +14,8 @@ AccessKit's verified library embeds source paths for accesskit 0.24.1, accesskit
 
 Ignored `.godot/engine-build/linkage-review` retains member lists, embedded path extraction, linker log/map summaries, exact upstream Cargo files and ANGLE submodule/license/header research. `Build-PatchedGodot.ps1 -LinkageReport` enables `/MAP /VERBOSE:LIB` and records that choice; ordinary builds keep the option off. Use a copied input manifest for machine-specific output records.
 
-The Windows AccessKit subset and retained license/advisory evidence are now recorded in [ACCESSKIT_NATIVE_REVIEW.md](ACCESSKIT_NATIVE_REVIEW.md). Twenty of 22 exact archives are checksum verified; both missing archives and broader coverage remain explicit.
+The Windows AccessKit subset and retained license/advisory evidence are now recorded in [ACCESSKIT_NATIVE_REVIEW.md](ACCESSKIT_NATIVE_REVIEW.md). All 22 exact archives are checksum verified. Derived attributions and [Rust runtime/compiler evidence](RUST_RUNTIME_REVIEW.md) are retained; Rust 1.97.0 compiler correctness and broader coverage remain open.
 
 `tests/inspect_native_linkage.py` records static map contributions only after verifying diagnostic and baseline code identity; it rejects different code. Successful local template evidence and changed-code rejection checks pass.
 
-Next: finish the remaining AccessKit/toolchain coverage, Mesa/ANGLE per-component notices and exact-fork advisory review. None of these observations updates the package catalog or closes a finding. Installed tools and private.5 are unchanged; public sharing, owner license/name/contact decisions and environment/multiplayer gates remain open.
+Next: review a fixed-compiler AccessKit rebuild and finish toolchain coverage, Mesa/ANGLE per-component notices and exact-fork advisory review. None of these observations updates the package catalog or closes a finding. Installed tools and private.5 are unchanged; public sharing, owner license/name/contact decisions and environment/multiplayer gates remain open.

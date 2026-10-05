@@ -16,7 +16,9 @@
       "role": "Windows source dependency; binary reachability varies",
       "notices": [
         "packaging/engine-build/accesskit-notices/accesskit-LICENSE-MIT.txt",
-        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-APACHE.txt"
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-APACHE.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE.chromium.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-AUTHORS.txt"
       ],
       "licenseExpression": "MIT OR Apache-2.0",
       "repository": "https://github.com/AccessKit/accesskit",
@@ -42,7 +44,9 @@
       "role": "Windows source dependency; binary reachability varies",
       "notices": [
         "packaging/engine-build/accesskit-notices/accesskit-LICENSE-MIT.txt",
-        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-APACHE.txt"
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-APACHE.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE.chromium.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-AUTHORS.txt"
       ],
       "licenseExpression": "MIT OR Apache-2.0",
       "repository": "https://github.com/AccessKit/accesskit",
@@ -68,7 +72,9 @@
       "role": "Windows source dependency; binary reachability varies",
       "notices": [
         "packaging/engine-build/accesskit-notices/accesskit-LICENSE-MIT.txt",
-        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-APACHE.txt"
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-APACHE.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE.chromium.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-AUTHORS.txt"
       ],
       "licenseExpression": "MIT OR Apache-2.0",
       "repository": "https://github.com/AccessKit/accesskit",
@@ -244,7 +250,7 @@
       "version": "1.19.0",
       "archiveSha256": "e2e054861b4bd027cd373e18e8d8d8e6548085000e41290d95ce0c373a654b4a",
       "archiveUrl": "https://static.crates.io/crates/uuid/uuid-1.19.0.crate",
-      "archiveVerified": false,
+      "archiveVerified": true,
       "role": "Windows source dependency; binary reachability varies",
       "notices": [
         "packaging/engine-build/accesskit-notices/uuid-LICENSE-MIT.txt",
@@ -252,21 +258,21 @@
       ],
       "licenseExpression": "Apache-2.0 OR MIT",
       "repository": "https://github.com/uuid-rs/uuid",
-      "metadataSha256": "96728886657eeeed09532cb199668259345ac815baa450aa1df9edb3ac21e539",
-      "reviewLimit": "Exact package archive download unavailable; publisher repository metadata/license retained, not archive-verified.",
+      "metadataSha256": "d1b1beb66bebd009aae14e0c5ae0bf2773f3261c6c539120ca99895e639a4e1e",
       "advisorySnapshot": {
         "source": "https://api.github.com/advisories?ecosystem=rust&affects=uuid%401.19.0&per_page=100",
         "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "matchingEntries": 0,
         "checkedDate": "2026-10-04"
-      }
+      },
+      "sourceRevision": "7527cef15f39fe493a92bda19d28eebec2c73ebf"
     },
     {
       "name": "windows",
       "version": "0.62.2",
       "archiveSha256": "527fadee13e0c05939a6a05d5bd6eec6cd2e3dbd648b9f8e447c6518133d8580",
       "archiveUrl": "https://static.crates.io/crates/windows/windows-0.62.2.crate",
-      "archiveVerified": false,
+      "archiveVerified": true,
       "role": "Windows source dependency; binary reachability varies",
       "notices": [
         "packaging/engine-build/accesskit-notices/windows-core-license-mit.txt",
@@ -274,8 +280,7 @@
       ],
       "licenseExpression": "MIT OR Apache-2.0",
       "repository": "https://github.com/microsoft/windows-rs",
-      "metadataSha256": "266d9be70f4380ec3fa8f5364e67617794237afe0be82e3bbd4099dc46036323",
-      "reviewLimit": "Exact package archive download unavailable; publisher repository metadata/license retained, not archive-verified.",
+      "metadataSha256": "1faa29a77d208ba8b39979243819dbf07fb10a6e075420c8a847d5eca108db4a",
       "sourceRevision": "32c3144490c016fe496a0aed769bce60987a2e9d",
       "advisorySnapshot": {
         "source": "https://api.github.com/advisories?ecosystem=rust&affects=windows%400.62.2&per_page=100",
@@ -560,12 +565,26 @@
       "path": "packaging/engine-build/accesskit-notices/windows-core-license-apache-2.0.txt",
       "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
       "source": "https://github.com/microsoft/windows-rs/tree/32c3144490c016fe496a0aed769bce60987a2e9d"
+    },
+    {
+      "path": "packaging/engine-build/accesskit-notices/accesskit-LICENSE.chromium.txt",
+      "sha256": "845022e0c1db1abb41a6ba4cd3c4b674ec290f3359d9d3c78ae558d4c0ed9308",
+      "source": "https://github.com/AccessKit/accesskit-c/releases/tag/0.22.3"
+    },
+    {
+      "path": "packaging/engine-build/accesskit-notices/accesskit-AUTHORS.txt",
+      "sha256": "b7e5fc95eb3b8d2c44f2a56e924c24ffe59f644182592983ecd2826beb530996",
+      "source": "https://github.com/AccessKit/accesskit-c/releases/tag/0.22.3"
     }
   ],
   "remaining": [
-    "uuid/windows exact crate archive validation",
-    "Rust std/core/alloc/compiler-builtins and native toolchain notice coverage",
+    "Rust runtime/compiler review and remediation: see rust-runtime-review.json; file-level closure pending",
     "Mesa/ANGLE per-file notices and advisory review",
     "Complete reviewed catalog/package and release gates"
-  ]
+  ],
+  "attributionRecord": {
+    "path": "packaging/engine-build/accesskit-attributions.json",
+    "sha256": "ca39bf97ceaf0d25ffd5e53a5751b7befa573e425a7e765606d7cbdcf2a9d0e6",
+    "headers": 17
+  }
 }
