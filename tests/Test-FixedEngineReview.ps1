@@ -1,4 +1,4 @@
-param()
+param([switch]$PreservedOutputs)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $reviewPath = Join-Path $root 'packaging/engine-build/fixed-engine-review.json'
@@ -15,7 +15,13 @@ foreach ($target in @('editor','template_release')) {
     $record = $review.builds.$target
     if (!$record.completed -or $record.configureOnly -or $record.accesskitReplacement.sha256 -ne $review.componentLibrarySha256) { throw 'Incomplete fixed-library engine evidence.' }
     Assert-Hash $core $record.buildScriptSha256
-    foreach ($output in $record.outputs) { Assert-Hash (Join-Path $root ('.godot/gsrc/bin/' + $output.name)) $output.sha256 }
+    $outputFolder = '.godot/gsrc/bin'
+    if ($PreservedOutputs) {
+        $current = Get-Content (Join-Path $root 'packaging/engine-build/m10-native-review.json') -Raw | ConvertFrom-Json
+        $outputFolder = $current.preservedFixedOutputs.$target
+        if ($outputFolder -notmatch '^\.godot/engine-build/m10-integration/before-(editor|template_release)-[a-f0-9]{32}$') { throw 'Unexpected preserved-output location.' }
+    }
+    foreach ($output in $record.outputs) { Assert-Hash (Join-Path $root ($outputFolder + '/' + $output.name)) $output.sha256 }
     if (!$review.linkageProof.$target.textSectionIdentical -or $review.linkageProof.$target.publicSymbolCounts.accesskit -lt 1) { throw 'Missing actual AccessKit linkage/code identity evidence.' }
 }
 $fixture = Join-Path $root ('.godot/fixed-engine-guard-' + [Guid]::NewGuid().ToString('N'))

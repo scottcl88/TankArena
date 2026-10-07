@@ -49,8 +49,12 @@ if ($manifest.PSObject.Properties.Name -contains 'privacyReview') {
     Write-Host 'Historical package has no reviewed privacy information; distribution review remains pending.'
 }
 if ($manifest.PSObject.Properties.Name -contains 'noticeInventory') {
-    if ($manifest.noticeInventory -ne 'godot-4.7.2-dotnet-10.0.12-windows-x64') { throw 'Unknown package notice inventory.' }
-    & (Join-Path (Split-Path -Parent $PSScriptRoot) 'packaging\Stage-ThirdPartyNotices.ps1') -PackagePath $PackagePath -VerifyOnly
+    $inventory = switch ($manifest.noticeInventory) {
+        'godot-4.7.2-dotnet-10.0.12-windows-x64' { 'official' }
+        'godot-4.7.2-m10-native-dotnet-10.0.12-windows-x64' { 'm10-native' }
+        default { throw 'Unknown package notice inventory.' }
+    }
+    & (Join-Path (Split-Path -Parent $PSScriptRoot) 'packaging\Stage-ThirdPartyNotices.ps1') -PackagePath $PackagePath -VerifyOnly -Inventory $inventory
 } else {
     if (-not $AllowLegacyWithoutNotices) { throw 'Package lacks reviewed notices. Use -AllowLegacyWithoutNotices only for historical local evidence.' }
     Write-Host 'Historical package has no reviewed notice inventory; distribution review remains pending.'

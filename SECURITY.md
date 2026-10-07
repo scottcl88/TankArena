@@ -10,4 +10,4 @@ Before public source or build distribution, establish and test a private reporti
 
 See [security review](docs/SECURITY_REVIEW.md) and [release checklist](docs/RELEASE_CHECKLIST.md) for current findings and release gates.
 
-The [broader native review](docs/BROAD_NATIVE_REVIEW.md) records an open ThorVG SVG parser finding in the pinned engine source. Current gameplay accepts no peer-provided SVGs. Local testing can continue; external distribution and new untrusted-content features require reviewed remediation/disposition.
+The [broader native review](docs/BROAD_NATIVE_REVIEW.md) records findings in the historical private.5 engine. The [M10 candidate review](docs/M10_CLOSEOUT.md) records isolated corrections and current release holds. Current gameplay accepts no peer-provided SVGs. Public distribution, internet servers and new untrusted-content features remain held. The owner explicitly deferred the public reporting decision; no verified reporting service is claimed.

@@ -2,13 +2,19 @@
 
 ## Snapshot
 
-- **Handoff date:** 2026-10-05
+- **Handoff date:** 2026-10-06
 - **Active milestone:** M10 isolated patched editor/release template and normal research export pass local validation; native provenance/notices and promotion review remain pending, including fixed-runtime and Mesa/ANGLE notice/advisory closure after validated fixed-compiler AccessKit integration. The shipped SVG finding remains open. Private.5/local candidate checkpoint is owner accepted. Exact source-group inventory, runtime advisory dispositions and safe packaged capabilities are recorded; engine remediation and incomplete advisory coverage remain open. M9 clean-profile, real multiplayer and owner license/name/reporting/sharing gates remain separate.
 - **Repository state:** local Git on main; private origin https://github.com/scottcl88/TankArena; initial reviewed backup pushed and verified
 - **Acceptance:** Owner reports the last playtest is "acceptable and fun" and instructs continuation with the plan. M3 is accepted at prototype quality; this supersedes earlier pending M3 gates below. The owner also accepted M4 join/spawn/leave with "Works, continue"; authoritative movement is now owner-playtest accepted. The owner now accepted smoothing/prediction with "Works, continue". The owner also accepted authoritative combat with "Works, continue". The owner accepted issue 6a network resilience with "This works, continue". The owner accepted issue 6b server bots with "That works well". The final local integrated M4 review passed. M4 is complete at prototype quality; cross-machine and group play remain unverified. Acceptance does not imply every historical checklist item was separately tested or prove long-term driver stability.
 - **Local executable validation:** Pinned restore/build/tests and graphical editor import pass. Separate-process connection, reconnect, version rejection, occupied-port handling, server shutdown, and timeout probes pass. Graphical connection screen and return-to-practice checks pass. Practice startup/resize and main-scene checks pass. Two-client roster and authoritative driving/steering/jump/collision/input-timeout checks pass, including real graphical keyboard/mouse controls. The owner accepted join/spawn/leave and movement; smoothing and combat are owner-playtest accepted. Real UDP delay/jitter/loss and outage/reconnect checks pass headless and graphical validation. Server bot integration also passes headless and graphical two-client probes. The final eight-human local capacity/leave/rejoin check passes. The new two-client authoritative combat probes pass in headless and graphical modes, including the actual combat screen. See the dated M4 records below for details.
 
 This is the authoritative short-term status document. It distinguishes implemented code from behavior the project owner has actually accepted in playtesting.
+
+## M10 corrected native candidate and packaging closeout — 2026-10-06
+
+The owner instructs completion of M10 except public name, source/content license and vulnerability-reporting decisions. Those are deferred; public sharing is not authorized. [M10_CLOSEOUT.md](M10_CLOSEOUT.md) records corrected ANGLE integration, Mesa/fixed-runtime/header/provider notices, final native input/linker evidence, original integrity fixtures and explicit release-risk holds. Matching native editor/template, pinned managed build/tests, SVG/API/shutdown/accessibility and graphical game/network/research-export checks pass. No tuning or fresh owner playtest is introduced. The clean committed-source player package and its exported flow/persistence checks are the remaining step at this source checkpoint.
+
+The original private.5 and its catalog remain unchanged. The candidate uses a separate 189-binary/56-notice catalog; staging binds the actual final ordinary template and restores the temporary release-template override. Broad native advisory coverage and untrusted-content paths, internet hosting/invitations and M9 environment coverage are explicitly held. This is a private engineering closeout, not public-release clearance.
 
 ## M10 ANGLE notice checkpoint — 2026-10-05
 

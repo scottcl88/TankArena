@@ -15,6 +15,11 @@ from verify_angle_review import verify as angle_verify
 from verify_angle_source_review import verify as angle_source_verify, legal_comments
 from verify_angle_advisory_review import verify as angle_advisory_verify
 import hashlib
+from extract_native_legal import comments as native_legal_comments
+from verify_mesa_review import verify as mesa_verify, archive_files as mesa_archive_files, patched_files
+from verify_angle_sampler_build import verify_members
+from verify_fixed_runtime_review import verify as fixed_runtime_verify
+from verify_angle_header_review import verify as angle_header_verify
 
 
 class NativeReviewIntegrity(unittest.TestCase):
@@ -31,6 +36,72 @@ class NativeReviewIntegrity(unittest.TestCase):
         path.write_bytes(path.read_bytes() + b"altered")
         with self.assertRaisesRegex(ValueError, "hash mismatch"):
             rust_verify(self.root)
+
+    def test_changed_mesa_notice_rejected(self):
+        mesa_verify(self.root)
+        path = self.root / "packaging/engine-build/mesa-notices/BLAKE3-LICENSE_A2LLVM.txt"
+        path.write_bytes(path.read_bytes() + b"altered")
+        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+            mesa_verify(self.root)
+
+    def test_missing_mesa_source_rejected(self):
+        path = self.root / "packaging/engine-build/mesa-review.json"
+        record = json.loads(path.read_bytes())
+        record["files"].pop(0)
+        path.write_text(json.dumps(record), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "coverage differs"):
+            mesa_verify(self.root)
+
+    def test_missing_mesa_attribution_rejected(self):
+        path = self.root / "packaging/engine-build/mesa-review.json"
+        record = json.loads(path.read_bytes())
+        record["legalComments"] = []
+        path.write_text(json.dumps(record), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Missing Mesa attribution"):
+            mesa_verify(self.root)
+
+    def test_mesa_archive_escape_rejected(self):
+        path = self.root / "unsafe.tar"
+        with tarfile.open(path, "w") as archive:
+            item = tarfile.TarInfo("mesa-root/../outside")
+            item.size = 1
+            archive.addfile(item, io.BytesIO(b"x"))
+        with self.assertRaisesRegex(ValueError, "Unsafe source archive"):
+            mesa_archive_files(path, "mesa-root")
+
+    def test_publisher_patch_context_change_rejected(self):
+        patch = (b"diff --git a/godot-mesa/a.h b/godot-mesa/a.h\n"
+                 b"--- a/godot-mesa/a.h\n+++ b/godot-mesa/a.h\n"
+                 b"@@ -1 +1 @@\n-old\n+new\n")
+        self.assertEqual(b"new\n", patched_files({"a.h": b"old\n"}, patch)["a.h"])
+        with self.assertRaisesRegex(ValueError, "patch context differs"):
+            patched_files({"a.h": b"changed\n"}, patch)
+
+    def test_angle_additional_object_change_rejected(self):
+        member = "angle\\src\\compiler\\translator\\ParseContext.windows.x86_64.obj"
+        old = {"owned_" + str(x): b"original" for x in range(371)}
+        old[member] = b"original"
+        new = dict(old, **{member: b"corrected"})
+        self.assertEqual(member, verify_members(old, new, b"corrected"))
+        new["owned_0"] = b"unreviewed"
+        with self.assertRaisesRegex(ValueError, "exactly one changed"):
+            verify_members(old, new, b"corrected")
+
+    def test_fixed_runtime_changed_notice_rejected(self):
+        fixed_runtime_verify(self.root)
+        path = self.root / "packaging/engine-build/rust-notices/compiler-builtins-LICENSE.txt"
+        path.write_bytes(path.read_bytes() + b"changed")
+        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+            fixed_runtime_verify(self.root)
+
+    def test_angle_header_coverage_change_rejected(self):
+        angle_header_verify(self.root)
+        path = self.root / "packaging/engine-build/angle-header-attributions.json"
+        data = json.loads(path.read_bytes())
+        data["files"].pop()
+        path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "coverage differs"):
+            angle_header_verify(self.root)
 
     def test_changed_angle_notice_rejected(self):
         angle_verify(self.root)
@@ -63,6 +134,14 @@ class NativeReviewIntegrity(unittest.TestCase):
         self.assertEqual(3, len(comments))
         self.assertTrue(comments[-1]["text"].startswith("/* As a special exception"))
         self.assertNotIn("int own_code", "".join(x["text"] for x in comments))
+
+    def test_quoted_legal_templates_excluded(self):
+        fixture = (b'printf("/* Copyright template */");\n'
+                   b'const char *s = R"tag(/* Copyright raw template */)tag";\n'
+                   b'/* Copyright actual author */\n')
+        records = native_legal_comments(fixture)
+        self.assertEqual(["/* Copyright actual author */"], [x["text"] for x in records])
+        self.assertEqual(fixture.index(b"/* Copyright actual"), records[0]["offset"])
 
     def test_angle_compiled_attribution_missing_rejected(self):
         angle_source_verify(self.root)

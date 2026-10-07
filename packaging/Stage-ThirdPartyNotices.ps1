@@ -1,8 +1,10 @@
-param([Parameter(Mandatory)][string]$PackagePath, [switch]$VerifyOnly)
+param([Parameter(Mandatory)][string]$PackagePath, [switch]$VerifyOnly,
+    [ValidateSet('official','m10-native')][string]$Inventory = 'official')
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $PackagePath = (Resolve-Path -LiteralPath $PackagePath).Path.TrimEnd('\')
-$catalog = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'dependency-inventory.json') -Raw | ConvertFrom-Json
+$catalogName = if ($Inventory -eq 'm10-native') { 'dependency-inventory-m10.json' } else { 'dependency-inventory.json' }
+$catalog = Get-Content -LiteralPath (Join-Path $PSScriptRoot $catalogName) -Raw | ConvertFrom-Json
 if ($catalog.schemaVersion -ne 1) { throw 'Unsupported dependency inventory.' }
 $configs = @(Get-ChildItem -LiteralPath $PackagePath -Recurse -File -Filter TankArena.runtimeconfig.json)
 if ($configs.Count -ne 1) { throw 'Expected one runtime configuration for notice review.' }
@@ -24,7 +26,10 @@ foreach ($entry in $catalog.binaries) {
 }
 # Validate every reviewed source before copying any notice. This never downloads text.
 foreach ($notice in $catalog.notices) {
-    $source = Join-Path $PSScriptRoot ('notices/' + $notice.path)
+    $sourceRelative = if ($notice.PSObject.Properties.Name -contains 'sourcePath') { $notice.sourcePath } else { 'notices/' + $notice.path }
+    if ($sourceRelative -match '[:\\]' -or $sourceRelative.StartsWith('/') -or $sourceRelative.Split('/') -contains '..' -or
+        $notice.path -match '[:\\]' -or $notice.path.StartsWith('/') -or $notice.path.Split('/') -contains '..') { throw 'Unsafe notice source/destination.' }
+    $source = Join-Path $PSScriptRoot $sourceRelative
     if ((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ine $notice.sha256) {
         throw "Reviewed notice changed: $($notice.path)"
     }
@@ -34,9 +39,13 @@ if (-not $VerifyOnly) {
     if (Test-Path -LiteralPath $destination) { throw 'Notice folder already exists; refusing to overwrite it.' }
     New-Item -ItemType Directory -Path $destination | Out-Null
     foreach ($notice in $catalog.notices) {
-        Copy-Item -LiteralPath (Join-Path $PSScriptRoot ('notices/' + $notice.path)) -Destination (Join-Path $destination $notice.path)
+        $sourceRelative = if ($notice.PSObject.Properties.Name -contains 'sourcePath') { $notice.sourcePath } else { 'notices/' + $notice.path }
+        $target = Join-Path $destination $notice.path
+        $null = New-Item -ItemType Directory -Force (Split-Path -Parent $target)
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot $sourceRelative) -Destination $target
     }
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'THIRD_PARTY_NOTICES.txt') -Destination (Join-Path $PackagePath 'THIRD_PARTY_NOTICES.txt')
+    $indexName = if ($Inventory -eq 'm10-native') { 'THIRD_PARTY_NOTICES_M10.txt' } else { 'THIRD_PARTY_NOTICES.txt' }
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot $indexName) -Destination (Join-Path $PackagePath 'THIRD_PARTY_NOTICES.txt')
 }
 foreach ($notice in $catalog.notices) {
     $destination = Join-Path $PackagePath ('licenses/' + $notice.path)
@@ -46,8 +55,9 @@ foreach ($notice in $catalog.notices) {
     }
 }
 $summary = Join-Path $PackagePath 'THIRD_PARTY_NOTICES.txt'
+$indexName = if ($Inventory -eq 'm10-native') { 'THIRD_PARTY_NOTICES_M10.txt' } else { 'THIRD_PARTY_NOTICES.txt' }
 if (-not (Test-Path -LiteralPath $summary -PathType Leaf) -or
-    (Get-FileHash -LiteralPath $summary).Hash -ne (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'THIRD_PARTY_NOTICES.txt')).Hash) {
+    (Get-FileHash -LiteralPath $summary).Hash -ne (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot $indexName)).Hash) {
     throw 'Package notice index missing or changed.'
 }
 Write-Host "THIRD_PARTY_NOTICES_PASS binaries=$($catalog.binaries.Count) notices=$($catalog.notices.Count)"

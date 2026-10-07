@@ -1,0 +1,31 @@
+{
+  "wrapperRevision": "c7c2bb9a034bc6e31379a987fb2f461d31ec9362",
+  "astcRevision": "573c475389bf51d16a5c3fc8348092e094e50e8f",
+  "metadataSha256": "274c7cc3630f30af16d69fec30bad14914cc10cbb63b0be8f45d0343e9e6961a",
+  "files": [
+    {
+      "file": "LICENSE.txt",
+      "source": "https://raw.githubusercontent.com/ARM-software/astc-encoder/573c475389bf51d16a5c3fc8348092e094e50e8f/LICENSE.txt",
+      "sha256": "494accc32e50eb523a0e384d0ae6d4b702db867a89d6971216760e92b240ee12"
+    },
+    {
+      "file": "Source/astcenc.h",
+      "source": "https://raw.githubusercontent.com/ARM-software/astc-encoder/573c475389bf51d16a5c3fc8348092e094e50e8f/Source/astcenc.h",
+      "sha256": "6a3160661c3cd8e1214d2c7644075b4e0498c74e92453876f9d66f1e29dd351b"
+    }
+  ],
+  "notice": {
+    "path": "packaging/engine-build/angle-notices/ASTC-APACHE.txt",
+    "sha256": "494accc32e50eb523a0e384d0ae6d4b702db867a89d6971216760e92b240ee12",
+    "source": "https://raw.githubusercontent.com/ARM-software/astc-encoder/573c475389bf51d16a5c3fc8348092e094e50e8f/LICENSE.txt"
+  },
+  "headerLegalComments": [
+    {
+      "offset": 119,
+      "bytes": 673,
+      "sha256": "f8d1e4b70360076d54f7c87f2b39bad8c2e894d7c7a85fff3d285fdfce86e269",
+      "text": "// Copyright 2020-2021 Arm Limited\n//\n// Licensed under the Apache License, Version 2.0 (the \"License\"); you may not\n// use this file except in compliance with the License. You may obtain a copy\n// of the License at:\n//\n//     http://www.apache.org/licenses/LICENSE-2.0\n//\n// Unless required by applicable law or agreed to in writing, software\n// distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT\n// WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the\n// License for the specific language governing permissions and limitations\n// under the License.\n// ----------------------------------------------------------------------------"
+    }
+  ],
+  "scope": "Exact wrapper header provider; final function implementation comes from the Godot in-tree ASTC component, already credited in GODOT_COPYRIGHT. This is not proof of full cross-revision ABI equivalence."
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "purpose": "isolated ANGLE sampler-ordering backport; validation and promotion pending",
+  "angleRevision": "d8c00a9d42834118e90c3a8a7fb562bcf86a7145",
+  "upstreamCommit": "af0386cb8fc9658a9da46ae7bf5169f9a4e5798f",
+  "source": "https://chromium.googlesource.com/angle/angle/+/af0386cb8fc9658a9da46ae7bf5169f9a4e5798f",
+  "issue": "https://issues.chromium.org/issues/438038775",
+  "license": "BSD-3-Clause",
+  "licensePath": "packaging/engine-build/angle-notices/ANGLE-BSD.txt",
+  "licenseSha256": "bf4da21bd20bcfb5b60b7ecc67fa864a79be049e21d6178076887f178dd6c71a",
+  "sourceFile": "src/compiler/translator/ParseContext.cpp",
+  "baselineSha256": "ef8da9e37cff9ca1b38f686ae5c013ff8dd3cc5f26a583e810eec89e6b765672",
+  "patchPath": "packaging/engine-patches/angle-sampler-order.patch",
+  "patchSha256": "52a1dd092f495045727aaf87d58ceaf3a3354d6f534647d539f598af3f99c819",
+  "upstreamPatchPath": "packaging/engine-patches/angle-sampler-order-upstream.patch",
+  "upstreamPatchSha256": "b1a0bda5fc2c7828a9eb36ecf163500848a475ed47037335cda149eda9b4fd07",
+  "modification": "Original recursive sampler-only predicate adapts the upstream reorder fix to the pinned TType API; no type layout or exported ABI changes.",
+  "patchedSha256": "01a36aa3f6fb5480646a5481e3a92231015326119888a09b90e36b4e99c3e41c"
+}

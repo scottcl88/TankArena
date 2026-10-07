@@ -1,4 +1,5 @@
-param([Parameter(Mandatory)][string]$PackagePath)
+param([Parameter(Mandatory)][string]$PackagePath,
+    [ValidateSet('official','m10-native')][string]$Inventory = 'official')
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $projectRoot = Split-Path -Parent $PSScriptRoot
@@ -6,9 +7,9 @@ $validator = Join-Path $projectRoot 'packaging/Stage-ThirdPartyNotices.ps1'
 $source = (Resolve-Path -LiteralPath $PackagePath).Path
 $fixture = Join-Path $projectRoot ('.godot/notice-review-' + [Guid]::NewGuid().ToString('N'))
 Copy-Item -LiteralPath $source -Destination $fixture -Recurse
-& $validator -PackagePath $fixture -VerifyOnly
+& $validator -PackagePath $fixture -VerifyOnly -Inventory $Inventory
 function Assert-Rejected([string]$Expected) {
-    try { & $validator -PackagePath $fixture -VerifyOnly } catch {
+    try { & $validator -PackagePath $fixture -VerifyOnly -Inventory $Inventory } catch {
         if ($_.Exception.Message -notlike "*$Expected*") { throw }
         return
     }

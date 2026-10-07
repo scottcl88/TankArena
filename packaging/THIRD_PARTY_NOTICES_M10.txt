@@ -1,0 +1,41 @@
+TankArena - third-party software notices
+
+Private Windows x64 candidate: independently maintained Godot .NET 4.7.2
+with the recorded SVG, shutdown/bounds and ANGLE translator corrections,
+AccessKit C 0.22.3 rebuilt with Rust 1.97.1, and .NET runtime 10.0.12.
+Keep this file and the entire licenses folder with the build.
+
+Godot / GodotSharp: licenses/GODOT_LICENSE.txt (MIT).
+Godot bundled components: licenses/GODOT_COPYRIGHT.txt.
+.NET runtime: licenses/DOTNET_LICENSE.txt and
+licenses/DOTNET_THIRD_PARTY_NOTICES.txt.
+
+Additional native input terms and credits:
+  licenses/accesskit-notices/ - AccessKit and selected Windows crates.
+  licenses/rust-notices/ - Rust runtime, compiler-builtins/libm/compiler-rt.
+  licenses/angle-notices/ - ANGLE, wrapper, zlib/xxHash, parser exception,
+    ASTC header provider and their upstream legal texts.
+  licenses/mesa-notices/ - Mesa NIR, wrapper, BLAKE3 alternative terms.
+  licenses/attributions/ - exact retained copyright/license comments and
+    source associations. Coverage is conservative and can include unused
+    headers/platforms. Inclusion does not claim all listed code is linked.
+
+Modifications: upstream ThorVG SVG fixes; original Godot SVG-size,
+empty-bounds and editor lifecycle guards; upstream ANGLE nested sampler
+ordering fix adapted to the pinned translator API; fixed-compiler rebuild
+of unchanged AccessKit source. The attribution records retain patch/source
+provenance. No affiliation or endorsement is claimed.
+
+Sources:
+  https://github.com/godotengine/godot/tree/ed1daf0bf001b61586d9930840f2f1394092c079
+  https://github.com/AccessKit/accesskit-c/tree/826d672661f9453c8b269ab3946dbcbae6300555
+  https://github.com/google/angle/tree/d8c00a9d42834118e90c3a8a7fb562bcf86a7145
+  https://gitlab.freedesktop.org/mesa/mesa/-/tree/5005a50879b11b953ade113fccd13a208f706ba0
+  https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.12
+
+The parser skeleton's retained GPL text accompanies its explicit generated
+parser exception; it does not assert a GPL license for TankArena. Other
+alternative upstream terms are preserved without selecting a project license.
+These notices do not grant a license for TankArena source, maps or artwork.
+Project name, source/content license and vulnerability-reporting decisions
+are deferred. Public distribution and internet servers remain held.
