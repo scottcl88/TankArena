@@ -124,6 +124,14 @@ remain local. The source is pushed to the verified private remote. Matching
 QA-script UID metadata emitted during import is tracked separately; tests are
 excluded from the normal player export.
 
+Final committed-byte review identified mixed Windows line endings in the
+project-authored SVG patch-provenance JSON. Its catalog now records the
+canonical committed source hash and the exact reviewed output conversion
+(CRLF except the final LF). No upstream legal text is transformed. Restaging
+all 56 files from canonical source reproduces the original private.6 notice
+bytes and unchanged full-package manifest hashes; package and rejection
+checks pass. `Test-M10NoticeCheckout.ps1` retains that regression fixture.
+
 Files changed: native patch/build/review tools and exact notice/provenance
 records; a separate candidate catalog and notice index; package-stage/guard
 support; original integrity tests and QA UID metadata; status/security/release

@@ -1203,7 +1203,9 @@
     {
       "path": "attributions/svg-backport.json",
       "sourcePath": "engine-patches/svg-backport.json",
-      "sha256": "19138a44a7b4da7e88fbfa3a67b02662d1f575b5ad490681f2487d96dcb6f592"
+      "sha256": "19138a44a7b4da7e88fbfa3a67b02662d1f575b5ad490681f2487d96dcb6f592",
+      "sourceSha256": "13fd3b9bab3cc4cb142ae103552a99aaacf9602fc7eed310b4962d230cea371d",
+      "sourceLineEndings": "crlf-except-final-lf"
     },
     {
       "path": "attributions/svg-loader-guard.json",
