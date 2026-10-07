@@ -1,16 +1,16 @@
 # Private Windows packaging
 
-Current local candidate: **dist/TankArena-0.1.0-private.5-windows-x64**, exported from clean source `19424f82273d3e746aae1958af988d45ec4bff9a`. It contains the accepted M10 application security fixes, notices and reviewed PRIVACY.txt. Hash/inventory/privacy/notice guards, unchanged normal graphical startup and isolated exported player/helper flow pass. Private.3 remains the owner-accepted M9 package baseline; no new human package playtest or clean-profile/machine result is inferred. Distribution review remains pending. See [NATIVE_ADVISORY_REVIEW.md](NATIVE_ADVISORY_REVIEW.md) and [M9_CLOSEOUT.md](M9_CLOSEOUT.md).
+Current local candidate: **dist/TankArena-0.1.0-private.6-windows-x64**, exported from clean source `8f15ae4172c5657df52b4f2062b71560b2a8e35d` (`sourceDirty=false`). The corrected native template, 189 external binaries, 56 notices/credits, 252-file inventory and privacy checks pass. Normal graphical startup, isolated solo/host/join/leave/rejoin/helper flows, settings persistence/recovery and rejection fixtures pass. Full source CI passes. [M10_CLOSEOUT.md](M10_CLOSEOUT.md) records exact hashes, evidence and public-distribution/native-content/server holds. No new owner playtest or clean Windows-profile/machine coverage is claimed.
 
-Owner subsequently accepted the private.5/local candidate checkpoint. The broader review identified an open engine SVG dependency finding; see BROAD_NATIVE_REVIEW.md. Keep this build local pending remediation/review. Safe exported capability checks confirm SVG and regex are present, with original hashes intact; `.godot/packaged-check-d60831fd41f6490b89cd9378d5ec4d60`. No hostile input was run. This follow-up uses a modified QA PCK and unchanged native files, not a new normal export.
+Historical private.5 checkpoint: the owner accepted that local candidate. The broader review identified an engine SVG dependency finding; see BROAD_NATIVE_REVIEW.md. Private.5 remains unchanged and held. Its safe exported capability checks confirm SVG and regex are present, with original hashes intact; `.godot/packaged-check-d60831fd41f6490b89cd9378d5ec4d60`. No hostile input was run. That follow-up used a modified QA PCK and unchanged native files. Corrected private.6 evidence is recorded separately below.
 
 ## Developer workflow
 
 Use SDK 10.0.401, Godot .NET 4.7.2, matching .NET Windows x64 templates and TankArena.sln with Release mapped to Release.
 
-    .\Stage-WindowsPackage.ps1 -Version '0.1.0-private.6' -GodotPath 'C:\path\to\Godot_v4.7.2-stable_mono_win64_console.exe'
-    .\tests\Test-WindowsPackage.ps1 -PackagePath '.\dist\TankArena-0.1.0-private.5-windows-x64' -Startup -PlayerFlow -GodotPath 'C:\path\to\Godot_v4.7.2-stable_mono_win64_console.exe'
-    .\tests\Test-PackagedPreferences.ps1 -PackagePath '.\dist\TankArena-0.1.0-private.5-windows-x64' -GodotPath 'C:\path\to\Godot_v4.7.2-stable_mono_win64_console.exe'
+    .\Stage-WindowsPackage.ps1 -Version '0.1.0-private.7' -GodotPath '.\.godot\gsrc\bin\godot.windows.editor.x86_64.mono.console.exe' -NativeCandidate
+    .\tests\Test-WindowsPackage.ps1 -PackagePath '.\dist\TankArena-0.1.0-private.6-windows-x64' -Startup -PlayerFlow -GodotPath '.\.godot\gsrc\bin\godot.windows.editor.x86_64.mono.console.exe'
+    .\tests\Test-PackagedPreferences.ps1 -PackagePath '.\dist\TankArena-0.1.0-private.6-windows-x64' -GodotPath '.\.godot\gsrc\bin\godot.windows.editor.x86_64.mono.console.exe'
 
 Increment the private label for each attempt. Existing output is refused; failures/logs remain. Staging checks tools, restores/builds Release with warnings as errors, runs gameplay tests, imports and exports. Godot may return zero after an error, so diagnostics must be clean too. Staging does not install/download tools, sign, archive or publish.
 
@@ -54,3 +54,9 @@ Engine/GodotSharp: 4.7.2, ed1daf0bf. Bundled framework: **Microsoft.NETCore.App 
 Keep output local until actual bundled license/notice review covers Godot/built-in third parties, .NET/native runtime and other exported libraries. Private.4 now includes verified upstream notices and an external-binary guard; see [DEPENDENCY_NOTICES.md](DEPENDENCY_NOTICES.md). Historical private.1–3 inventory checks require explicit -AllowLegacyWithoutNotices. New staging always verifies/copies notices. No release clearance is inferred. Owner source-license/public-name/security/public-sharing gates remain M10 work.
 
 Official technical sources consulted: [export workflow](https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html), [Windows options](https://docs.godotengine.org/en/stable/classes/class_editorexportplatformwindows.html), pinned [command-line handling](https://github.com/godotengine/godot/blob/4.7.2-stable/main/main.cpp), [pack format](https://github.com/godotengine/godot/blob/4.7.2-stable/core/io/file_access_pack.cpp), [Windows exporter](https://github.com/godotengine/godot/blob/4.7.2-stable/platform/windows/export/export_plugin.cpp) and [notice guidance](https://docs.godotengine.org/en/stable/about/complying_with_licenses.html). Tools/player text are original; no competitor material or new dependency was added.
+
+## Corrected private.6 evidence — 2026-10-06
+
+The `-NativeCandidate` staging path requires clean committed source and verified final native outputs/inputs. It applies the reviewed release-template override only during export and restores the tracked preset bytes in `finally`. A separate catalog preserves historical package validation; optional Agility/PIX DLLs remain absent. Fresh QA application data on this Windows account is not a clean Windows profile.
+
+Stage log: `.godot/engine-build/m10-integration/stage-private6.log`; normal/QA flow: `.godot/packaged-check-1ee295f2e3b74fac8e016b9308a1731f`; persistence: `.godot/TankArena-M9-QA-8a788186e4bb4e758b99dceac419bc8f`. Original package hashes pass after every QA flow. Only isolated resource packs/identities are modified; no QA output is a player build. See M10_CLOSEOUT.md for hashes and release holds.

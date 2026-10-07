@@ -28,3 +28,7 @@ Finish ANGLE source/header derived-work coverage and exact Chromium zlib fork/AN
 Private checkpoint `9f0b31b04c712aafcd89668bcec59f3989111cc9` passes full [hosted CI run 37373843715](https://github.com/scottcl88/TankArena/actions/runs/37373843715): source guards, pinned SDK, restore/audit, Release game build/gameplay tests and relay build. Native evidence validation remains local. Committed bytes for all six notices and the attribution record match their manifest hashes.
 
 The subsequent [compiled-source/advisory increment](ANGLE_SOURCE_ADVISORY_REVIEW.md) maps all 369 ANGLE-named translation units, retains three supplementary legal texts (nine total) and records five zlib audit/three Chrome CNA observations. Earlier six-notice/ten-test counts above describe this original checkpoint. Included headers/providers, exact ANGLE fixes and broader review remain pending.
+
+## M10 private-candidate closeout — 2026-10-06
+
+The nested sampler ordering correction now replaces exactly one archive object; bounded original translation checks and integrated candidate validation pass. Conservative legal coverage adds 1,179 headers and the exact ASTC header-provider terms. The separate private.6 catalog stages the retained notices/credits. [M10_CLOSEOUT.md](M10_CLOSEOUT.md) records bounded configuration dispositions and explicit public native/content/server holds; no blanket CVE clearance is claimed.

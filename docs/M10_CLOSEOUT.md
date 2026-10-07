@@ -100,8 +100,35 @@ ANGLE object changes. Source/archive/member evidence checks pass. Earlier
 private.5 layout/hash/privacy/notices and damaged-notice/runtime/binary rejection
 fixtures still pass.
 
-The clean committed-source player package and exported-flow/persistence checks
-are the remaining packaging step at this source checkpoint. No new owner
-playtest, hardware coverage, public-release clearance or gameplay tuning is
-claimed. M10 engineering completion will be recorded after that step; the
-three owner decisions remain deferred.
+M10 engineering and private-candidate review are complete within the owner's
+requested scope. Private.6 was exported from clean source
+`8f15ae4172c5657df52b4f2062b71560b2a8e35d` (`sourceDirty=false`), with 252
+manifested files, 189 external binaries and 56 notice/credit files. Its native
+executable exactly matches the final ordinary release template. Normal
+graphical startup, isolated exported solo/host/join/leave/rejoin/helper flows,
+settings write/read/corrupt-file/read-only recovery, privacy and notice/runtime/
+binary rejection checks pass. Original package hashes still pass after QA;
+only separate ignored QA resource packs were modified.
+
+Executable SHA-256:
+`870731e18d771fb2f9f98fa5d330f86aa60eb4ceffa020a676c4d4d109839bd5`.
+Manifest SHA-256:
+`4e08c14b848e90e2be0c73ae48beb0cc1445e01fa20335bffaf50d7d5c8eb848`.
+Package flow evidence: `.godot/packaged-check-1ee295f2e3b74fac8e016b9308a1731f`.
+Persistence evidence: `.godot/TankArena-M9-QA-8a788186e4bb4e758b99dceac419bc8f`.
+
+Full [hosted CI run 37552672450](https://github.com/scottcl88/TankArena/actions/runs/37552672450)
+passes source guardrails, pinned SDK, restore/audit, Release game build/gameplay
+tests and relay build for the package source. Native and graphical evidence
+remain local. The source is pushed to the verified private remote. Matching
+QA-script UID metadata emitted during import is tracked separately; tests are
+excluded from the normal player export.
+
+Files changed: native patch/build/review tools and exact notice/provenance
+records; a separate candidate catalog and notice index; package-stage/guard
+support; original integrity tests and QA UID metadata; status/security/release
+documentation. No gameplay tuning, installed engine/template or pinned project
+version changes. No new owner playtest or hardware coverage is claimed. Public
+release remains held as listed above, with the three owner decisions deferred.
+The next sensible step is owner decisions and the applicable environment/
+exposure validation before any M11 audience test.

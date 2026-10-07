@@ -259,3 +259,7 @@ QA tools are project-authored and consult official pinned Godot APIs, resource-p
 ## M10 notice and wording checkpoint — 2026-10-03
 
 Private.4 includes verified engine/runtime notices and rejects unreviewed binary changes. Exact signed-package and engine notice evidence is recorded in DEPENDENCY_NOTICES.md. These upstream notices do not choose TankArena's license or clear sharing. Documentation, comments, notes and metadata should lead with TankArena; named references belong only in necessary inspiration credit or specific provenance/legal records. All no-copy constraints remain in force.
+
+## M10 private-candidate closeout — 2026-10-06
+
+The owner explicitly defers public name and source/content license decisions. The corrected private.6 candidate retains licensed technical dependency corrections, exact legal texts and source associations; TankArena assets/maps/UI/tuning remain independently authored. [M10_CLOSEOUT.md](M10_CLOSEOUT.md) records the completed private engineering scope and public-distribution holds. No competitor material, permanent generative asset or gameplay tuning is introduced.

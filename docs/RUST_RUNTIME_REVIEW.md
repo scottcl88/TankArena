@@ -27,3 +27,7 @@ Local retained-evidence checks and actual object comparison pass. Five owned neg
 ## Subsequent candidate mitigation — 2026-10-04
 
 [FIXED_ENGINE_INTEGRATION.md](FIXED_ENGINE_INTEGRATION.md) records forced editor/template relinks with the verified Rust 1.97.1 component and passing native/graphical/export regressions. This mitigates the identified compiler issue in the isolated candidate. The original supplied library reviewed above remains unchanged and affected; fixed-runtime source/notices, other native inputs and distribution promotion remain open.
+
+## M10 private-candidate closeout — 2026-10-06
+
+The exact fixed-runtime archive/member and nine-notice evidence is retained in `packaging/engine-build/fixed-runtime-review.json`; `verify_fixed_runtime_review.py --evidence` passes. Complete supplied library report and supplemental exact-revision terms match retained bytes. The corrected private.6 candidate and explicit remaining release holds are documented in [M10_CLOSEOUT.md](M10_CLOSEOUT.md).

@@ -26,3 +26,7 @@ The release template retains its prohibition on command-line path overrides. Its
 Complete fixed-runtime supplemental source/file-level notice coverage and Mesa/ANGLE exact-component notice/advisory closure before staging a reviewed catalog and normal clean-source player package with exported-flow checks. M9 environment evidence, real multiplayer and owner license/name/contact/sharing decisions remain separate. This candidate validation does not clear every compiler/runtime finding or broadly certify accessibility. No gameplay tuning was introduced.
 
 Private implementation checkpoint `3d6ac36a0ad756b1293988b2e9ff1621a6f25f72` is pushed with passing full [hosted CI run 37256256776](https://github.com/scottcl88/TankArena/actions/runs/37256256776). Native integration and graphical probes remain local evidence; hosted CI validates source and managed build/tests.
+
+## M10 private-candidate closeout — 2026-10-06
+
+The subsequent [M10 closeout](M10_CLOSEOUT.md) records ANGLE correction integration, completed retained Mesa/fixed-runtime/header/provider notices and clean-source private.6 package validation. Historical output hashes here remain preserved; use `Test-FixedEngineReview.ps1 -PreservedOutputs` for them and `Test-M10NativeReview.ps1` for the final candidate. Public distribution and broader native/content/server risks remain held.

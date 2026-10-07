@@ -52,3 +52,7 @@ The existing exported startup fixture now probes only trusted original SVG/regex
 Private source checkpoint `836d76a5edd2c9bbc4371186f608ec4e6fafa521` is pushed; [hosted main CI](https://github.com/scottcl88/TankArena/actions/runs/37162304824) passes source guardrails, managed audits, analyzer-enabled Release builds and gameplay tests. Review JSON parsing, local document links, whitespace and the final original-package recheck pass. Follow-up changes record evidence only.
 
 No gameplay tuning, dependency or asset entered the product. New files are this review, the source-group inventory and original runtime-range dispositions; the only test change is the trusted capability probe. Smallest next step is an engine-remediation decision for the open SVG finding, alongside closing the explicitly incomplete advisory coverage. Clean Windows profile, real multiplayer group/cross-machine evidence, owner license/name/reporting route and concrete publication approval remain separate gates.
+
+## M10 private-candidate closeout — 2026-10-06
+
+The historical private.5 above remains unchanged and held. Corrected clean-source private.6 now contains the targeted SVG, fixed-compiler and ANGLE corrections, verified notice/linker/input records and passing package flows. [M10_CLOSEOUT.md](M10_CLOSEOUT.md) explicitly holds broader unresolved native advisory/content/server exposure rather than claiming blanket clearance. The owner deferred name, source/content license and reporting; public sharing is not authorized.

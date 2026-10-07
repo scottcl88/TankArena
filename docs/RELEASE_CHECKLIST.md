@@ -4,15 +4,14 @@ Use this per candidate; record actual source revision, package version, date, re
 
 ## Private local candidate
 
-- [x] Preserve a reviewed clean source checkpoint; private.5 records 19424f82273d3e746aae1958af988d45ec4bff9a and exact tools/runtime. Source/CI/build/test and relevant network/package evidence pass; see WINDOWS_PACKAGING.md.
+- [x] Preserve a reviewed clean source checkpoint; corrected private.6 records 8f15ae4172c5657df52b4f2062b71560b2a8e35d and exact tools/runtime. Source/CI/build/test and local network/package evidence pass; see M10_CLOSEOUT.md and WINDOWS_PACKAGING.md.
 - [x] Resolve the specific DiaSymReader/MsQuic advisory/source questions in SECURITY_REVIEW.md; see NATIVE_ADVISORY_REVIEW.md. Recheck the candidate hashes; broader native review remains open before distribution. Do not use managed NuGet audit as native clearance.
-- [x] Export the normal player package from that checkpoint. Private.5 hashes, actual external-binary inventory, notices and reviewed player-readable privacy information pass; see WINDOWS_PACKAGING.md.
-- [x] Launch the unchanged complete package; separately identify any modified QA-copy evidence. Private.5 normal startup and isolated QA flow pass. Never distribute QA copies, private server/operator files, development logs or credentials.
+- [x] Export the normal player package from that checkpoint. Private.6 hashes, 189 external binaries, 56 notices/credits and reviewed player-readable privacy information pass.
+- [x] Launch the unchanged complete package; separately identify modified QA-copy evidence. Private.6 normal startup, isolated player/helper flows and persistence/recovery pass. Never distribute QA copies, private server/operator files, development logs or credentials.
 - [ ] Record the M9 clean Windows-profile result. Keep conditional other-machine, physical focus, interface/clipboard and round/map-transition evidence distinct.
-- [ ] Disposition/remediate the open ThorVG SVG finding and incomplete native coverage in BROAD_NATIVE_REVIEW.md before distribution. A source-group version inventory and passing startup are not native clearance. No new untrusted SVG/image/font or creator-script ingestion until relevant review.
-  SVG_BACKPORT_REVIEW.md records patch/prefix evidence; CUSTOM_ENGINE_BUILD.md records passing isolated full-engine/managed/API/SVG/game/network/research-export checks. Input notices/linkage, transient shutdown diagnostic and reviewed clean-source player package remain required before promotion/closure.
+- [x] Record targeted native corrections and explicit holds for incomplete coverage. M10_CLOSEOUT.md records SVG/Rust/ANGLE corrections, native/code/linker/notice evidence and the validated clean-source package. Public distribution, new untrusted SVG/image/font/shader or creator-script ingestion and internet servers remain held. This disposition does not clear all native advisories.
 
-Private.5 contains the accepted security fixes and reviewed privacy information, with clean source provenance and passing local package evidence. This checklist remains incomplete: clean-profile and applicable distribution/multiplayer gates are open. Private.4 predates the fixes.
+Private.6 contains the application security fixes and corrected native candidate with complete retained notice records and passing local package evidence. M10 engineering/private review is complete under the owner's instruction to defer name, source/content license and vulnerability reporting. Clean-profile and applicable public-distribution/multiplayer gates remain open; the checkboxes above record local evidence and explicit holds. Private.5 remains unchanged and held as the historical baseline.
 
 ## Sharing source or a build beyond the current private workspace
 
