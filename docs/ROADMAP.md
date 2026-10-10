@@ -6,7 +6,7 @@ Do not build the platform before proving the game.
 
 The early roadmap is a sequence of risk-reduction experiments rather than a promise of launch features.
 
-## Current checkpoint — 2026-10-06
+## Current checkpoint — 2026-10-10
 
 | Milestone | State | Evidence / remaining gate |
 |---|---|---|
@@ -30,7 +30,7 @@ The accepted M3 practice baseline uses the original 64×64 arena, 1920×1080 win
 
 `docs/PROJECT_STATUS.md` is the detailed handoff record. The status above distinguishes code that exists from behavior that has been locally accepted.
 
-## Next work sequence — updated 2026-10-06
+## Next work sequence — updated 2026-10-10
 
 The M10 engineering/private-candidate review is complete within the owner's stated scope. Corrected clean-source private.6 and hosted source CI pass; public release is not authorized. See [M10_CLOSEOUT.md](M10_CLOSEOUT.md) for exact evidence and holds. The M9 local desktop checkpoint is owner accepted, but acceptance does not establish clean-profile or other-machine coverage.
 
