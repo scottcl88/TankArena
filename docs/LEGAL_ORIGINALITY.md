@@ -192,15 +192,15 @@ Before adding a dependency:
 - avoid code copied from random snippets without known licensing/provenance;
 - favor official packages and documentation.
 
-The Windows notice inventory/staging process is documented in [DEPENDENCY_NOTICES.md](DEPENDENCY_NOTICES.md). Re-review it when binaries change; owner license selection and remaining release review stay open.
+The Windows notice inventory/staging process is documented in [DEPENDENCY_NOTICES.md](DEPENDENCY_NOTICES.md). Re-review it when binaries change; compatibility of the selected project license with dependencies/notices and remaining release review stay open.
 
 ## Project license status
 
-The game is intended to be free and open source.
+The game is intended to be free and open source. On 2026-10-10, the owner selected the GNU General Public License version 3 only (GPL-3.0-only) for TankArena's original project source. The root [`LICENSE`](../LICENSE) contains the unmodified license text.
 
-**Final license is not locked yet.** MPL 2.0 is a strong candidate because it supports open development while allowing a broader ecosystem, but do not add/change the repository license solely on an AI agent's initiative.
+No “or later” permission is granted. Compatibility with retained dependencies/notices/assets and contributor terms remains to be reviewed before external distribution. Third-party components retain their own licenses; this decision does not relicense them.
 
-The project owner must explicitly choose the license.
+Do not represent the project as cleared for public distribution based on the license decision alone.
 
 Asset licensing may differ from source-code licensing and should be stated clearly.
 
@@ -211,7 +211,7 @@ Asset licensing may differ from source-code licensing and should be stated clear
 - No copied competitor source, maps, UI, documentation text, tuning data, or assets are included.
 - No third-party models, textures, audio, fonts, map files, or code snippets are included.
 - The only declared build dependency is the official `Godot.NET.Sdk` version pinned in `TankArena.csproj`; the project otherwise uses Godot and .NET APIs.
-- The final project source license remains undecided, so the archive must not be represented as released under MPL 2.0 or another license.
+- This 2026-09-25 snapshot predates the owner's GPL-3.0-only decision recorded on 2026-10-10.
 - `TankArena` remains an uncleared internal codename.
 
 This snapshot is a project record, not a legal opinion. Re-run provenance review when adding any external dependency or permanent asset.

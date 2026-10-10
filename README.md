@@ -2,6 +2,8 @@
 
 TankArena is the internal codename for an independently implemented, playful arcade tank-arena prototype. Jumping, radar, ricochets and changing BANK/PASS surfaces reward timing, aim and map awareness.
 
+Original TankArena project source is designated GNU GPL version 3 only (GPL-3.0-only); see [LICENSE](LICENSE). Third-party components retain their own licenses. Dependency/notice compatibility and public-release review remain open.
+
 ## Start here
 
 1. Read `AGENTS.md` and every Markdown file under `docs/` before changing code.
@@ -11,7 +13,7 @@ TankArena is the internal codename for an independently implemented, playful arc
 
 ## Development and repository status
 
-Local Git preparation has begun. See [CONTRIBUTING.md](CONTRIBUTING.md), [AI_ASSISTANCE.md](AI_ASSISTANCE.md), and [repository readiness](docs/REPOSITORY_READINESS.md). The owner supplied the [private repository](https://github.com/scottcl88/TankArena); clean-checkout validation passes and the reviewed initial backup is pushed and verified. No public release is established; the owner has not selected the source license.
+Local Git preparation has begun. See [CONTRIBUTING.md](CONTRIBUTING.md), [AI_ASSISTANCE.md](AI_ASSISTANCE.md), and [repository readiness](docs/REPOSITORY_READINESS.md). The owner supplied the [private repository](https://github.com/scottcl88/TankArena); clean-checkout validation passes and the reviewed initial backup is pushed and verified. The source license decision does not authorize public release; remaining gates are in [RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md).
 
 ## Pinned toolchain
 
@@ -23,7 +25,7 @@ Local Git preparation has begun. See [CONTRIBUTING.md](CONTRIBUTING.md), [AI_ASS
 
 Open `project.godot` with the matching Godot .NET editor. The main scene is `scenes/main_menu.tscn`.
 
-Private Windows candidate **0.1.0-private.5** is staged locally under dist from clean source, with accepted application security fixes, reviewed notices and PRIVACY.txt. Open **TankArena.exe** with its complete runtime folder. Pinned build/tests/import/export, unchanged normal graphical startup and isolated exported player/helper flow pass; prior persistence evidence remains historical. Private.3 is the owner-accepted M9 package baseline. See [Windows packaging](docs/WINDOWS_PACKAGING.md) for exact evidence and open release gates. No public distribution occurred.
+The corrected clean-source private.6 Windows candidate, package checks and exported player/helper flows are documented in [M10 closeout](docs/M10_CLOSEOUT.md) and [Windows packaging](docs/WINDOWS_PACKAGING.md). Open **TankArena.exe** with its complete runtime folder. No public distribution occurred.
 
 [Saved player settings and first-run guidance](docs/PLAYER_SETTINGS.md) include fullscreen confirmation/F11 recovery, volume and shared solo/network sensitivity. Settings is reachable after Escape during play; controls are blocked while the arena continues, and closing leaves capture off until an arena click. Host/Join offers separate address/port, retry guidance and alternative invite addresses where available. The owner accepted the delivered local desktop checkpoint on 2026-10-03; real multi-interface copying/reachability remains unverified.
 
@@ -33,9 +35,9 @@ If the game stays small when you enlarge Godot's run window, open the Game bar's
 
 ## Current state
 
-M9's delivered local checkpoint is owner accepted. Clean Windows user-profile, conditional other-machine and specific manual coverage remain open; see [closeout evidence](docs/M9_CLOSEOUT.md). M10 application hardening is accepted; [specific native advisory mapping](docs/NATIVE_ADVISORY_REVIEW.md) and privacy packaging pass. Clean-source private.5 is locally validated, and [hosted checkpoint CI](https://github.com/scottcl88/TankArena/actions/runs/37160039820) passes. Broader native review, cross-machine/group multiplayer and owner license/name/contact/sharing decisions remain distinct gates. See [release checklist](docs/RELEASE_CHECKLIST.md).
+M9's delivered local checkpoint is owner accepted. Clean Windows user-profile, conditional other-machine and specific manual coverage remain open; see [closeout evidence](docs/M9_CLOSEOUT.md). M10 engineering/private-candidate review is complete within the owner's scope; [specific native advisory mapping](docs/NATIVE_ADVISORY_REVIEW.md) and privacy packaging pass. The corrected private.6 candidate and its CI evidence are documented in [M10_CLOSEOUT.md](docs/M10_CLOSEOUT.md). The owner designated support@nichecloud.io for security reports; contact verification, public name, broader native review, sharing approval, and real multiplayer gates remain open. See [release checklist](docs/RELEASE_CHECKLIST.md).
 
-The owner subsequently accepted private.5. [Broader native review](docs/BROAD_NATIVE_REVIEW.md) now records an open engine SVG dependency finding and incomplete advisory coverage. Keep the candidate local while preparing reviewed remediation; the pinned toolchain has not changed.
+Private.6 is the corrected local candidate; [M10 closeout](docs/M10_CLOSEOUT.md) records remaining native/content coverage and exposure holds. It is not cleared for public distribution, and the pinned toolchain has not changed.
 
 The practice arena now spans 64×64 with an open center, a dual-ramp deck, jump pads, spaced cover, and angled ricochet panels. The default window is 1280×720 with a fixed 1600×900 render viewport. The smaller startup size keeps window borders accessible on a typical 1080p desktop; resizing and maximizing remain available. For direct standalone playtesting, run `powershell -ExecutionPolicy Bypass -File .\Play-TankArena.ps1` from this folder. Windows now uses Mobile rendering with Direct3D 12 to avoid the reproduced Intel OpenGL resize hang. Resize and maximize are enabled. Run the bounded regression check with `powershell -ExecutionPolicy Bypass -File .\Play-TankArena.ps1 -SmokeTest`. See `docs/PROJECT_STATUS.md` for current validation and limitations.
 
