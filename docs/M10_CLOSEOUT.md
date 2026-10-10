@@ -1,9 +1,10 @@
 # M10 engineering and private-candidate review
 
-The owner directed completion of M10 with three exceptions: public name,
-source/content license, and vulnerability-reporting decisions. Those remain
-deferred. Public distribution, repository visibility changes, internet servers
-and audience outreach are not authorized by this instruction.
+At the 2026-10-06 engineering closeout, public name, source/content license and
+vulnerability-reporting decisions were deferred. The owner subsequently
+selected GPL-3.0-only for TankArena's original project source and designated a
+security-report contact on 2026-10-10. Public distribution, repository
+visibility changes, internet servers and audience outreach remain unauthorized.
 
 ## Candidate corrections and provenance
 
@@ -75,7 +76,9 @@ dependency corrections and their provenance/legal records.
 | FreeType/libwebp | The official FreeType site identifies 2.14.3 as its security-maintenance release; that version is pinned. Prior unavailable lookup is superseded by this observation. This and libwebp release metadata do not establish exhaustive advisory coverage. | Recheck official advisories and exact input paths for public distribution. |
 | Internet multiplayer | Held: no encrypted transport/trusted host identity or characterized connection/datagram flood protection. Application bounds remain documented. | Separate server exposure review and real cross-machine/group tests. |
 | M9 environment coverage | Clean Windows profile, separate hardware, physical focus/clipboard and longer round transitions remain distinct unverified gates. | Record actual environment/player evidence; local QA cannot substitute. |
-| Public name, source/content license, reporting route | Deferred by explicit owner instruction. | Owner decisions and a tested route before public sharing. |
+| Public name | Still deferred; TankArena remains an internal codename. | Owner selection and appropriate clearance before public branding. |
+| Project source license | GPL-3.0-only selected; root `LICENSE` contains its unmodified text. | Review dependency/notice/asset compatibility and contributor terms before external distribution. |
+| Security reporting | Owner designated Niche Cloud, LLC at support@nichecloud.io; delivery/monitoring not independently verified. | Verify mailbox delivery/monitoring and supported-release process before public source/build distribution. |
 
 The [security review](SECURITY_REVIEW.md), [privacy disclosure](../PRIVACY.md)
 and [release checklist](RELEASE_CHECKLIST.md) describe current behavior. No
@@ -137,10 +140,10 @@ records; a separate candidate catalog and notice index; package-stage/guard
 support; original integrity tests and QA UID metadata; status/security/release
 documentation. No gameplay tuning, installed engine/template or pinned project
 version changes. No new owner playtest or hardware coverage is claimed. Public
-release remains held as listed above, with the three owner decisions deferred.
-The next sensible step is owner decisions and the applicable environment/
-exposure validation before any M11 audience test.
+release remains held as listed above. The next sensible steps are the applicable
+license-compatibility, contact and environment/exposure reviews before any M11
+audience test.
 
 ## Owner decisions follow-up — 2026-10-10
 
-The owner selected the GNU GPL family for source and designated **Niche Cloud, LLC** ([nichecloud.io](https://nichecloud.io), **support@nichecloud.io**) as the security-report contact. This updates the deferred decisions recorded above; the exact GPL version/variant, dependency/asset/contributor compatibility review, and contact delivery/monitoring verification remain open. The public game name and approval for public sharing remain undecided. No project LICENSE file has been added, and no public distribution, repository visibility change, internet server, or audience outreach is authorized by this follow-up. See [DECISIONS.md](DECISIONS.md), [SECURITY.md](../SECURITY.md), and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+The owner clarified “GPLv3” as GNU GPL version 3 only (GPL-3.0-only) for TankArena original project source. The unmodified license text is in the root [LICENSE](../LICENSE); this does not relicense third-party components. Dependency/asset/notice compatibility and contributor terms remain to be reviewed. The owner designated **Niche Cloud, LLC** ([nichecloud.io](https://nichecloud.io), **support@nichecloud.io**) as the security-report contact; delivery and monitoring are not independently verified. The public game name and approval for public sharing remain undecided. No public distribution, repository visibility change, internet server, or audience outreach is authorized by this follow-up. See [DECISIONS.md](DECISIONS.md), [SECURITY.md](../SECURITY.md), and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).

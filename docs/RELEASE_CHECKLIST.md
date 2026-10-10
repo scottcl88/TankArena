@@ -11,12 +11,12 @@ Use this per candidate; record actual source revision, package version, date, re
 - [ ] Record the M9 clean Windows-profile result. Keep conditional other-machine, physical focus, interface/clipboard and round/map-transition evidence distinct.
 - [x] Record targeted native corrections and explicit holds for incomplete coverage. M10_CLOSEOUT.md records SVG/Rust/ANGLE corrections, native/code/linker/notice evidence and the validated clean-source package. Public distribution, new untrusted SVG/image/font/shader or creator-script ingestion and internet servers remain held. This disposition does not clear all native advisories.
 
-Private.6 contains the application security fixes and corrected native candidate with complete retained notice records and passing local package evidence. On 2026-10-10, the owner selected the GNU GPL family and designated a security-report contact. The exact GPL version/variant and compatibility review, contact-route verification, public name, clean-profile and applicable public-distribution/multiplayer gates remain open; the checkboxes above record local evidence and explicit holds. Private.5 remains unchanged and held as the historical baseline.
+Private.6 contains the application security fixes and corrected native candidate with complete retained notice records and passing local package evidence. On 2026-10-10, the owner selected GNU GPL version 3 only (GPL-3.0-only) and designated a security-report contact. Dependency/notice compatibility review, contact-route verification, public name, clean-profile and applicable public-distribution/multiplayer gates remain open; the checkboxes above record local evidence and explicit holds. Private.5 remains unchanged and held as the historical baseline.
 
 ## Sharing source or a build beyond the current private workspace
 
-- [x] Owner selected the GNU GPL family for source on 2026-10-10.
-- [ ] Confirm exact GPL version/variant, review compatibility with dependency/asset terms, approve contributor terms appropriate to the scope, and add the corresponding license text; provenance records alone do not license project code.
+- [x] Owner selected GNU GPL version 3 only (GPL-3.0-only) for original project source; unmodified license text is in root `LICENSE`.
+- [ ] Review compatibility with dependency/asset terms and approve contributor terms appropriate to the scope; provenance records alone do not license project code or establish compatibility.
 - [ ] Owner selects the intended name and approves the specific sharing scope; retain necessary credit and originality constraints while presenting the project's own identity.
 - [x] Document owner-designated security contact: Niche Cloud, LLC, support@nichecloud.io.
 - [ ] Verify mailbox delivery/monitoring and identify supported releases; update SECURITY.md with the tested process before public distribution.

@@ -1,6 +1,6 @@
 # Contributing to TankArena
 
-TankArena is currently a private-development prototype with an internal codename. The owner selected the GNU GPL family for the source on 2026-10-10; the exact version/variant and compatibility review remain open, and no license text has been added. Public contributions and distribution remain gated by the owner's M10 release review.
+TankArena is currently a private-development prototype with an internal codename. Its original project source is designated GNU GPL version 3 only (GPL-3.0-only); see [LICENSE](LICENSE). Compatibility review, public contributions and distribution remain gated by the owner's M10 release review.
 
 Read [AGENTS.md](AGENTS.md), every Markdown document under `docs/`, and [PROJECT_STATUS.md](docs/PROJECT_STATUS.md) before changing gameplay or architecture. Preserve accepted arcade controls, original expression, and the pinned toolchain. Make one small, reviewable change at a time; discuss new dependencies, assets, and changes to locked decisions with the owner first.
 

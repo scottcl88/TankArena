@@ -135,9 +135,9 @@ Potential future revenue may include donations, supporter cosmetics, or optional
 
 ## D-016 — Project source license
 
-**Status:** GNU General Public License family selected by the owner on 2026-10-10; exact version/variant and compatibility review remain open.
+**Status:** GNU General Public License version 3 only (GPL-3.0-only), selected by the owner on 2026-10-10; compatibility review remains open.
 
-The owner selected the GNU GPL. Confirm the exact version and whether it is “only” or “or later” before adding license text or representing the project as licensed. Review compatibility with retained dependencies, notices, assets and contributor scope. No agent may choose the version/variant or substitute the AGPL.
+The owner's “GPLv3” decision is recorded as GPL-3.0-only; no “or later” permission is granted. The root `LICENSE` contains the unmodified GNU GPL version 3 text. Review compatibility with retained dependencies, notices, assets and contributor scope before external distribution. Do not substitute the AGPL or another license.
 
 ## D-017 — TankArena is an internal codename
 
