@@ -10,7 +10,7 @@ Current follow-up candidate is private.5, with unchanged reviewed external binar
 |---|---|---|
 | Godot engine / GodotSharp | 4.7.2, official ed1daf0bf; Windows .NET export templates from the official release | MIT engine text plus complete built-in copyright/license database |
 | Microsoft.NETCore.App.Runtime.win-x64 | 10.0.12; repository dotnet/dotnet, commit 95017c711e6afc1085133d440e42b4bd78155701 from package metadata | Exact package LICENSE.TXT and THIRD-PARTY-NOTICES.TXT, including native-runtime notices |
-| TankArena assembly, scenes and presentation | Project-authored code, primitives, shader and synthesized PCM | Owner source/content license still undecided |
+| TankArena assembly, scenes and presentation | Project-authored code, primitives, shader and synthesized PCM | Owner selected GNU GPL family on 2026-10-10; exact source-license version/variant and compatibility review remain open |
 | Optional D3D12 Agility / PIX / ANGLE libraries | Absent from the reviewed export | Any later addition fails the inventory guard and requires review |
 
 All 187 exported managed/native .NET runtime files match the installed NuGet package byte-for-byte, including msquic, hostfxr, createdump and diagnostic libraries. `dotnet nuget verify --all` passes its Microsoft author and NuGet repository signatures; package SHA-512 content hash is retained in `packaging/dependency-inventory.json`. This is provenance evidence for that package, not a vulnerability audit. The development SDK remains 10.0.401.
@@ -39,7 +39,7 @@ Run `tests/Test-ThirdPartyNotices.ps1 -PackagePath <build-folder>` to check reje
 
 The source-only [SVG backport bundle](../packaging/engine-patches/README.md) retains its upstream MIT notice and exact fix/target/hash provenance. It is excluded from player exports and has not replaced a runtime. A future custom-engine build requires fresh binary and notice review; existing catalog hashes are not automatically updated by preparation.
 
-Review security/authority, malformed packets and resource bounds, dependency advisories, logs/privacy, secrets and release provenance. Establish a private disclosure route and release checklist; obtain owner license, public-name and sharing-scope decisions. Clean Windows-profile and real cross-machine/group gates remain open. Notice staging alone does not establish internet safety, source-license compatibility with an unselected license, or permission to share the build.
+Review security/authority, malformed packets and resource bounds, dependency advisories, logs/privacy, secrets and release provenance. Verify the owner-designated disclosure contact, then complete the release checklist; confirm the exact version/variant of the selected GNU GPL family, public name and sharing scope. Clean Windows-profile and real cross-machine/group gates remain open. Notice staging alone does not establish internet safety, source-license compatibility, or permission to share the build.
 
 ## Isolated native candidate follow-up
 

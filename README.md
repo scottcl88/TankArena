@@ -11,7 +11,7 @@ TankArena is the internal codename for an independently implemented, playful arc
 
 ## Development and repository status
 
-Local Git preparation has begun. See [CONTRIBUTING.md](CONTRIBUTING.md), [AI_ASSISTANCE.md](AI_ASSISTANCE.md), and [repository readiness](docs/REPOSITORY_READINESS.md). The owner supplied the [private repository](https://github.com/scottcl88/TankArena); clean-checkout validation passes and the reviewed initial backup is pushed and verified. No public release is established; the owner has not selected the source license.
+Local Git preparation has begun. See [CONTRIBUTING.md](CONTRIBUTING.md), [AI_ASSISTANCE.md](AI_ASSISTANCE.md), and [repository readiness](docs/REPOSITORY_READINESS.md). The owner supplied the [private repository](https://github.com/scottcl88/TankArena); clean-checkout validation passes and the reviewed initial backup is pushed and verified. The owner selected the GNU GPL family for source; the exact version/variant and compatibility review remain open. No public release is established.
 
 ## Pinned toolchain
 
@@ -33,7 +33,7 @@ If the game stays small when you enlarge Godot's run window, open the Game bar's
 
 ## Current state
 
-M9's delivered local checkpoint is owner accepted. Clean Windows user-profile, conditional other-machine and specific manual coverage remain open; see [closeout evidence](docs/M9_CLOSEOUT.md). M10 application hardening is accepted; [specific native advisory mapping](docs/NATIVE_ADVISORY_REVIEW.md) and privacy packaging pass. Clean-source private.5 is locally validated, and [hosted checkpoint CI](https://github.com/scottcl88/TankArena/actions/runs/37160039820) passes. Broader native review, cross-machine/group multiplayer and owner license/name/contact/sharing decisions remain distinct gates. See [release checklist](docs/RELEASE_CHECKLIST.md).
+M9's delivered local checkpoint is owner accepted. Clean Windows user-profile, conditional other-machine and specific manual coverage remain open; see [closeout evidence](docs/M9_CLOSEOUT.md). M10 engineering/private-candidate review is complete within the owner's scope; [specific native advisory mapping](docs/NATIVE_ADVISORY_REVIEW.md) and privacy packaging pass. The corrected private.6 candidate and its CI evidence are documented in [M10_CLOSEOUT.md](docs/M10_CLOSEOUT.md). The owner selected the GNU GPL family and designated support@nichecloud.io for security reports; GPL version/compatibility, contact verification, public name, broader native review, sharing approval, and real multiplayer gates remain open. See [release checklist](docs/RELEASE_CHECKLIST.md).
 
 The owner subsequently accepted private.5. [Broader native review](docs/BROAD_NATIVE_REVIEW.md) now records an open engine SVG dependency finding and incomplete advisory coverage. Keep the candidate local while preparing reviewed remediation; the pinned toolchain has not changed.
 

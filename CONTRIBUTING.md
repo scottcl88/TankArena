@@ -1,6 +1,6 @@
 # Contributing to TankArena
 
-TankArena is currently a private-development prototype with an internal codename. The intended public source license has not been selected. Public contributions and distribution will follow the owner's M10 release review.
+TankArena is currently a private-development prototype with an internal codename. The owner selected the GNU GPL family for the source on 2026-10-10; the exact version/variant and compatibility review remain open, and no license text has been added. Public contributions and distribution remain gated by the owner's M10 release review.
 
 Read [AGENTS.md](AGENTS.md), every Markdown document under `docs/`, and [PROJECT_STATUS.md](docs/PROJECT_STATUS.md) before changing gameplay or architecture. Preserve accepted arcade controls, original expression, and the pinned toolchain. Make one small, reviewable change at a time; discuss new dependencies, assets, and changes to locked decisions with the owner first.
 
@@ -26,6 +26,6 @@ Explain the problem, resulting behavior, files affected, validation performed, n
 
 ## Report a problem
 
-Use the issue template once the private remote is available, or send the same details to the owner: version/checkpoint, Windows and toolchain versions, exact steps, expected/observed behavior, frequency, and relevant redacted logs. For multiplayer, include map, settings, human/bot count, and whether clients used one machine, LAN, or WAN. Remove player identifiers, private addresses, credentials, and personal filesystem paths before sharing logs. Security-sensitive reports go directly to the owner through an existing private channel; no public reporting address is established yet.
+Use the issue template once the private remote is available, or send the same details to the owner: version/checkpoint, Windows and toolchain versions, exact steps, expected/observed behavior, frequency, and relevant redacted logs. For multiplayer, include map, settings, human/bot count, and whether clients used one machine, LAN, or WAN. Remove player identifiers, private addresses, credentials, and personal filesystem paths before sharing logs. Send security-sensitive reports to the owner-designated contact, **Niche Cloud, LLC** at **support@nichecloud.io**. Delivery and monitoring have not been independently tested; see [SECURITY.md](SECURITY.md).
 
 Keep generated `.godot`, `bin`, `obj`, local configuration, credentials, logs, and packaged builds out of source commits. Review the staged diff before committing. Do not change the source license or publish the repository without the owner's release decision.

@@ -140,3 +140,7 @@ version changes. No new owner playtest or hardware coverage is claimed. Public
 release remains held as listed above, with the three owner decisions deferred.
 The next sensible step is owner decisions and the applicable environment/
 exposure validation before any M11 audience test.
+
+## Owner decisions follow-up — 2026-10-10
+
+The owner selected the GNU GPL family for source and designated **Niche Cloud, LLC** ([nichecloud.io](https://nichecloud.io), **support@nichecloud.io**) as the security-report contact. This updates the deferred decisions recorded above; the exact GPL version/variant, dependency/asset/contributor compatibility review, and contact delivery/monitoring verification remain open. The public game name and approval for public sharing remain undecided. No project LICENSE file has been added, and no public distribution, repository visibility change, internet server, or audience outreach is authorized by this follow-up. See [DECISIONS.md](DECISIONS.md), [SECURITY.md](../SECURITY.md), and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).

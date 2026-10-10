@@ -11,13 +11,15 @@ Use this per candidate; record actual source revision, package version, date, re
 - [ ] Record the M9 clean Windows-profile result. Keep conditional other-machine, physical focus, interface/clipboard and round/map-transition evidence distinct.
 - [x] Record targeted native corrections and explicit holds for incomplete coverage. M10_CLOSEOUT.md records SVG/Rust/ANGLE corrections, native/code/linker/notice evidence and the validated clean-source package. Public distribution, new untrusted SVG/image/font/shader or creator-script ingestion and internet servers remain held. This disposition does not clear all native advisories.
 
-Private.6 contains the application security fixes and corrected native candidate with complete retained notice records and passing local package evidence. M10 engineering/private review is complete under the owner's instruction to defer name, source/content license and vulnerability reporting. Clean-profile and applicable public-distribution/multiplayer gates remain open; the checkboxes above record local evidence and explicit holds. Private.5 remains unchanged and held as the historical baseline.
+Private.6 contains the application security fixes and corrected native candidate with complete retained notice records and passing local package evidence. On 2026-10-10, the owner selected the GNU GPL family and designated a security-report contact. The exact GPL version/variant and compatibility review, contact-route verification, public name, clean-profile and applicable public-distribution/multiplayer gates remain open; the checkboxes above record local evidence and explicit holds. Private.5 remains unchanged and held as the historical baseline.
 
 ## Sharing source or a build beyond the current private workspace
 
-- [ ] Owner selects the source license, confirms compatible dependency/asset terms, and approves contributor terms appropriate to the scope. Add actual license text; provenance records alone do not license project code.
+- [x] Owner selected the GNU GPL family for source on 2026-10-10.
+- [ ] Confirm exact GPL version/variant, review compatibility with dependency/asset terms, approve contributor terms appropriate to the scope, and add the corresponding license text; provenance records alone do not license project code.
 - [ ] Owner selects the intended name and approves the specific sharing scope; retain necessary credit and originality constraints while presenting the project's own identity.
-- [ ] Establish and test the private vulnerability-reporting contact route; update SECURITY.md with actual supported releases and contact details.
+- [x] Document owner-designated security contact: Niche Cloud, LLC, support@nichecloud.io.
+- [ ] Verify mailbox delivery/monitoring and identify supported releases; update SECURITY.md with the tested process before public distribution.
 - [ ] Review PRIVACY.md against the candidate and intended hosting/log retention. Supply it with the player build and accessible source documentation.
 - [ ] Review the exact public artifact for secrets, personal data, local paths and private configuration; attach hash/source/runtime/notice evidence and open limitations.
 - [ ] Obtain approval for the concrete publication/visibility/distribution action. A private source push is not public-release approval.
