@@ -67,6 +67,7 @@ try {
 
     Copy-Item -LiteralPath (Join-Path $projectRoot 'packaging\PLAYER_README.txt') -Destination (Join-Path $packagePath 'READ_ME.txt')
     & (Join-Path $projectRoot 'packaging\Stage-PlayerPrivacy.ps1') -PackagePath $packagePath
+    Copy-Item -LiteralPath (Join-Path $projectRoot 'LICENSE') -Destination (Join-Path $packagePath 'LICENSE.txt')
     & (Join-Path $projectRoot 'packaging\Stage-ThirdPartyNotices.ps1') -PackagePath $packagePath -Inventory $noticeVariant
     $files = @(Get-ChildItem -LiteralPath $packagePath -Recurse -File -Force | Sort-Object FullName | ForEach-Object {
         [ordered]@{
