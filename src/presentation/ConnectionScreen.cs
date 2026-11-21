@@ -40,7 +40,7 @@ public partial class ConnectionScreen : Control
     private VBoxContainer _panel;
     private VBoxContainer _arenaPanel;
     private Label _arenaStatus;
-    private Label _scoreboard;
+    private MatchScoreboardView _scoreboard;
     private Label _matchStatus;
     private Panel _matchBackground;
     private Control _radarHost;
@@ -257,8 +257,13 @@ public partial class ConnectionScreen : Control
             _arenaPanel.AddChild(_arenaStatus);
             _matchStatus = new Label { Name = "MatchStatus" };
             _arenaPanel.AddChild(_matchStatus);
-            _scoreboard = new Label { Name = "Scoreboard", Text = "Scoreboard" };
-            _arenaPanel.AddChild(_scoreboard);
+            _scoreboard = new MatchScoreboardView
+            {
+                Name = "MatchScoreboard", AnchorLeft = 1, AnchorRight = 1,
+                OffsetLeft = -324, OffsetRight = -12, OffsetTop = 244,
+                CustomMinimumSize = new Vector2(312, 0), Visible = false
+            };
+            AddChild(_scoreboard);
             var leave = new Button { Name = "LeaveSession", Text = "Leave match" };
             leave.Visible = MenuMode == "All";
             leave.Pressed += LeaveSession;
@@ -394,7 +399,10 @@ public partial class ConnectionScreen : Control
                     ? $"Hosting on all interfaces • UDP {_session.ListeningPort} • {_session.ConnectedClientCount} connected\nJoin with this computer's LAN IPv4 address"
                     : $"Hosting {_session.ListeningAddress}:{_session.ListeningPort} • {_session.ConnectedClientCount} connected\nOpen another game window to join this address")
                     : _roster.PlayerCount == 0 ? "Waiting for a clear spawn..." : "W/S drive • A/D or mouse steer • Space jump\nEscape releases mouse • click arena to resume\nClick left mouse to fire");
-            if (IsHosting)
+            bool showDetails = MenuMode == "All" || Input.MouseMode != Input.MouseModeEnum.Captured;
+            if (!showDetails)
+                _arenaStatus.Text = _roster.MapName;
+            if (IsHosting && showDetails)
                 _arenaStatus.Text += _shareAddress.Length != 0
                     ? $"\nHosting • {_hostingAddress}\nFriends on this local network can join:\nAddress: {_shareAddress} • Port: {_sharePort}"
                     : _hostIsLocalOnly ? $"\nHosting • {_hostingAddress}\nLocal-only match; other computers cannot join."
@@ -407,9 +415,9 @@ public partial class ConnectionScreen : Control
                     : $"\nShots ready: {_roster.GetNode<NetworkCombat>("Combat").AvailableShots(_roster.LocalPeerId)}/4" +
                         (damage.IsSpawnProtected ? " • protected until you fire" : "");
             }
-            string scores = _roster.GetNode<NetworkScoreboard>("Scoreboard").ScoreboardText;
             _matchStatus.Text = _roster.GetNode<NetworkMatch>("Match").MatchText;
-            _scoreboard.Text = "FFA score\n" + (scores.Length == 0 ? "Waiting for players..." : scores);
+            if (joined) _scoreboard.Refresh(_roster.GetNode<NetworkScoreboard>("Scoreboard"), _roster.LocalPeerId);
+            else _scoreboard.Reset();
             _arenaPanel.GetNode<Button>("ReturnMenu").Visible = MenuMode == "All" || Input.MouseMode != Input.MouseModeEnum.Captured;
             _settingsButton.Visible = MenuMode == "All" || Input.MouseMode != Input.MouseModeEnum.Captured;
             _copyAddress.Visible = IsHosting && _shareAddress.Length != 0 && Input.MouseMode != Input.MouseModeEnum.Captured;
@@ -501,24 +509,22 @@ public partial class ConnectionScreen : Control
 
     private void ShowLocalCue(NetworkCombat.CombatCueKind kind, Vector3 position, int peer)
     {
-        if (peer != _roster.LocalPeerId || _localCue == null) return;
+        if (peer != _roster.LocalPeerId || _localCue == null
+            || kind is NetworkCombat.CombatCueKind.Fire or NetworkCombat.CombatCueKind.Ricochet)
+            return;
         _localCue.Text = kind switch
         {
-            NetworkCombat.CombatCueKind.Fire => "SHOT",
-            NetworkCombat.CombatCueKind.Ricochet => "BANK",
             NetworkCombat.CombatCueKind.Destruction => "DESTROYED",
             NetworkCombat.CombatCueKind.ProtectedHit => "BLOCKED",
             _ => "BACK IN"
         };
         _localCue.AddThemeColorOverride("font_color", kind switch
         {
-            NetworkCombat.CombatCueKind.Fire => new Color(1, 0.82f, 0.3f),
-            NetworkCombat.CombatCueKind.Ricochet => new Color(0.4f, 0.95f, 1),
             NetworkCombat.CombatCueKind.Destruction => new Color(1, 0.4f, 0.45f),
             NetworkCombat.CombatCueKind.ProtectedHit => new Color(0.8f, 0.6f, 1),
             _ => new Color(0.5f, 1, 0.7f)
         });
-        _localCueRemaining = kind == NetworkCombat.CombatCueKind.Fire ? 0.18f : 0.75f;
+        _localCueRemaining = 0.75f;
     }
 
     private void ShowShooterBlocked(int shooter, int victim, Vector3 position)

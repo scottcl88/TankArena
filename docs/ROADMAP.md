@@ -333,6 +333,14 @@ Include useful compiler/analyzer, workflow/configuration, dependency/provenance 
 
 **Status:** Owner-accepted local desktop checkpoint; clean-profile validation open. Owner accepted the delivered private.3 build/checkpoint on 2026-10-03. Pinned source, engine, normal export/launch, isolated QA flow and persistence checks pass. Clean Windows profile, conditional other-machine coverage and detailed adapter/clipboard/round-map-transition evidence remain unverified. Notices/public-sharing gates belong to M10. Acceptance does not imply every manual checklist item was individually exercised. Normal launch and modified QA-pack coverage remain distinct.
 
+**Solo preview - 2026-11-20:** The title exposes all three solo arenas, and practice tracks direct and bank-shot bot knockouts. The owner liked that update. The new Bot Duel preview adds first-to-three scoring against the mobile bot and a same-arena rematch. Graphical duel flow passes. Bot Duel owner playtesting, exact pinned-SDK revalidation, and the M9 environment gates are pending. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+The owner approved the fixes to the floating tread mesh, Causeway's fixed target placement, and solo bot spawn clearance. The next solo feedback pass adds knockout attribution and respawn countdowns. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for validation.
+
+The owner also approved the knockout feedback. Routine shot and ricochet text has been removed from solo and multiplayer combat HUDs. The solo weapon panel now emphasizes empty slots and spawn-shield timing.
+
+The next preview gives solo modes score cards with duel progress pips, multiplayer a ranked table, and practice a graphical shield meter. In-arena help is moved to the uncaptured mouse state where applicable.
+
 **Goal:** Let a new Windows player launch the game and reach a useful match without the Godot editor, .NET SDK, scripts, or setup knowledge.
 
 **Owner scope update — 2026-10-02:** Combine solo practice and multiplayer into one player-facing application and launch path. The title menu offers **Play Solo**, **Host a Match**, **Join a Match**, settings, controls and quit. Solo starts bot play immediately. Hosting starts a session and enters play in the same instance; joining uses an address or saved entry in the GUI. Normal play requires no PowerShell, separate server launch or second local game window. Other human players use their own clients; dedicated headless hosting and multi-instance probes remain advanced tools.

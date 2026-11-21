@@ -1,4 +1,5 @@
 using Godot;
+using TankArena.Networking;
 using TankArena.Preferences;
 
 namespace TankArena.Presentation;
@@ -22,7 +23,43 @@ public partial class MainMenu : Control
         title.AddThemeFontSizeOverride("font_size", 48);
         panel.AddChild(title);
         panel.AddChild(new Label { Text = "Drive. Jump. Bank a shot. Try again.", HorizontalAlignment = HorizontalAlignment.Center });
-        AddButton(panel, "Solo", "Play Solo", () => OpenScene("res://scenes/bootstrap.tscn"));
+        var arenaRow = new HBoxContainer { Name = "SoloArenaRow" };
+        arenaRow.AddThemeConstantOverride("separation", 12);
+        panel.AddChild(arenaRow);
+        arenaRow.AddChild(new Label { Text = "Solo arena" });
+        var arenaPicker = new OptionButton
+        {
+            Name = "SoloArena",
+            SizeFlagsHorizontal = SizeFlags.ExpandFill,
+            CustomMinimumSize = new Vector2(0, 38)
+        };
+        arenaRow.AddChild(arenaPicker);
+        for (int map = 0; map < BuiltInMaps.Count; map++)
+            arenaPicker.AddItem(BuiltInMaps.NameFor(map));
+        arenaPicker.Select(PracticeMapSelector.SelectedLayout);
+        arenaRow.AddChild(new Label { Text = "Mode" });
+        var modePicker = new OptionButton
+        {
+            Name = "SoloMode",
+            SizeFlagsHorizontal = SizeFlags.ExpandFill,
+            TooltipText = $"In Bot Duel, the first to {PracticeCombatFeedback.DuelKnockoutsToWin} knockouts wins."
+        };
+        modePicker.AddItem("Practice");
+        modePicker.AddItem("Bot Duel");
+        modePicker.Select(0);
+        arenaRow.AddChild(modePicker);
+        AddButton(panel, "Solo", "Play Solo", () =>
+        {
+            int selected = arenaPicker.Selected;
+            bool duel = modePicker.Selected == 1;
+            if (GetTree().ChangeSceneToFile("res://scenes/bootstrap.tscn") == Error.Ok)
+            {
+                PracticeMapSelector.SelectedLayout = selected;
+                PracticeMapSelector.DuelSelected = duel;
+            }
+            else
+                GD.PushError("Could not open the selected solo arena.");
+        });
         AddButton(panel, "Host", "Host a Match", () => OpenNetwork("Host"));
         AddButton(panel, "Join", "Join a Match", () => OpenNetwork("Join"));
         var settings = new SettingsPanel { Name = "SettingsPanel" };
@@ -56,11 +93,6 @@ public partial class MainMenu : Control
         var button = new Button { Name = name, Text = text, CustomMinimumSize = new Vector2(0, 54) };
         button.Pressed += action;
         panel.AddChild(button);
-    }
-
-    private void OpenScene(string path)
-    {
-        if (GetTree().ChangeSceneToFile(path) != Error.Ok) GD.PushError("Could not open the selected game screen.");
     }
 
     private void OpenNetwork(string mode)

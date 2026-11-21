@@ -252,7 +252,7 @@ position = Vector3(-5, 0.05, 26)
 position = Vector3(9, 0, -25)
 
 [node name="EastTarget" parent="Arena" instance=ExtResource("11_target_tank")]
-position = Vector3(23, 0, 21)
+position = Vector3(27, 0, 21)
 rotation_degrees = Vector3(0, 135, 0)
 
 [node name="SouthTarget" parent="Arena" instance=ExtResource("11_target_tank")]
@@ -314,6 +314,7 @@ near = 0.05
 [node name="DestructionFlash" type="MeshInstance3D" parent="PlayerTank"]
 position = Vector3(0, 0.75, 0)
 visible = false
+layers = 524288
 mesh = SubResource("Mesh_player_flash")
 
 [node name="SpawnProtectionVisual" type="MeshInstance3D" parent="PlayerTank"]

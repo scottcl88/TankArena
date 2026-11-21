@@ -141,6 +141,8 @@ Future shields/survival effects should be explicit special mechanics, not a reas
 
 ## Respawn
 
+The solo bot checks placement against the active arena at startup, after destruction, and when recovering from out-of-bounds movement. If every permitted respawn marker is blocked, it waits until one clears.
+
 Target initial delay: approximately `2 seconds`, subject to playtesting.
 
 Respawn should feel fast enough that death encourages another attempt.
@@ -352,6 +354,8 @@ At the first real checkpoint, put the game in front of people without explaining
 Do not build platform complexity to compensate for combat that is not yet fun.
 
 ## M9 normal player flow
+
+Solo defaults to open-ended **Practice**. The optional **Bot Duel** uses the same three arena layouts and awards a point when a player or the mobile bot knocks out the other. Bank shots earn one point and receive a distinct cue. Stationary targets stay active as arena hazards. The first to three points wins, and the result screen offers a same-arena rematch with fresh scores or a return to the title. F6 during play moves to the next arena in the same mode with fresh scores.
 
 Launch into the title menu. Play Solo immediately loads the accepted practice arena. Host a Match selects a shipped map/port and starts playing in the same window; one bot fills the match until a second human joins. Join a Match uses an address/port or saved address. Escape releases the mouse and exposes Return to menu; leaving a hosted match also shuts it down. Controls and Quit are available on the title. The next source slice adds Settings (fullscreen, volume, mouse sensitivity) and a dismissible first-run guide; it is unbuilt/unplaytested under the no-build session restriction. Defaults preserve accepted controls, camera and sound. Settings is a player preference, not a server-rule change. See PLAYER_SETTINGS.md; packaged and settings validation remain open. Practice navigation/jump-dodge and the simpler server bot remain distinct.
 

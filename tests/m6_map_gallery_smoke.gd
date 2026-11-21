@@ -12,6 +12,45 @@ func ticks(count: int):
     for i in range(count): await physics_frame
     await process_frame
 
+func block_spawn(scene: Node, marker: Marker3D) -> StaticBody3D:
+    var obstacle = StaticBody3D.new()
+    var collision = CollisionShape3D.new()
+    var shape = BoxShape3D.new()
+    shape.size = Vector3(1, 0.12, 1)
+    collision.shape = shape
+    obstacle.add_child(collision)
+    scene.add_child(obstacle)
+    obstacle.global_position = Vector3(marker.global_position.x, 0.06, marker.global_position.z)
+    return obstacle
+
+func check_blocked_respawn(scene: Node, bot: CharacterBody3D, layout_name: String):
+    var open_marker = scene.get_node("Arena/SouthWestSpawn")
+    var recovery_marker = scene.get_node("Arena/PlayerSpawn")
+    var obstacles = {}
+    for marker in get_nodes_in_group("arena_spawn"):
+        obstacles[marker] = block_spawn(scene, marker)
+    var damage = bot.get_node("DamageReceiver")
+    damage.call("CancelSpawnProtection")
+    check(damage.call("TryDestroy"), "Could not destroy the bot on " + layout_name)
+    await ticks(134)
+    check(damage.get("IsDestroyed") and bot.get_node("Collision").disabled,
+        "Bot respawned with every marker blocked on " + layout_name)
+    obstacles[open_marker].queue_free()
+    await ticks(8)
+    check(not damage.get("IsDestroyed") and not bot.get_node("Collision").disabled,
+        "Bot did not respawn after clearance returned on " + layout_name)
+    check(bot.global_position.distance_to(open_marker.global_position) < 0.1 and bot.is_on_floor(),
+        "Bot did not settle at the newly cleared spawn on " + layout_name)
+    block_spawn(scene, open_marker)
+    obstacles[recovery_marker].queue_free()
+    scene.get_node("PlayerTank").global_position = Vector3(26, 0.05, 27)
+    await ticks(3)
+    bot.global_position = Vector3(0, -12, 0)
+    await ticks(8)
+    check(not damage.get("IsDestroyed") and bot.is_on_floor()
+        and bot.global_position.distance_to(recovery_marker.global_position) < 0.1,
+        "Bot bounds recovery reused a blocked spawn on " + layout_name)
+
 func check_layout(scene: Node, index: int, layout_name: String):
     check(scene.get("MapIndex") == index, "Wrong selected layout")
     var arena = scene.get_node("Arena")
@@ -32,14 +71,20 @@ func check_layout(scene: Node, index: int, layout_name: String):
     bot.call("SetMovementEnabled", false)
     await ticks(3)
     var space = scene.get_world_3d().direct_space_state
-    for tank in [player, bot]:
+    var tanks = [player]
+    tanks.append_array(get_nodes_in_group("radar_targets"))
+    for tank in tanks:
         var shape = tank.get_node("Collision")
         var query = PhysicsShapeQueryParameters3D.new()
         query.shape = shape.shape
         query.transform = shape.global_transform
+        query.transform.origin += Vector3.UP * 0.02
         query.collision_mask = 1
-        query.exclude = [tank.get_rid(), player.get_rid(), bot.get_rid()]
+        query.exclude = [tank.get_rid()]
         check(space.intersect_shape(query).is_empty(), str(tank.name) + " starts inside map geometry on " + layout_name)
+        var track = tank.get_node("Visuals/LeftTrack")
+        var track_bottom = track.position.y + track.mesh.get_aabb().position.y
+        check(abs(track_bottom) < 0.001, str(tank.name) + " tracks float above the collider base")
     var tank_rids = [player.get_rid(), bot.get_rid()]
     for target in get_nodes_in_group("radar_targets"):
         if target is CollisionObject3D: tank_rids.append(target.get_rid())
@@ -69,6 +114,7 @@ func check_layout(scene: Node, index: int, layout_name: String):
         await RenderingServer.frame_post_draw
         root.get_texture().get_image().save_png("res://.godot/m6-map-" + str(index) + ".png")
         camera.queue_free()
+    await check_blocked_respawn(scene, bot, layout_name)
 
 func run():
     var scene = load("res://scenes/bootstrap.tscn").instantiate()

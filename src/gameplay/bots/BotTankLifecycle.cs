@@ -24,8 +24,11 @@ public partial class BotTankLifecycle : Node
     private TankDamageReceiver _damageReceiver = null!;
     private TankWeapon _weapon = null!;
     private BotController _controller = null!;
+    private ArenaSpawnSelector _selector = null!;
+    private Node3D _opponent = null!;
     private Transform3D _safeSpawnTransform;
     private bool _isConfigured;
+    private bool _checkInitialSpawn = true;
 
     public override void _Ready()
     {
@@ -33,18 +36,23 @@ public partial class BotTankLifecycle : Node
         _damageReceiver = GetNodeOrNull<TankDamageReceiver>(DamageReceiverPath);
         _weapon = GetNodeOrNull<TankWeapon>(WeaponPath);
         _controller = _tank?.GetNodeOrNull<BotController>("BotController");
+        _selector = GetNodeOrNull<ArenaSpawnSelector>("../../Arena/SpawnSelector");
+        _opponent = GetNodeOrNull<Node3D>("../../PlayerTank");
 
-        if (_tank is null || _damageReceiver is null || _weapon is null || _controller is null)
+        if (_tank is null || _damageReceiver is null || _weapon is null || _controller is null
+            || _selector is null || _opponent is null)
         {
             GD.PushError(
-                $"{Name} requires valid tank, damage receiver, weapon, and bot controller paths.");
+                $"{Name} requires a tank, damage receiver, weapon, bot controller, spawn selector, and opponent.");
             return;
         }
 
         _damageReceiver.Destroyed += OnDestroyed;
         _damageReceiver.Respawned += OnRespawned;
+        _damageReceiver.RespawnPlacement = TryPlaceRespawn;
         _safeSpawnTransform = _tank.GlobalTransform;
         _weapon.SetFiringEnabled(true);
+        ProcessPhysicsPriority = _controller.ProcessPhysicsPriority - 1;
         _isConfigured = true;
     }
 
@@ -57,6 +65,7 @@ public partial class BotTankLifecycle : Node
 
         _damageReceiver.Destroyed -= OnDestroyed;
         _damageReceiver.Respawned -= OnRespawned;
+        _damageReceiver.RespawnPlacement = null;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -64,6 +73,16 @@ public partial class BotTankLifecycle : Node
         if (!_isConfigured || _damageReceiver.IsDestroyed)
         {
             return;
+        }
+
+        if (_checkInitialSpawn)
+        {
+            _checkInitialSpawn = false;
+            if (!_selector.IsClear(_tank, _opponent, _safeSpawnTransform))
+            {
+                RecoverToClearSpawn();
+                return;
+            }
         }
 
         Vector3 offset = _tank.GlobalPosition - _safeSpawnTransform.Origin;
@@ -74,7 +93,7 @@ public partial class BotTankLifecycle : Node
                 _damageReceiver.Tuning.OutOfBoundsMinimumWorldY,
                 _damageReceiver.Tuning.OutOfBoundsMaximumSpawnDistance))
         {
-            ResetTankToSafeSpawn();
+            RecoverToClearSpawn();
         }
     }
 
@@ -85,28 +104,41 @@ public partial class BotTankLifecycle : Node
         _tank.SetMovementEnabled(false);
     }
 
-    private void OnRespawned()
+    private bool TryPlaceRespawn()
     {
-        var selector = GetNodeOrNull<ArenaSpawnSelector>("../../Arena/SpawnSelector");
-        var opponent = GetNodeOrNull<Node3D>("../../PlayerTank");
-        if (selector is not null && opponent is not null
-            && selector.TrySelect(_tank, opponent, _safeSpawnTransform, out Transform3D selected))
-            _safeSpawnTransform = selected;
-        _tank.GlobalTransform = _safeSpawnTransform;
-        Callable.From(CompleteRespawn).CallDeferred();
+        if (!_selector.TrySelect(_tank, _opponent, _safeSpawnTransform, out Transform3D selected))
+            return false;
+
+        _safeSpawnTransform = selected;
+        _tank.GlobalTransform = selected;
+        return true;
     }
+
+    private void OnRespawned() => Callable.From(CompleteRespawn).CallDeferred();
 
     private void CompleteRespawn()
     {
-        ResetTankToSafeSpawn();
+        _tank.SetMovementEnabled(true);
         _weapon.SetFiringEnabled(true);
     }
 
-    private void ResetTankToSafeSpawn()
+    private void RecoverToClearSpawn()
     {
         _controller.ResetNavigation();
         _tank.SetMovementEnabled(false);
-        _tank.GlobalTransform = _safeSpawnTransform;
-        _tank.SetMovementEnabled(true);
+        if (_selector.IsClear(_tank, _opponent, _safeSpawnTransform))
+        {
+            _tank.GlobalTransform = _safeSpawnTransform;
+            _tank.SetMovementEnabled(true);
+        }
+        else if (TryPlaceRespawn())
+        {
+            _tank.SetMovementEnabled(true);
+        }
+        else
+        {
+            _damageReceiver.CancelSpawnProtection();
+            _damageReceiver.TryDestroy();
+        }
     }
 }

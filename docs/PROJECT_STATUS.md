@@ -2,13 +2,53 @@
 
 ## Snapshot
 
-- **Handoff date:** 2026-10-10
+- **Handoff date:** 2026-11-20
 - **Active milestone:** M10 engineering/private-candidate review complete within owner scope. Clean-source corrected private.6 and local native/package/notice/privacy/flow/persistence checks pass; package source hosted CI passes. The owner selected GPL-3.0-only for original project source and designated Niche Cloud, LLC (support@nichecloud.io) for security reports. Dependency/notice compatibility and contact delivery/monitoring remain unverified; public name, sharing approval, unresolved native/content exposure and internet hosting remain held. M9 environment and real multiplayer gates remain separate. See M10_CLOSEOUT.md.
 - **Repository state:** local Git on main; private origin https://github.com/scottcl88/TankArena; initial reviewed backup pushed and verified
 - **Acceptance:** Owner reports the last playtest is "acceptable and fun" and instructs continuation with the plan. M3 is accepted at prototype quality; this supersedes earlier pending M3 gates below. The owner also accepted M4 join/spawn/leave with "Works, continue"; authoritative movement is now owner-playtest accepted. The owner now accepted smoothing/prediction with "Works, continue". The owner also accepted authoritative combat with "Works, continue". The owner accepted issue 6a network resilience with "This works, continue". The owner accepted issue 6b server bots with "That works well". The final local integrated M4 review passed. M4 is complete at prototype quality; cross-machine and group play remain unverified. Acceptance does not imply every historical checklist item was separately tested or prove long-term driver stability.
 - **Local executable validation:** Pinned restore/build/tests and graphical editor import pass. Separate-process connection, reconnect, version rejection, occupied-port handling, server shutdown, and timeout probes pass. Graphical connection screen and return-to-practice checks pass. Practice startup/resize and main-scene checks pass. Two-client roster and authoritative driving/steering/jump/collision/input-timeout checks pass, including real graphical keyboard/mouse controls. The owner accepted join/spawn/leave and movement; smoothing and combat are owner-playtest accepted. Real UDP delay/jitter/loss and outage/reconnect checks pass headless and graphical validation. Server bot integration also passes headless and graphical two-client probes. The final eight-human local capacity/leave/rejoin check passes. The new two-client authoritative combat probes pass in headless and graphical modes, including the actual combat screen. See the dated M4 records below for details.
 
 This is the authoritative short-term status document. It distinguishes implemented code from behavior the project owner has actually accepted in playtesting.
+
+## Scoreboards and HUD polish - 2026-11-20
+
+The owner approved removal of routine SHOT and BANK text and asked for a scoreboard and a simpler HUD. Bot Duel now shows two colored score cards with one pip per point toward the existing three-point goal. Practice uses the same cards for total and bank-shot knockouts. Multiplayer displays ordered names, knockouts and deaths in a separate panel, with a local-player marker. The solo weapon HUD is smaller and uses a meter for spawn protection. Practice comparison instructions and standard multiplayer control and hosting details appear when the world mouse is released. Scoring and timings use the existing game state and no external assets were added.
+
+Gameplay tests, graphical Practice and Bot Duel, an eight-row offline multiplayer layout check, Windows release export and packaged startup passed. The local preview is `dist/scoreboard-hud-preview/TankArena.exe`. SDK 10.0.403 was used in the isolated checkout because pinned 10.0.401 is unavailable locally. The multiplayer layout was verified with sample rows. Live multiplayer and owner review remain pending.
+
+## Quieter combat HUD - 2026-11-20
+
+The owner approved the knockout and respawn feedback and asked to remove routine SHOT and BANK callouts. Solo and multiplayer now reserve combat text for events such as shield blocks, knockouts and respawns. Fire and ricochet still trigger their world and audio feedback. The arena BANK/PASS signs still identify what each surface does. The solo weapon HUD uses its existing bars for ordinary firing and cooldown, and uses text when all shells are in flight or when a spawn shield has time remaining. No combat timing or assets changed.
+
+Gameplay math, graphical Practice and Bot Duel, the multiplayer cue handler in an offline scene, Windows release export and packaged startup passed. The local preview is `dist/quiet-hud-preview/TankArena.exe`. Built with SDK 10.0.403 in the isolated checkout because the pinned SDK 10.0.401 is unavailable locally. Live multiplayer validation and owner review of the update remain pending.
+
+## Solo knockout and respawn feedback - 2026-11-20
+
+The owner approved the previous bot grounding and spawn fixes. Practice and Bot Duel now show the cause of a local knockout and count down the existing respawn delay. Recognized causes include a direct or banked bot shot, a fixed target, or the player's own shot. Bot Duel also shows when the bot is due to return and when it is waiting for a clear spawn. The countdowns read the damage receivers' existing timers. During the local knockout, the weapon panel yields to the respawn text and the first-person view excludes the player's destruction flash. There are no changes to combat tuning and no external assets or dependencies.
+
+The debug build, gameplay math tests, Godot 4.7.2 editor import, graphical Bot Duel and Practice encounter checks, Windows release export and packaged startup passed. The graphical duel verifies direct and banked bot-shot attribution, decreasing countdowns for both tanks, HUD cleanup on respawn, and first-person flash exclusion. The local preview is `dist/solo-feedback-preview/TankArena.exe`. SDK 10.0.401 is unavailable on this machine, so the build used 10.0.403 in the isolated checkout. Owner review of the new HUD is pending.
+
+## Bot grounding and spawn fixes - 2026-11-20
+
+The shared tread mesh meets the base of the tank collider. Its bottom edge was 0.14 units above the base and made grounded tanks appear to float. The fixed east target moved four units east to clear Causeway's jump pad while retaining its heading.
+
+The solo bot checks its initial spawn, respawn and bounds recovery against the current arena. The conservative four-unit clearance footprint now uses the tank collider's actual bottom and height. A 0.12-unit floor probe requires static, walkable support, and a nearby living opponent is considered even while its collider is being re-enabled. If all respawn markers are blocked, the bot stays destroyed until placement succeeds. Bounds recovery checks its previous spawn before reusing it. No assets, dependencies or combat tuning were added.
+
+The graphical map test passed on Circuit, Causeway and Switchback. It checks stationary and mobile tank clearance, tread height, waiting with every marker blocked, grounded respawn after clearing a marker, and bounds recovery with the previous spawn blocked. Bot Duel, practice encounter, stationary-target fire, bot navigation and gameplay tests also passed. Graphical editor import and normal Windows startup passed. The local preview is `dist/bot-spawn-fix-preview/TankArena.exe`. The pinned SDK 10.0.401 remains unavailable locally, so the build used SDK 10.0.403 in the isolated checkout. Owner playtest confirmation is pending.
+
+## Bot Duel preview - 2026-11-20
+
+The owner liked the solo arena picker and bank-shot feedback from the prior preview. The next preview adds an optional Bot Duel on all three built-in arenas. The player and mobile bot race to three credited knockouts. Stationary-target hits and self-hits award no duel points. The result freezes the arena, shows the final score and the player's bank-shot knockout count, and offers a same-arena rematch or a return to the title. Practice is still the title menu's default solo mode.
+
+The local executable is `dist/solo-duel-preview/TankArena.exe`. Release export and normal graphical startup passed with the same native template and bundled runtime as corrected private.6. The pinned Windows SDK 10.0.401 remains unavailable here. Restore, zero-warning build and gameplay tests passed in the isolated SDK 10.0.403 checkout. Godot .NET 4.7.2 graphical editor import, the solo menu flow, the Practice encounter and the headless and fixed-60-FPS graphical duel probes passed. The duel probes exercise credited shots by both opponents, ignored uncredited deaths, both winner outcomes, score reset, and return to title. No external assets or dependencies were added. Owner playtesting of Bot Duel is pending.
+
+## Solo playtest preview - 2026-11-20
+
+The title menu lets players select Circuit, Causeway, or Switchback before Play Solo. Circuit is the initial default, and the title remembers the last played solo arena until exit. F6 still advances to the next arena. Solo now counts player-credited mobile bot knockouts and how many were bank shots, with a distinct bank-shot knockout cue. Each new practice scene starts the counters at zero. The existing one-hit damage, respawn, shot, movement and network rules apply. No external assets or new dependencies were added.
+
+The local preview is `dist/solo-playtest-preview/TankArena.exe`. Keep the PCK and runtime folder beside it. Normal graphical startup passed on Intel Arc/D3D12 with the same native template and bundled runtime files as corrected private.6. The pinned SDK 10.0.401 is missing on this machine. Restore, zero-warning build, gameplay tests, Godot .NET 4.7.2 editor import, graphical solo menu flow and headless encounter/map checks passed in an isolated checkout using SDK 10.0.403. The graphical encounter passed at a fixed 60 FPS and verified the HUD. Its uncapped run failed the existing ricochet slot-timing assertion. The full Host/Join smoke timed out in this environment, which also timed out on a standalone loopback UDP delivery check. Owner playtest acceptance and M9 clean-profile/cross-machine validation are pending.
+
+Next, play the solo preview and assess whether bank-shot knockouts make practice worth replaying. The next environment gate is a normal packaged launch on a clean Windows profile. Then run M5/M7's two-machine LAN and group check before M11 outreach. M10 still has the recorded compatibility, contact verification, public name, sharing and exposure gates.
 
 ## M10 owner decisions follow-up — 2026-10-10
 

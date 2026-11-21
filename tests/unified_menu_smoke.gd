@@ -61,8 +61,15 @@ func run():
     current_scene = menu
     await process_frame
     await capture("title")
+    var arena_picker = menu.get_node("CenterContainer/Menu/SoloArenaRow/SoloArena")
+    check(arena_picker.item_count == 3 and arena_picker.get_item_text(0) == "Circuit"
+        and arena_picker.get_item_text(1) == "Causeway" and arena_picker.get_item_text(2) == "Switchback",
+        "Title did not list the shipped solo arenas")
+    check(arena_picker.selected == 0, "New session did not default to Circuit")
+    arena_picker.select(2)
     await click_title("Solo")
     check(current_scene.name == "Bootstrap", "Solo failed to load practice")
+    check(current_scene.get_node("Arena").has_node("Switchback"), "Solo did not load selected arena")
     check(current_scene.get_node("PlayerTank/Weapon").get("IsFiringEnabled"), "Solo weapon disabled")
     var escape = InputEventKey.new()
     escape.keycode = KEY_ESCAPE
@@ -86,6 +93,12 @@ func run():
     root.push_input(click, true)
     for i in range(5): await process_frame
     check(current_scene.name == "MainMenu", "Solo did not return to title")
+    check(current_scene.get_node("CenterContainer/Menu/SoloArenaRow/SoloArena").selected == 2,
+        "Title did not retain the last played solo arena")
+    if role == "solo":
+        print("UNIFIED_MENU_PASS solo")
+        quit(0)
+        return
     await click_title("Host")
     var scene = current_scene
     var panel = scene.get_node("ConnectionPanel")

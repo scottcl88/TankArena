@@ -15,9 +15,11 @@ public partial class NetworkScoreboard : Node
     public bool RoundActive { get; private set; }
     public string DisplayName(int peer) => _names.GetValueOrDefault(peer,
         _roster.IsBot(peer) ? "Bot" : PlayerNameRules.DefaultName);
-    public string ScoreboardText => string.Join("\n", _scores.OrderByDescending(pair => pair.Value.Kills)
-        .ThenBy(pair => pair.Value.Deaths).ThenBy(pair => pair.Key)
-        .Select(pair => $"{DisplayName(pair.Key)}   {pair.Value.Kills} K / {pair.Value.Deaths} D"));
+    internal int ScoreRevision => _revision;
+    internal IEnumerable<(int Peer, string Name, int Kills, int Deaths)> OrderedRows() =>
+        _scores.OrderByDescending(pair => pair.Value.Kills)
+            .ThenBy(pair => pair.Value.Deaths).ThenBy(pair => pair.Key)
+            .Select(pair => (pair.Key, DisplayName(pair.Key), pair.Value.Kills, pair.Value.Deaths));
 
     private NetworkPlayerRoster _roster = null!;
     private ConnectionSession _session = null!;

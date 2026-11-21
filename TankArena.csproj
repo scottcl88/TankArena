@@ -7,5 +7,6 @@
 
   <ItemGroup>
     <Compile Remove="tests/**/*.cs" />
+    <Compile Remove="packaging/**/*.cs" />
   </ItemGroup>
 </Project>

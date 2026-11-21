@@ -117,10 +117,10 @@ public partial class TankExteriorVisual : Node3D
     {
         Vector2[] outline =
         [
-            new(-1.18f, 0.14f), new(-1.45f, 0.23f), new(-1.53f, 0.38f),
+            new(-1.18f, 0.0f), new(-1.45f, 0.23f), new(-1.53f, 0.38f),
             new(-1.41f, 0.53f), new(-1.12f, 0.65f), new(1.12f, 0.65f),
             new(1.41f, 0.53f), new(1.53f, 0.38f), new(1.45f, 0.23f),
-            new(1.18f, 0.14f)
+            new(1.18f, 0.0f)
         ];
         using var surface = new SurfaceTool();
         surface.Begin(Mesh.PrimitiveType.Triangles);

@@ -40,6 +40,9 @@ public partial class PracticeSurfaceComparison : Node
         GetViewport().SetInputAsHandled();
     }
 
+    public override void _Process(double delta) =>
+        _modeLabel.Visible = Input.MouseMode != Input.MouseModeEnum.Captured;
+
     public void SetFixedPairActive(bool active)
     {
         FixedPairActive = active;

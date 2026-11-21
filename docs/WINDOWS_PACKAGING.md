@@ -6,6 +6,12 @@ Historical private.5 checkpoint: the owner accepted that local candidate. The br
 
 ## Developer workflow
 
+After staging a Windows export with its runtime, privacy and license notices, wrap it in a single portable executable:
+
+    .\Build-Portable.ps1 -PackagePath '.\dist\TankArena-0.1.0-private.7-windows-x64'
+
+The launcher unpacks the bundled files into a temporary folder, starts the game, and cleans up after exit. It needs Windows x64 with .NET Framework 4.5 or newer to launch. The game's .NET runtime travels with the package. The output is unsigned. For a local smoke check, launch it with `--smoke-test` and verify a zero exit code. Public distribution follows the existing review gates.
+
 Use SDK 10.0.401, Godot .NET 4.7.2, matching .NET Windows x64 templates and TankArena.sln with Release mapped to Release.
 
     .\Stage-WindowsPackage.ps1 -Version '0.1.0-private.7' -GodotPath '.\.godot\gsrc\bin\godot.windows.editor.x86_64.mono.console.exe' -NativeCandidate
