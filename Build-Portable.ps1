@@ -58,7 +58,11 @@ if ($signedBuild) {
         if ([IO.Path]::GetExtension($file) -notin '.exe', '.dll') { continue }
 
         $signature = Get-AuthenticodeSignature -LiteralPath $file
-        if ($signature.Status -eq 'Valid' -and $signature.SignatureType -eq 'Authenticode') { continue }
+        if ($signature.Status -eq 'Valid' -and $signature.SignatureType -eq 'Authenticode') {
+            & $SignToolPath verify /pa /all /tw $file | Out-Host
+            if ($LASTEXITCODE -ne 0) { throw "Timestamped Authenticode verification failed: $file" }
+            continue
+        }
         if ($signature.Status -notin 'Valid', 'NotSigned') {
             throw "Unexpected existing signature ($($signature.Status)): $($entry.path)"
         }
