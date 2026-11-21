@@ -1,4 +1,4 @@
-# TankArena — Release checklist
+# TankArena - Release checklist
 
 Use this per candidate; record actual source revision, package version, date, reviewer and evidence. Unchecked items remain gates. This checklist does not authorize publishing.
 

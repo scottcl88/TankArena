@@ -10,7 +10,11 @@ After staging a Windows export with its runtime, privacy and license notices, wr
 
     .\Build-Portable.ps1 -PackagePath '.\dist\TankArena-0.1.0-private.7-windows-x64'
 
-The launcher unpacks the bundled files into a temporary folder, starts the game, and cleans up after exit. It needs Windows x64 with .NET Framework 4.5 or newer to launch. The game's .NET runtime travels with the package. The output is unsigned. For a local smoke check, launch it with `--smoke-test` and verify a zero exit code. Public distribution follows the existing review gates.
+Double-click the portable EXE to play. The launcher unpacks the game into a temporary folder, starts it, and cleans up after exit. The game ships with the Godot runtime and its .NET runtime. The launcher uses the .NET Framework already included in Windows 11.
+
+The original TankArena artwork is retained in `assets/branding`. The launcher embeds the ICO, the exported game uses it for the Windows window and taskbar, and the PNG supplies the startup splash. The ICO was recovered from the TankArena icon resource in the archived private.6 branding installer. The PNG is its unchanged 256-pixel image.
+
+The output is unsigned. For a local smoke check, launch it with `--smoke-test` and verify a zero exit code. Public distribution follows the existing review gates.
 
 Use SDK 10.0.401, Godot .NET 4.7.2, matching .NET Windows x64 templates and TankArena.sln with Release mapped to Release.
 
@@ -24,7 +28,7 @@ The preset keeps Mobile/D3D12, separate PCK and self-contained runtime files. Te
 
 The manifest records version, revision/dirty state, UTC time, exact tools and relative size/SHA-256 inventory, excluding its own hash. It is not a signature. Private.3 has 194 inventoried files plus manifest and sourceDirty=true. Preserve/review the working tree before sharing; the commit alone cannot reproduce it.
 
-Private.5 has 200 inventoried files plus manifest, sourceDirty=false, privacyReview=prototype-2026-10-03 and distributionReview=pending. PRIVACY.txt is a byte-identical copy of root PRIVACY.md (SHA-256 `844e17bc24b1c910c14922d7de131efefced1dc8d0e9a392c742f319f0299851`). Package validation requires the reviewed privacy text. Historical private.4 inventory can be checked with -AllowLegacyWithoutPrivacy; private.1–3 also require -AllowLegacyWithoutNotices. These exceptions are historical inventory evidence, not a way to stage or clear new output.
+Private.5 has 200 inventoried files plus manifest, sourceDirty=false, privacyReview=prototype-2026-10-03 and distributionReview=pending. PRIVACY.txt is a byte-identical copy of root PRIVACY.md (SHA-256 `844e17bc24b1c910c14922d7de131efefced1dc8d0e9a392c742f319f0299851`). Package validation requires the reviewed privacy text. Historical private.4 inventory can be checked with -AllowLegacyWithoutPrivacy; private.1-3 also require -AllowLegacyWithoutNotices. These exceptions are historical inventory evidence, not a way to stage or clear new output.
 
 Private.5 logs: `.godot/package-stage-46937528a8ad468eae0c16f6e72041cd` and `.godot/packaged-check-dd413bd0555b48869ef294a090b02f88`. Missing/changed privacy and notice/runtime/binary guard regressions pass. Normal/QA player/helper checks reread original package hashes after exit. Prior persistence coverage remains historical; it was not rerun for this packaging-only change.
 
@@ -79,11 +83,11 @@ Matching templates came from the [official Godot 4.7.2 release](https://github.c
 
 Engine/GodotSharp: 4.7.2, ed1daf0bf. Bundled framework: **Microsoft.NETCore.App 10.0.12**, commit 95017c711e6afc1085133d440e42b4bd78155701. This is output inventory, not a change to SDK 10.0.401. Optional D3D12Core/PIX DLLs are absent.
 
-Keep output local until actual bundled license/notice review covers Godot/built-in third parties, .NET/native runtime and other exported libraries. Private.4 now includes verified upstream notices and an external-binary guard; see [DEPENDENCY_NOTICES.md](DEPENDENCY_NOTICES.md). Historical private.1–3 inventory checks require explicit -AllowLegacyWithoutNotices. New staging always verifies/copies notices. No release clearance is inferred. Owner source-license/public-name/security/public-sharing gates remain M10 work.
+Keep output local until actual bundled license/notice review covers Godot/built-in third parties, .NET/native runtime and other exported libraries. Private.4 now includes verified upstream notices and an external-binary guard; see [DEPENDENCY_NOTICES.md](DEPENDENCY_NOTICES.md). Historical private.1-3 inventory checks require explicit -AllowLegacyWithoutNotices. New staging always verifies/copies notices. No release clearance is inferred. Owner source-license/public-name/security/public-sharing gates remain M10 work.
 
 Official technical sources consulted: [export workflow](https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html), [Windows options](https://docs.godotengine.org/en/stable/classes/class_editorexportplatformwindows.html), pinned [command-line handling](https://github.com/godotengine/godot/blob/4.7.2-stable/main/main.cpp), [pack format](https://github.com/godotengine/godot/blob/4.7.2-stable/core/io/file_access_pack.cpp), [Windows exporter](https://github.com/godotengine/godot/blob/4.7.2-stable/platform/windows/export/export_plugin.cpp) and [notice guidance](https://docs.godotengine.org/en/stable/about/complying_with_licenses.html). Tools/player text are original; no competitor material or new dependency was added.
 
-## Corrected private.6 evidence — 2026-10-06
+## Corrected private.6 evidence - 2026-10-06
 
 The `-NativeCandidate` staging path requires clean committed source and verified final native outputs/inputs. It applies the reviewed release-template override only during export and restores the tracked preset bytes in `finally`. A separate catalog preserves historical package validation; optional Agility/PIX DLLs remain absent. Fresh QA application data on this Windows account is not a clean Windows profile.
 

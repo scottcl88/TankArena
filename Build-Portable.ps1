@@ -20,6 +20,8 @@ foreach ($item in @('TankArena.exe', 'TankArena.pck', 'data_TankArena_windows_x8
 
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if (-not (Test-Path -LiteralPath $compiler)) { throw 'The Windows .NET Framework compiler is required.' }
+$icon = Join-Path $PSScriptRoot 'assets\branding\tankarena.ico'
+if (-not (Test-Path -LiteralPath $icon -PathType Leaf)) { throw 'Missing TankArena launcher icon.' }
 $signedBuild = $PSCmdlet.ParameterSetName -eq 'ArtifactSigning'
 if ($signedBuild) {
     $SignToolPath = (Resolve-Path -LiteralPath $SignToolPath).Path
@@ -82,7 +84,7 @@ try {
 } finally { $zip.Dispose() }
 
 $temporaryExe = Join-Path $build.FullName 'TankArena.exe'
-& $compiler /nologo /optimize+ /warnaserror+ /target:winexe /platform:x64 "/out:$temporaryExe" "/resource:$payload,Payload" /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /reference:System.Windows.Forms.dll (Join-Path $PSScriptRoot 'packaging\PortableLauncher.cs')
+& $compiler /nologo /optimize+ /warnaserror+ /target:winexe /platform:x64 "/out:$temporaryExe" "/win32icon:$icon" "/resource:$payload,Payload" /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /reference:System.Windows.Forms.dll (Join-Path $PSScriptRoot 'packaging\PortableLauncher.cs')
 if ($LASTEXITCODE -ne 0) { throw 'Portable launcher compilation failed.' }
 if ($signedBuild) { Add-ReleaseSignature $temporaryExe }
 [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($output))
