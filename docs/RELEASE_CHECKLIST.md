@@ -24,6 +24,15 @@ Private.6 contains the application security fixes and corrected native candidate
 - [ ] Review the exact public artifact for secrets, personal data, local paths and private configuration; attach hash/source/runtime/notice evidence and open limitations.
 - [ ] Obtain approval for the concrete publication/visibility/distribution action. A private source push is not public-release approval.
 
+## Windows player download
+
+- [ ] Build a versioned portable EXE from a clean tagged source candidate with the bundled runtime, project license, notices and privacy text.
+- [ ] Verify timestamped Authenticode signatures for the launcher, game EXE and all payload DLLs on the release candidate. Record the publisher and compute the download SHA-256 after signing.
+- [ ] Download the same bytes on a clean Windows 11 x64 machine. Verify standard-user startup, a Bot Duel, exit and relaunch with default Windows protections and no development tools installed. Record any prompts. Test ARM64 separately before listing it as supported.
+- [ ] Attach the signed EXE and SHA-256 to the intended GitHub release. Verify access to the exact corresponding source and download availability for the intended audience.
+
+See [Windows packaging](WINDOWS_PACKAGING.md#signed-windows-release-candidates) for the signing and launch procedure.
+
 ## Multiplayer invitations and server exposure
 
 - [ ] Complete deferred M5/M7 cross-machine reachability, join/rejoin, bot handoff, rotating rounds, operator removal and sustained group play. Local multi-process tests do not substitute for this evidence.
