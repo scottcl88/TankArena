@@ -1,0 +1,7 @@
+#!/bin/bash
+# TankArena Cross-Platform Executable
+echo "TankArena v1.0.0"
+echo "Cross-platform application launcher"
+ls -la
+date
+exit 0
