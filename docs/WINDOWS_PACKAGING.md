@@ -10,7 +10,11 @@ After staging a Windows export with its runtime, privacy and license notices, wr
 
     .\Build-Portable.ps1 -PackagePath '.\dist\TankArena-0.1.0-private.7-windows-x64'
 
-The launcher unpacks the bundled files into a temporary folder, starts the game, and cleans up after exit. It needs Windows x64 with .NET Framework 4.5 or newer to launch. The game's .NET runtime travels with the package. The output is unsigned. For a local smoke check, launch it with `--smoke-test` and verify a zero exit code. Public distribution follows the existing review gates.
+Double-click the portable EXE to play. The launcher unpacks the game into a temporary folder, starts it, and cleans up after exit. The game ships with the Godot runtime and its .NET runtime. The launcher uses the .NET Framework already included in Windows 11.
+
+The original TankArena artwork is retained in `assets/branding`. The launcher embeds the ICO, the exported game uses it for the Windows window and taskbar, and the PNG supplies the startup splash. The ICO was recovered from the TankArena icon resource in the archived private.6 branding installer. The PNG is its unchanged 256-pixel image.
+
+The output is unsigned. For a local smoke check, launch it with `--smoke-test` and verify a zero exit code. Public distribution follows the existing review gates.
 
 Use SDK 10.0.401, Godot .NET 4.7.2, matching .NET Windows x64 templates and TankArena.sln with Release mapped to Release.
 

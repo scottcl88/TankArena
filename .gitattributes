@@ -25,6 +25,7 @@ packaging/THIRD_PARTY_NOTICES_M10.txt text eol=lf
 *.godot text eol=lf
 *.ps1 text eol=crlf
 *.png binary
+*.ico binary
 *.jpg binary
 *.ogg binary
 *.wav binary

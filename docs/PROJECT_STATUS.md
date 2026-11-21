@@ -2,13 +2,17 @@
 
 ## Snapshot
 
-- **Handoff date:** 2026-11-20
+- **Handoff date:** 2026-11-21
 - **Active milestone:** M10 engineering/private-candidate review complete within owner scope. Clean-source corrected private.6 and local native/package/notice/privacy/flow/persistence checks pass; package source hosted CI passes. The owner selected GPL-3.0-only for original project source and designated Niche Cloud, LLC (support@nichecloud.io) for security reports. Dependency/notice compatibility and contact delivery/monitoring remain unverified; public name, sharing approval, unresolved native/content exposure and internet hosting remain held. M9 environment and real multiplayer gates remain separate. See M10_CLOSEOUT.md.
 - **Repository state:** local Git on main; private origin https://github.com/scottcl88/TankArena; initial reviewed backup pushed and verified
 - **Acceptance:** Owner reports the last playtest is "acceptable and fun" and instructs continuation with the plan. M3 is accepted at prototype quality; this supersedes earlier pending M3 gates below. The owner also accepted M4 join/spawn/leave with "Works, continue"; authoritative movement is now owner-playtest accepted. The owner now accepted smoothing/prediction with "Works, continue". The owner also accepted authoritative combat with "Works, continue". The owner accepted issue 6a network resilience with "This works, continue". The owner accepted issue 6b server bots with "That works well". The final local integrated M4 review passed. M4 is complete at prototype quality; cross-machine and group play remain unverified. Acceptance does not imply every historical checklist item was separately tested or prove long-term driver stability.
 - **Local executable validation:** Pinned restore/build/tests and graphical editor import pass. Separate-process connection, reconnect, version rejection, occupied-port handling, server shutdown, and timeout probes pass. Graphical connection screen and return-to-practice checks pass. Practice startup/resize and main-scene checks pass. Two-client roster and authoritative driving/steering/jump/collision/input-timeout checks pass, including real graphical keyboard/mouse controls. The owner accepted join/spawn/leave and movement; smoothing and combat are owner-playtest accepted. Real UDP delay/jitter/loss and outage/reconnect checks pass headless and graphical validation. Server bot integration also passes headless and graphical two-client probes. The final eight-human local capacity/leave/rejoin check passes. The new two-client authoritative combat probes pass in headless and graphical modes, including the actual combat screen. See the dated M4 records below for details.
 
 This is the authoritative short-term status document. It distinguishes implemented code from behavior the project owner has actually accepted in playtesting.
+
+## Portable Windows branding - 2026-11-21
+
+The portable launcher, game window and startup splash now use the original TankArena artwork recovered from the archived branding installer. The Windows export carries the icon assets alongside the bundled Godot and .NET runtimes inside the portable EXE. Release build, gameplay tests, editor import, export and normal graphical startup from the staged files passed with SDK 10.0.403 and the retained .NET 10.0.12 runtime. The pinned SDK 10.0.401 is unavailable on this machine. The portable file was checked against all 254 staged files and all seven icon sizes. Windows Application Control blocked startup of the new unsigned launcher on this machine. A signed launch and testing on a second machine remain open.
 
 ## Scoreboards and HUD polish - 2026-11-20
 
