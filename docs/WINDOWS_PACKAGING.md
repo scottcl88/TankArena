@@ -28,6 +28,28 @@ Private.5 has 200 inventoried files plus manifest, sourceDirty=false, privacyRev
 
 Private.5 logs: `.godot/package-stage-46937528a8ad468eae0c16f6e72041cd` and `.godot/packaged-check-dd413bd0555b48869ef294a090b02f88`. Missing/changed privacy and notice/runtime/binary guard regressions pass. Normal/QA player/helper checks reread original package hashes after exit. Prior persistence coverage remains historical; it was not rerun for this packaging-only change.
 
+## Signed Windows release candidates
+
+The portable download carries the engine, game data, .NET runtime and notices. Open the EXE as a standard user. It extracts to a temporary folder for the session and leaves saves in the usual per-user game data location.
+
+Use a Microsoft Artifact Signing **Public Trust** certificate profile. On the signing machine, install Windows SDK SignTool and the matching Microsoft Artifact Signing client. Keep Azure credentials and the account metadata outside the repository. The [Microsoft integration guide](https://learn.microsoft.com/en-us/azure/artifact-signing/how-to-signing-integrations) covers the client, metadata and authentication.
+
+After staging a new clean-source native Windows package, build a versioned download.
+
+```powershell
+.\Build-Portable.ps1 -PackagePath '.\dist\TankArena-0.1.0-private.7-windows-x64' `
+    -OutputPath '.\dist\TankArena-0.1.0-private.7-Windows-x64.exe' `
+    -SignToolPath $signTool -SigningDlibPath $signingDlib -SigningMetadataPath $signingMetadata
+```
+
+The builder verifies the original package inventory and third-party notices, then signs a copy of the payload. It preserves existing valid embedded signatures, signs remaining EXEs and DLLs, and signs the outer launcher last. The payload's manifest records signed hashes and the original unsigned hash for each changed file. The original package remains the input to native inventory verification. Save the SHA-256 printed for the signed download.
+
+Download the exact signed EXE onto a clean, standard Windows 11 x64 installation through the intended release channel. Verify SHA-256 and the timestamped signature, then open it from Downloads with default Windows protections. Confirm the menu and a Bot Duel work without optional developer tools, then quit and relaunch to check settings. Record Windows version, architecture, GPU, publisher and any reputation or policy prompts. Repeat on native Windows ARM64 once the ARM64 export and its runtime/notice inventory are ready.
+
+Prepare GitHub release assets after the [release checklist](RELEASE_CHECKLIST.md) is satisfied. Include the versioned EXE, its SHA-256 and access to corresponding source for the exact build, including applicable native changes and build scripts. Keep the Windows architecture in the filename and distinguish a draft candidate from a player-facing release.
+
+Linux x86_64 is the next desktop target. Validate a self-contained Godot .NET export with its platform runtime, renderer and notice inventory on a clean desktop installation. For direct macOS distribution, validate the macOS .NET app bundle on the supported architectures, sign it using Developer ID and complete Apple notarization. See [Godot's Linux export guide](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_linux.html) and [Apple's Developer ID guidance](https://developer.apple.com/developer-id/).
+
 ## Checks and QA isolation
 
 Without launch switches, Test-WindowsPackage.ps1 reads hashes, runtime layout and the self-contained declaration only.
