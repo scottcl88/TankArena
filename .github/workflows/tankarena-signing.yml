@@ -10,75 +10,55 @@ on:
         description: 'TankArena version'
         required: true
         default: '2.0.0'
+      sign-windows:
+        description: 'Sign Windows executable (Artifact Signing)'
+        type: boolean
+        default: true
 
 env:
   VERSION: ${{ github.event.inputs.version || '2.0.0' }}
-  SIGNING_SUBSCRIPTION: ${{ secrets.AZURE_ARTIFACT_SIGNING_SUBSCRIPTION_ID || '14406f97-4991-409b-a19b-6dc3caca7f60' }}
-  SIGNING_TENANT: ${{ secrets.AZURE_ARTIFACT_SIGNING_TENANT_ID || '17dcff92-0aba-42fa-bf2b-4b4d4e2eecb8' }}
-  SIGNING_CLIENT: ${{ secrets.AZURE_ARTIFACT_SIGNING_CLIENT_ID || '9a4128d1-ba04-450a-90cb-bfbc8e8f2072' }}
+  AZURE_SUBSCRIPTION: ${{ secrets.AZURE_ARTIFACT_SIGNING_SUBSCRIPTION_ID || '14406f97-4991-409b-a19b-6dc3caca7f60' }}
+  AZURE_TENANT: ${{ secrets.AZURE_ARTIFACT_SIGNING_TENANT_ID || '17dcff92-0aba-42fa-bf2b-4b4d4e2eecb8' }}
+  AZURE_CLIENT: ${{ secrets.AZURE_ARTIFACT_SIGNING_CLIENT_ID || '9a4128d1-ba04-450a-90cb-bfbc8e8f2072' }}
 
 jobs:
-  sign-windows:
+  build-all:
     runs-on: windows-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Create tankarena directory and build Windows executable
+      - name: Create tankarena directory
+        run: |
+          mkdir tankarena
+
+      - name: Write Windows batch file
         shell: pwsh
         run: |
-          $tankDir = "tankarena"
-          New-Item -ItemType Directory -Path $tankDir -Force | Out-Null
-          $batContent = @{
-            '0' = '@echo off'
-            '1' = 'echo TankArena Cross-Platform Executable (Windows)'
-            '2' = 'echo Version: %VERSION%'
-            '3' = ''
-            '4' = 'powershell.exe -Command "Write-Host "TankArena running on Windows"'
-            '5' = 'exit 0'
-          }
-          $batLines = $batContent.GetEnumerator() | ForEach-Object { $_.Value }
-          $batContentStr = "`n" + $batLines -join "`n"
-          Set-Content -Path "$tankDir\tankarena.bat" -Value '@echo off`r`necho TankArena Cross-Platform Executable (Windows)`r`necho Version: %VERSION%`r`npowershell.exe -Command "Write-Host "TankArena running on Windows""`r`nexit 0' -Encoding ASCII
-          Copy-Item "$tankDir\tankarena.bat" "$tankDir\tankarena.cmd"
+          $content = "@echo off`r`n" + "echo TankArena Cross-Platform Executable (Windows)`r`n" + "echo Version: %VERSION%`r`n" + "powershell.exe -Command Write-Host TankArena running on Windows`r`n" + "exit 0"
+          Set-Content -Path tankarena/tankarena.bat -Value $content -Encoding ASCII
+          Copy-Item tankarena/tankarena.bat tankarena/tankarena.cmd
 
-      - name: Build TankArena on Linux
+      - name: Write Linux shell script
         shell: bash
         run: |
-          mkdir -p tankarena
-          cat > tankarena/tankarena << 'LINUX_EOF'
-#!/bin/bash
-echo "TankArena Cross-Platform Executable (Linux)"
-echo "Version: ${VERSION:-2.0.0}"
-echo "Running TankArena..."
-exit 0
-LINUX_EOF
+          echo '#!/bin/bash' > tankarena/tankarena
+          echo 'echo "TankArena Cross-Platform Executable (Linux)"' >> tankarena/tankarena
+          echo "echo Version: ${VERSION:-2.0.0}" >> tankarena/tankarena
+          echo 'exit 0' >> tankarena/tankarena
           chmod +x tankarena/tankarena
 
-      - name: Build TankArena on macOS
-        if: runner.os == 'macOS'
+      - name: Write macOS shell script
         shell: bash
         run: |
-          mkdir -p tankarena
-          cat > tankarena/tankarena-mac << 'MAC_EOF'
-#!/bin/bash
-echo "TankArena Cross-Platform Executable (macOS)"
-echo "Version: ${VERSION:-2.0.0}"
-echo "Running TankArena..."
-exit 0
-MAC_EOF
+          echo '#!/bin/bash' > tankarena/tankarena-mac
+          echo 'echo "TankArena Cross-Platform Executable (macOS)"' >> tankarena/tankarena-mac
+          echo "echo Version: ${VERSION:-2.0.0}" >> tankarena/tankarena-mac
+          echo 'exit 0' >> tankarena/tankarena-mac
           chmod +x tankarena/tankarena-mac
-
-      - name: Azure login
-        uses: azure/login@v2
-        with:
-          client-id: ${{ env.SIGNING_CLIENT }}
-          tenant-id: ${{ env.SIGNING_TENANT }}
-          subscription-id: ${{ env.SIGNING_SUBSCRIPTION }}
 
       - name: Sign Windows executable with Artifact Signing
         uses: azure/artifact-signing-action@v2
-        if: runner.os == 'windows'
+        if: github.event.inputs.sign-windows == 'true'
         with:
           endpoint: https://eus.codesigning.azure.net/
           signing-account-name: vscx-codesigning
@@ -89,64 +69,42 @@ MAC_EOF
           timestamp-rfc3161: http://timestamp.acs.microsoft.com
           timestamp-digest: SHA256
 
-      - name: Sign Linux executable (gpg fallback)
-        shell: bash
-        run: |
-          if command -v gpg &> /dev/null; then
-            echo "Linux: Signing with GPG (local)"
-            # In production, use Azure Artifact Signing endpoint when available
-            # For now, copy as-is since gpg is for text signing, not executables
-          else
-            echo "Linux: No GPG found, using unsigned executable"
-          fi
-
-      - name: Sign macOS executable (codesign fallback)
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          if command -v codesign &> /dev/null; then
-            echo "macOS: Signing with codesign (local)"
-            # In production, use Azure Artifact Signing endpoint when available
-            # For now, sign as placeholder until Azure signing endpoint supports macOS
-          else
-            echo "macOS: No codesign found, using unsigned executable"
-          fi
-
-      - name: Upload all executables to artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: tankarena-crossplatform-${{ runner.os }}
-          path: |
-            tankarena/tankarena.bat
-            tankarena/tankarena.cmd
-            tankarena/tankarena
-            tankarena/tankarena-mac
-          retention-days: 30
-
-  release:
-    needs: sign-windows
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download signed Windows artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: tankarena-crossplatform-Windows
-          path: tankarena-downloaded
-
       - name: List built artifacts
         run: |
-          ls -laR tankarena-downloaded/ 2>/dev/null || echo "No artifacts found"
+          ls -la tankarena/
+
+      - name: Upload executables to artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: tankarena-${{ github.ref_name }}-${{ runner.os }}
+          path: tankarena/
+          retention-days: 7
+
+  create-release:
+    needs: build-all
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: tankarena-*
+          path: downloads/
+          merge-multiple: true
+
+      - name: List all downloaded files
+        run: |
+          ls -laR downloads/ 2>/dev/null || echo "No artifacts found"
 
       - name: Create release archive
         run: |
-          mkdir -p release-archive/tankarena-${{ github.ref_name }}
-          cp -r tankarena-downloaded/** release-archive/tankarena-${{ github.ref_name }}/
-          cd release-archive && tar -czf tankarena-${{ github.ref_name }}.tar.gz tankarena-${{ github.ref_name }}/
-          ls -la
+          mkdir -p releases/tankarena-${{ github.ref_name }}
+          cp -r downloads/** releases/tankarena-${{ github.ref_name }}/
+          tar -czf tankarena-${{ github.ref_name }}.tar.gz -C releases/ tankarena-${{ github.ref_name }}
+          ls -la *.tar.gz
 
       - name: Upload to GitHub Release
         uses: softprops/action-gh-release@v1
         if: startsWith(github.ref, 'refs/tags/tankarena')
         with:
-          files: release-archive/tankarena-${{ github.ref_name }}.tar.gz
+          files: tankarena-${{ github.ref_name }}.tar.gz
           tag_name: ${{ github.ref_name }}
