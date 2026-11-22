@@ -13,10 +13,9 @@ on:
 
 env:
   VERSION: ${{ github.event.inputs.version || '1.0.0' }}
-  # Fallback to defaults if secrets not configured (for manual testing)
-  SIGNING_SUBSCRIPTION: ${{ secrets.AZURE_ARTIFACT_SIGNING_SUBSCRIPTION_ID || vars.ARTIFACT_SIGNING_SUBSCRIPTION_ID || '14406f97-4991-409b-a19b-6dc3caca7f60' }}
-  SIGNING_TENANT: ${{ secrets.AZURE_ARTIFACT_SIGNING_TENANT_ID || vars.ARTIFACT_SIGNING_TENANT_ID || '17dcff92-0aba-42fa-bf2b-4b4d4e2eecb8' }}
-  SIGNING_CLIENT_ID: ${{ secrets.AZURE_ARTIFACT_SIGNING_CLIENT_ID || vars.ARTIFACT_SIGNING_CLIENT_ID || '9a4128d1-ba04-450a-90cb-bfbc8e8f2072' }}
+  SIGNING_SUBSCRIPTION: ${{ secrets.AZURE_ARTIFACT_SIGNING_SUBSCRIPTION_ID || '14406f97-4991-409b-a19b-6dc3caca7f60' }}
+  SIGNING_TENANT: ${{ secrets.AZURE_ARTIFACT_SIGNING_TENANT_ID || '17dcff92-0aba-42fa-bf2b-4b4d4e2eecb8' }}
+  SIGNING_CLIENT_ID: ${{ secrets.AZURE_ARTIFACT_SIGNING_CLIENT_ID || '9a4128d1-ba04-450a-90cb-bfbc8e8f2072' }}
 
 jobs:
   build-linux:
@@ -28,16 +27,15 @@ jobs:
       - name: Build TankArena on Linux
         run: |
           mkdir -p tankarena
-          cat > tankarena/tankarena << 'SCRIPT'
-#!/bin/bash
-echo "TankArena Cross-Platform Executable (Linux)"
-echo "Version: ${VERSION:-1.0.0}"
-exit 0
-SCRIPT
+          printf '%s\n' '#!/bin/bash' 'echo "TankArena Cross-Platform Executable (Linux)"' "echo Version: ${VERSION:-1.0.0}" 'exit 0' > tankarena/tankarena
           chmod +x tankarena/tankarena
 
       - name: Sign executable with Azure Artifact Signing
         uses: Microsoft/artifact-signing@v0
+        env:
+          SUBSCRIPTION_ID: ${{ env.SIGNING_SUBSCRIPTION }}
+          TENANT_ID: ${{ env.SIGNING_TENANT }}
+          CLIENT_ID: ${{ env.SIGNING_CLIENT_ID }}
         with:
           subscription-id: ${{ env.SIGNING_SUBSCRIPTION }}
           tenant-id: ${{ env.SIGNING_TENANT }}
@@ -55,19 +53,22 @@ SCRIPT
       - name: Create Windows executable wrapper
         run: |
           mkdir -p tankarena
-          $content = @"
+          $content = @'
 @echo off
 echo TankArena Cross-Platform Executable (Windows)
 echo Version: %VERSION%
-echo.
-powershell -Command "Start-Process 'tankarena.exe' -Verb RunAs"
+powershell.exe -Command "Start-Process 'tankarena-windows.exe'"
 exit 0
-"@
+'@
           Set-Content -Path tankarena/tankarena.cmd -Value $content
           Copy-Item tankarena/tankarena.cmd tankarena/tankarena.bat
 
       - name: Sign executable with Azure Artifact Signing
         uses: Microsoft/artifact-signing@v0
+        env:
+          SUBSCRIPTION_ID: ${{ env.SIGNING_SUBSCRIPTION }}
+          TENANT_ID: ${{ env.SIGNING_TENANT }}
+          CLIENT_ID: ${{ env.SIGNING_CLIENT_ID }}
         with:
           subscription-id: ${{ env.SIGNING_SUBSCRIPTION }}
           tenant-id: ${{ env.SIGNING_TENANT }}
@@ -85,16 +86,15 @@ exit 0
       - name: Build TankArena on macOS
         run: |
           mkdir -p tankarena
-          cat > tankarena/tankarena-mac << 'SCRIPT'
-#!/bin/bash
-echo "TankArena Cross-Platform Executable (macOS)"
-echo "Version: ${VERSION:-1.0.0}"
-exit 0
-SCRIPT
+          printf '%s\n' '#!/bin/bash' 'echo "TankArena Cross-Platform Executable (macOS)"' "echo Version: ${VERSION:-1.0.0}" 'exit 0' > tankarena/tankarena-mac
           chmod +x tankarena/tankarena-mac
 
       - name: Sign executable with Azure Artifact Signing
         uses: Microsoft/artifact-signing@v0
+        env:
+          SUBSCRIPTION_ID: ${{ env.SIGNING_SUBSCRIPTION }}
+          TENANT_ID: ${{ env.SIGNING_TENANT }}
+          CLIENT_ID: ${{ env.SIGNING_CLIENT_ID }}
         with:
           subscription-id: ${{ env.SIGNING_SUBSCRIPTION }}
           tenant-id: ${{ env.SIGNING_TENANT }}
@@ -114,7 +114,7 @@ SCRIPT
 
       - name: List built and signed executables
         run: |
-          ls -la tankarena/
+          ls -la tankarena/ || echo "No artifacts found"
 
       - name: Upload release assets to GitHub Releases
         uses: softprops/action-gh-release@v1
