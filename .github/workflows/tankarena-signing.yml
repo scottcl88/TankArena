@@ -13,9 +13,6 @@ on:
 
 env:
   VERSION: ${{ github.event.inputs.version || '2.0.1' }}
-  AZURE_SUBSCRIPTION: ${{ secrets.AZURE_ARTIFACT_SIGNING_SUBSCRIPTION_ID || '14406f97-4991-409b-a19b-6dc3caca7f60' }}
-  AZURE_TENANT: ${{ secrets.AZURE_ARTIFACT_SIGNING_TENANT_ID || '17dcff92-0aba-42fa-bf2b-4b4d4e2eecb8' }}
-  AZURE_CLIENT: ${{ secrets.AZURE_ARTIFACT_SIGNING_CLIENT_ID || '9a4128d1-ba04-450a-90cb-bfbc8e8f2072' }}
 
 jobs:
   build-windows-and-sign:
@@ -25,14 +22,20 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: List files in repo root
+      - name: Remove any existing tankarena directory first
+        shell: pwsh
         run: |
-          dir tankarena /b 2>$null || echo "tankarena directory does not exist yet"
+          if (Test-Path "tankarena") {
+            Write-Host "Removing existing tankarena directory..."
+            Remove-Item -Recurse -Force "tankarena"
+          }
 
       - name: Create tankarena directory and files
         shell: pwsh
         run: |
           $tankDir = Join-Path $env:GITHUB_WORKSPACE "tankarena"
+          
+          # Create the top-level tankarena directory
           New-Item -ItemType Directory -Path $tankDir -Force | Out-Null
           
           # Windows batch file
@@ -74,5 +77,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: tankarena-windows-signed-${{ github.ref_name }}
-          path: tankarena/tankarena.bat
+          path: ${{ github.workspace }}/tankarena/tankarena.bat
           retention-days: 7
