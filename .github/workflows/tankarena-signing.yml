@@ -22,82 +22,57 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Create tankarena directory
+      - name: List files in repo root
+        run: |
+          dir tankarena /b 2>$null || echo "tankarena directory does not exist yet"
+
+      - name: Create tankarena directory and files
         shell: pwsh
         run: |
-          $tankDir = "tankarena"
+          $tankDir = Join-Path $env:GITHUB_WORKSPACE "tankarena"
           New-Item -ItemType Directory -Path $tankDir -Force | Out-Null
-
-      - name: Write Windows batch file (.bat)
-        shell: pwsh
-        run: |
-          $content = "@echo off`r`n" + "echo TankArena Cross-Platform Executable (Windows)`r`n" + "echo Version: %VERSION%`r`n" + "powershell.exe -Command Write-Host TankArena running on Windows`r`n" + "exit 0"
-          Set-Content -Path "$tankDir\tankarena.bat" -Value $content -Encoding ASCII
+          
+          # Windows batch file
+          $batContent = "@echo off`r`n" + 
+                        "echo TankArena Cross-Platform Executable (Windows)`r`n" + 
+                        "echo Version: %VERSION%`r`n" + 
+                        "powershell.exe -Command Write-Host TankArena running on Windows`r`n" + 
+                        "exit 0"
+          Set-Content -Path "$tankDir\tankarena.bat" -Value $batContent -Encoding ASCII
+          
+          # Windows command file  
           Copy-Item "$tankDir\tankarena.bat" "$tankDir\tankarena.cmd"
 
-      - name: Write Linux shell script for Windows runner
+      - name: Verify batch files exist before signing
         shell: pwsh
         run: |
-          $linuxScript = '#!/bin/bash`n' + 'echo "TankArena Cross-Platform Executable (Linux)"`n' + "echo Version: ${VERSION:-2.0.1}`n" + 'exit 0'
-          Set-Content -Path "$tankDir\tankarena" -Value $linuxScript -Encoding UTF8
+          $files = Get-ChildItem -Path "tankarena" -Filter *.bat,*cmd | Select-Object Name, FullName
+          if ($files) {
+            Write-Host "Found $($files.Count) Windows executable files:"
+            $files | Format-Table Name, FullName
+          } else {
+            Write-Error "No .bat or .cmd files found in tankarena"
+            exit 1
+          }
 
-      - name: Write macOS shell script for Windows runner
-        shell: pwsh
-        run: |
-          $macScript = '#!/bin/bash`n' + 'echo "TankArena Cross-Platform Executable (macOS)"`n' + "echo Version: ${VERSION:-2.0.1}`n" + 'exit 0'
-          Set-Content -Path "$tankDir\tankarena-mac" -Value $macScript -Encoding UTF8
-
-      - name: Sign Windows executable with Artifact Signing
+      - name: Sign Windows executables with Azure Artifact Signing
         uses: azure/artifact-signing-action@v2
         with:
           endpoint: https://eus.codesigning.azure.net/
           signing-account-name: vscx-codesigning
           certificate-profile-name: vscx-certificate-profile
-          files-folder: tankarena
+          files-folder: ${{ github.workspace }}/tankarena
           files-folder-filter: bat,cmd
           file-digest: SHA256
           timestamp-rfc3161: http://timestamp.acs.microsoft.com
           timestamp-digest: SHA256
 
-      - name: Upload all executables to artifacts
+      - name: Upload signed Windows executables
         uses: actions/upload-artifact@v4
         with:
-          name: tankarena-${{ github.ref_name }}-windows-signed
-          path: |
-            tankarena/tankarena.bat
-            tankarena/tankarena.cmd
-          retention-days: 7
-
-  build-linux-macos:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Create tankarena directory and write Linux executable
-        shell: bash
-        run: |
-          mkdir -p tankarena
-          echo '#!/bin/bash' > tankarena/tankarena
-          echo 'echo "TankArena Cross-Platform Executable (Linux)"' >> tankarena/tankarena
-          echo "echo Version: ${VERSION:-2.0.1}" >> tankarena/tankarena
-          echo 'exit 0' >> tankarena/tankarena
-          chmod +x tankarena/tankarena
-
-      - name: Write macOS executable for Linux runner (Wine not needed)
-        shell: bash
-        run: |
-          echo '#!/bin/bash' > tankarena/tankarena-mac
-          echo 'echo "TankArena Cross-Platform Executable (macOS)"' >> tankarena/tankarena-mac
-          echo "echo Version: ${VERSION:-2.0.1}" >> tankarena/tankarena-mac
-          echo 'exit 0' >> tankarena/tankarena-mac
-          chmod +x tankarena/tankarena-mac
-
-      - name: Upload Linux/macOS executables to artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: tankarena-${{ github.ref_name }}-linux-macos
-          path: |
-            tankarena/tankarena
-            tankarena/tankarena-mac
+          name: tankarena-windows-signed-${{ github.ref_name }}
+          path: tankarena/tankarena.bat
           retention-days: 7
