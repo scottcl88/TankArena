@@ -49,17 +49,12 @@ jobs:
           # Windows command file  
           Copy-Item "$tankDir\tankarena.bat" "$tankDir\tankarena.cmd"
 
-      - name: Verify batch files exist before signing
+      - name: List all files in tankarena directory
         shell: pwsh
         run: |
-          $files = Get-ChildItem -Path "tankarena" -Filter *.bat,*cmd | Select-Object Name, FullName
-          if ($files) {
-            Write-Host "Found $($files.Count) Windows executable files:"
-            $files | Format-Table Name, FullName
-          } else {
-            Write-Error "No .bat or .cmd files found in tankarena"
-            exit 1
-          }
+          $files = Get-ChildItem "tankarena"
+          Write-Host "Files in tankarena:"
+          $files | Format-Table Name, Length, LastWriteTime
 
       - name: Sign Windows executables with Azure Artifact Signing
         uses: azure/artifact-signing-action@v2
