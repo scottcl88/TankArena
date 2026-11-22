@@ -27,10 +27,7 @@ jobs:
       - name: Build TankArena on Linux
         run: |
           mkdir -p tankarena
-          echo '#!/bin/bash' > tankarena/tankarena
-          echo 'echo "TankArena Cross-Platform Executable (Linux)"' >> tankarena/tankarena
-          echo "echo Version: ${VERSION:-1.0.0}" >> tankarena/tankarena
-          echo 'exit 0' >> tankarena/tankarena
+          printf '%s\n' '#!/bin/bash' 'echo "TankArena Cross-Platform Executable (Linux)"' "echo Version: ${VERSION:-1.0.0}" 'exit 0' > tankarena/tankarena
           chmod +x tankarena/tankarena
 
       - name: Sign executable with Azure Artifact Signing
@@ -41,7 +38,6 @@ jobs:
           client-id: ${{ env.SIGNING_CLIENT_ID }}
           files-to-sign: 'tankarena/tankarena'
           certificate-type: code
-          working-directory: tankarena
 
   build-windows:
     runs-on: windows-latest
@@ -52,15 +48,8 @@ jobs:
       - name: Create Windows executable wrapper
         shell: pwsh
         run: |
-          $path = "tankarena/tankarena.bat"
-          $content = @"
-@echo off
-echo TankArena Cross-Platform Executable (Windows)
-echo Version: %VERSION%
-powershell.exe -Command "Start-Process 'tankarena-windows.exe'"
-exit 0
-"@
-          [System.IO.File]::WriteAllText($path, $content)
+          $batchContent = '@echo off' + '`n`necho TankArena Cross-Platform Executable (Windows)' + '`n`necho Version: %VERSION%' + '`npowershell.exe -Command "Start-Process 'tankarena-windows.exe'"' + '`nexit 0'
+          Set-Content -Path tankarena/tankarena.bat -Value $batchContent -Encoding ASCII
 
       - name: Sign executable with Azure Artifact Signing
         uses: Microsoft/artifact-signing@v0
@@ -80,10 +69,7 @@ exit 0
       - name: Build TankArena on macOS
         run: |
           mkdir -p tankarena
-          echo '#!/bin/bash' > tankarena/tankarena-mac
-          echo 'echo "TankArena Cross-Platform Executable (macOS)"' >> tankarena/tankarena-mac
-          echo "echo Version: ${VERSION:-1.0.0}" >> tankarena/tankarena-mac
-          echo 'exit 0' >> tankarena/tankarena-mac
+          printf '%s\n' '#!/bin/bash' 'echo "TankArena Cross-Platform Executable (macOS)"' "echo Version: ${VERSION:-1.0.0}" 'exit 0' > tankarena/tankarena-mac
           chmod +x tankarena/tankarena-mac
 
       - name: Sign executable with Azure Artifact Signing
