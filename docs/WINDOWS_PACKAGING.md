@@ -16,6 +16,18 @@ The original TankArena artwork is retained in `assets/branding`. The launcher em
 
 The output is unsigned. For a local smoke check, launch it with `--smoke-test` and verify a zero exit code. Public distribution follows the existing review gates.
 
+### Sign the portable EXE with Azure Artifact Signing
+
+A reviewed Windows portable EXE can be Authenticode-signed with the Azure Artifact Signing account and Public Trust certificate profile provisioned for this project (`asa-tankarena-signing` / `tankarena-public`).
+
+```powershell
+.\Sign-Portable.ps1 -PortableExe '.\dist\TankArena-Windows-x64.exe'
+```
+
+`Sign-Portable.ps1` installs the [Sign CLI](https://github.com/dotnet/sign) on first use, signs the EXE with an RFC 3161 timestamp (`http://timestamp.acs.microsoft.com`), then verifies the result with `Get-AuthenticodeSignature`. It stores no credentials: authentication uses the ambient Azure identity (`az login`, or service-principal environment variables `AZURE_CLIENT_ID` / `AZURE_TENANT_ID` / `AZURE_CLIENT_SECRET`). The signing identity must hold the **Artifact Signing Certificate Profile Signer** role on the certificate profile.
+
+Signing does not change the release gates above. The signature establishes publisher identity and content integrity; it is not distribution clearance.
+
 Use SDK 10.0.401, Godot .NET 4.7.2, matching .NET Windows x64 templates and TankArena.sln with Release mapped to Release.
 
     .\Stage-WindowsPackage.ps1 -Version '0.1.0-private.7' -GodotPath '.\.godot\gsrc\bin\godot.windows.editor.x86_64.mono.console.exe' -NativeCandidate
