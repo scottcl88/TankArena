@@ -1,0 +1,125 @@
+name: Build, Sign & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+      - 'tankarena-v*'
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    name: Build, export, sign & attach
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+      GODOT_VERSION: '4.7.2-stable'
+      GODOT_EDITOR_URL: 'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_mono_win64.zip'
+      GODOT_TEMPLATES_URL: 'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_mono_export_templates.tpz'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7, MIT
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Install pinned .NET SDK
+        uses: actions/setup-dotnet@84bc3a34519322cd6465f8cc051e51a2e457dff7 # v6, MIT
+        with:
+          global-json-file: global.json
+
+      - name: Verify selected SDK
+        run: |
+          $expected = (Get-Content global.json -Raw | ConvertFrom-Json).sdk.version
+          $actual = dotnet --version
+          if ($LASTEXITCODE -ne 0 -or $actual.Trim() -ne $expected) {
+            throw "Expected .NET SDK $expected; selected $actual"
+          }
+
+      - name: Download Godot .NET editor
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'godot-editor.zip'
+          Invoke-WebRequest -Uri $env:GODOT_EDITOR_URL -OutFile $zip
+          Expand-Archive -Path $zip -DestinationPath (Join-Path $env:RUNNER_TEMP 'godot-editor') -Force
+          $editor = Get-ChildItem -Path (Join-Path $env:RUNNER_TEMP 'godot-editor') -Filter '*_console.exe' | Select-Object -First 1
+          if (-not $editor) { throw 'Godot console editor not found in the downloaded archive.' }
+          "GODOT_PATH=$($editor.FullName)" | Add-Content -LiteralPath $env:GITHUB_ENV
+
+      - name: Install Godot .NET export templates
+        run: |
+          $tpz = Join-Path $env:RUNNER_TEMP 'templates.tpz'
+          Invoke-WebRequest -Uri $env:GODOT_TEMPLATES_URL -OutFile $tpz
+          $dest = Join-Path $env:APPDATA 'Godot\export_templates\4.7.2.stable.mono'
+          New-Item -ItemType Directory -Path $dest -Force | Out-Null
+          tar -xzf $tpz -C $dest --strip-components=1
+          if (-not (Test-Path -LiteralPath (Join-Path $dest 'windows_release_x86_64.exe'))) {
+            throw 'Windows export template not found after extraction.'
+          }
+
+      - name: Verify Godot engine version
+        run: |
+          $version = (& $env:GODOT_PATH --version | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0 -or $version -notmatch '^4\.7\.2\.stable\.mono\.') {
+            throw "Expected Godot .NET 4.7.2; found $version"
+          }
+
+      - name: Stage the Windows package
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $version = if ($tag -match '^v?([0-9]+\.[0-9]+\.[0-9]+)$') { "$($Matches[1])-private.1" } else { '0.0.0-private.1' }
+          "PACKAGE_VERSION=$version" | Add-Content -LiteralPath $env:GITHUB_ENV
+          .\Stage-WindowsPackage.ps1 -Version $version -GodotPath $env:GODOT_PATH
+          $pkg = Join-Path $PWD "dist\TankArena-$version-windows-x64"
+          if (-not (Test-Path -LiteralPath $pkg)) { throw "Staging did not produce $pkg" }
+          "PACKAGE_PATH=$pkg" | Add-Content -LiteralPath $env:GITHUB_ENV
+
+      - name: Build the portable EXE
+        run: |
+          .\Build-Portable.ps1 -PackagePath $env:PACKAGE_PATH
+          "PORTABLE_EXE=$((Resolve-Path '.\dist\TankArena-Windows-x64.exe').Path)" | Add-Content -LiteralPath $env:GITHUB_ENV
+
+      - name: Azure login (OIDC)
+        uses: azure/login@81f1f7d0bfd9e30a97ca3e8195a1d1c9f89eabb5 # v2, MIT
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Sign the portable EXE
+        uses: azure/artifact-signing-action@8cfbbcaea3db985b4931db178c5adb6acbaf3dbf # v1, MIT
+        with:
+          endpoint: https://eus.codesigning.azure.net/
+          signing-account-name: asa-tankarena-signing
+          certificate-profile-name: ${{ vars.SIGNING_CERT_PROFILE }}
+          files: ${{ env.PORTABLE_EXE }}
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+
+      - name: Checksum the signed EXE
+        run: |
+          $h = Get-FileHash -LiteralPath $env:PORTABLE_EXE -Algorithm SHA256
+          New-Item -ItemType Directory -Path 'release' -Force | Out-Null
+          Copy-Item -LiteralPath $env:PORTABLE_EXE -Destination 'release\TankArena-Windows-x64.exe'
+          "SHA256  $($h.Hash.ToLowerInvariant())  TankArena-Windows-x64.exe" | Set-Content -LiteralPath 'release\SHA256SUMS.txt' -Encoding ascii
+          Get-Content 'release\SHA256SUMS.txt'
+
+      - name: Attach to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'release'
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v2, MIT
+        with:
+          files: |
+            release/TankArena-Windows-x64.exe
+            release/SHA256SUMS.txt
+          generate_release_notes: true
