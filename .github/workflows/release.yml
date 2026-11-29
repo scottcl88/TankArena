@@ -103,14 +103,14 @@ jobs:
           "PORTABLE_EXE=$((Resolve-Path '.\dist\TankArena-Windows-x64.exe').Path)" | Add-Content -LiteralPath $env:GITHUB_ENV
 
       - name: Azure login (OIDC)
-        uses: azure/login@81f1f7d0bfd9e30a97ca3e8195a1d1c9f89eabb5 # v2, MIT
+        uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2.3.1, MIT
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Sign the portable EXE
-        uses: azure/artifact-signing-action@8cfbbcaea3db985b4931db178c5adb6acbaf3dbf # v1, MIT
+        uses: azure/artifact-signing-action@b443cf8ea4124818d2ea9f043cba29fc3ec47b16 # v1.2.0, MIT
         with:
           endpoint: https://eus.codesigning.azure.net/
           signing-account-name: asa-tankarena-signing
