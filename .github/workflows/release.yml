@@ -79,7 +79,15 @@ jobs:
           $tag = $env:GITHUB_REF_NAME
           $version = if ($tag -match '^v?([0-9]+\.[0-9]+\.[0-9]+)$') { "$($Matches[1])-private.1" } else { '0.0.0-private.1' }
           "PACKAGE_VERSION=$version" | Add-Content -LiteralPath $env:GITHUB_ENV
-          .\Stage-WindowsPackage.ps1 -Version $version -GodotPath $env:GODOT_PATH
+          try {
+            .\Stage-WindowsPackage.ps1 -Version $version -GodotPath $env:GODOT_PATH
+          } catch {
+            Get-ChildItem -Path '.godot' -Filter 'import.log' -Recurse -ErrorAction SilentlyContinue | ForEach-Object {
+              Write-Host "=== $($_.FullName) ==="
+              Get-Content -LiteralPath $_.FullName -ErrorAction SilentlyContinue
+            }
+            throw
+          }
           $pkg = Join-Path $PWD "dist\TankArena-$version-windows-x64"
           if (-not (Test-Path -LiteralPath $pkg)) { throw "Staging did not produce $pkg" }
           "PACKAGE_PATH=$pkg" | Add-Content -LiteralPath $env:GITHUB_ENV
