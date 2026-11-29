@@ -1,0 +1,62 @@
+{
+  "purpose": "isolated local candidate, not distribution clearance",
+  "sconsPath": ".godot/engine-build/pythonpackages",
+  "mesaPath": ".godot/engine-build/deps/mesa",
+  "anglePath": ".godot/engine-build/deps/angle",
+  "accesskitPath": ".godot/engine-build/deps/accesskit-root/accesskit-c-0.22.3",
+  "archives": [
+    {
+      "path": ".godot/engine-build/archives/accesskit-c-0.22.3.zip",
+      "sha256": "41b30b1382d03b225b6f7e8721269a32557a68065804f3797bdffc34a3273498",
+      "extractedPath": ".godot/engine-build/deps/accesskit-root"
+    },
+    {
+      "path": ".godot/engine-build/archives/godot-angle-static-x86_64-msvc-release.zip",
+      "sha256": "ccca7ac3d989858f853ad1a84d1a791f10ae5ced0b3b88cadc27204ffe34147b",
+      "extractedPath": ".godot/engine-build/deps/angle"
+    },
+    {
+      "path": ".godot/engine-build/archives/godot-nir-static-x86_64-msvc-release.zip",
+      "sha256": "f7796c97657fab348774906dc938bb46fbfd1e45434244141fc8886e5e4b5530",
+      "extractedPath": ".godot/engine-build/deps/mesa"
+    },
+    {
+      "path": ".godot/engine-build/wheels/scons-4.10.1-py3-none-any.whl",
+      "sha256": "bd9d1c52f908d874eba92a8c0c0a8dcf2ed9f3b88ab956d0fce1da479c4e7126"
+    }
+  ],
+  "libraries": [
+    {
+      "path": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "sha256": "4212a16caf5617e75f417387b90459180f6de976d7e33d6a077c629ca04b72ef"
+    },
+    {
+      "path": ".godot/engine-build/deps/angle/libEGL.windows.x86_64.lib",
+      "sha256": "4a5f10be525d991e3d5817ee8449335d46c07a5a7471b4468ed6b4b2cfc54f46"
+    },
+    {
+      "path": ".godot/engine-build/deps/angle/libGLES.windows.x86_64.lib",
+      "sha256": "9de20eea788b323b76b338a724489eda23cd59b08d984ecac8ca9db2b32f24d3"
+    },
+    {
+      "path": ".godot/engine-build/deps/mesa/bin/libNIR.windows.x86_64.lib",
+      "sha256": "ee0d5e29a46d5bf55a5fbdad0192d63a61161dcf7efb8309187c48e7ac8c20a5"
+    },
+    {
+      "path": ".godot/engine-build/deps/accesskit-root/accesskit-c-0.22.3/lib/windows/x86_64/msvc/static/accesskit.lib",
+      "sha256": "298e80ac2837631fd5ed6ebffee3f61d622725459d64aebe1a6693dde11878e7"
+    }
+  ],
+  "msgfmtSource": ".godot/engine-build/gettext/msgfmt.py",
+  "msgfmtPath": ".godot/engine-build/gettext",
+  "files": [
+    {
+      "path": ".godot/engine-build/gettext/msgfmt.py",
+      "sha256": "4465cbeac03dc656431b5b876bac00440e9b592234fb7c7cd15167553a7db54f"
+    },
+    {
+      "path": ".godot/engine-build/gettext/CPYTHON_LICENSE",
+      "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
+    }
+  ]
+}

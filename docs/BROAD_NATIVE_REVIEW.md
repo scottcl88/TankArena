@@ -1,0 +1,58 @@
+# M10 — Broader native review of private.5
+
+Reviewed 2026-10-03. **Result: the review identified an open SVG dependency finding; private.5 remains a local candidate with distribution review pending.** This review does not change the pinned engine or claim exhaustive CVE clearance.
+
+## Candidate and inventory
+
+The candidate is `0.1.0-private.5`, clean source `19424f82273d3e746aae1958af988d45ec4bff9a`, engine Godot .NET 4.7.2, SDK 10.0.401, bundled runtime 10.0.12. Existing package/privacy/notice/hash guards pass. Native files remain byte-identical to the reviewed external-binary catalog.
+
+The exact engine source commit is `ed1daf0bf001b61586d9930840f2f1394092c079`. [native-component-inventory.json](native-component-inventory.json) maps all 67 groups in its [third-party metadata](https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/thirdparty/README.md). A source group is not proof of linkage: the metadata includes editor, platform, tool, header and asset groups. Mixed groups such as fonts/misc are explicitly not assigned a fabricated single version. License metadata is informational; existing preserved notices remain the package's notice evidence.
+
+PE metadata classification identifies 15 external native .NET DLL/EXE files in this Windows payload: 13 runtime/host/diagnostic/compression files identify the signed runtime's source commit, plus the previously mapped DiaSymReader and MsQuic. `System.IO.Compression.Native.dll` includes vendored compression code under the exact runtime source; its [build rules](https://github.com/dotnet/dotnet/blob/95017c711e6afc1085133d440e42b4bd78155701/src/runtime/src/native/libs/System.IO.Compression.Native/CMakeLists.txt) identify zlib-ng/Brotli inputs. Standalone upstream compression revision/advisory mapping remains an explicit coverage gap. Do not substitute Godot's zlib/Brotli versions for these separate runtime copies. Embedded libraries require source metadata and configuration analysis; PE file-version labels alone cannot enumerate them. See NATIVE_ADVISORY_REVIEW.md for the signature/hash chain.
+
+## Reviewed sources and limits
+
+Maintainer GitHub advisory APIs were queried for Godot, .NET runtime and 14 input-facing library repositories: ENet, Mbed TLS, libpng, Brotli, zstd, zlib, libjpeg-turbo, HarfBuzz, PCRE2, ThorVG, TinyEXR, miniupnp, SDL and ICU. Calls used a page capacity of 100; all returned fewer entries, so no unexamined next page was inferred. Godot returned zero, .NET runtime 70, libpng 13, HarfBuzz five, PCRE2 nine and ThorVG 11. Other queried feeds returned zero. Empty feeds are not safety findings.
+
+Mbed TLS publishes separate [security advisories](https://mbed-tls.readthedocs.io/en/latest/security-advisories/), so its empty GitHub feed was supplemented with official advisories and the [3.6.7 ChangeLog](https://github.com/Mbed-TLS/mbedtls/blob/v3.6.7/ChangeLog). The pinned 3.6.7 release incorporates July 2026 fixes, including [CVE-2026-50580](https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-tls12-ecdhe-psk-client-buffer-overflow/), [CVE-2026-50713](https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-heap-corruption-early-renegotiation-corrupted-dtls-record/) and [CVE-2026-73096](https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-tls13-early-data-integrity-failure-key-change/). Gameplay does not enable DTLS/TLS.
+
+FreeType and libwebp official web lookups were unavailable in this session; their versions are mapped, but independent advisory coverage is incomplete. Remaining source groups have version/provenance coverage rather than comprehensive advisory assessment. Repository feeds may omit published issues or reports housed elsewhere; no scan proves absence of undisclosed vulnerabilities. Raw source/API/release evidence is retained under ignored `.godot/broad-native-review`, outside the product.
+
+## Dispositions
+
+| Component | Candidate mapping | Review decision |
+|---|---|---|
+| .NET runtime/host/diagnostic files | Signed 10.0.12 payload | All 11 published Windows x64 runtime ranges mentioning 10.0 are below the shipped version; see runtime-advisory-dispositions.json. Other platform/older-release ranges do not identify this candidate as affected. This is published-range review, not native-parser testing. |
+| DiaSymReader / MsQuic | Patched Native package / Schannel 2.5.10 | Previous targeted dispositions stand; see NATIVE_ADVISORY_REVIEW.md. |
+| libpng | 1.6.58 | Version matches CVE-2026-46675's range, but the reviewed Godot and ThorVG external PNG loaders use the simplified `png_image_*` API, explicitly excluded by that advisory. The APNG advisory concerns a third-party push-mode patch, not these simplified paths. Older listed libpng issues have fixes before 1.6.58. |
+| PCRE2 | 10.47 | Some advisories include this version, but the reviewed Godot wrapper uses 32-bit code units on Windows x64 and ordinary interpreter matching, not JIT compilation/growable JIT stacks, DFA matching, pattern conversion or serialization. Listed invalid-UTF issues concern 8/16-bit paths, and oversized compile/conversion issues require 32-bit platforms. Library JIT code can be built; the wrapper exclusion is not a claim that it is absent from the binary. |
+| HarfBuzz | 14.2.0 | Four advisory records identify older ranges or fixes before this version. One fuzzer-only null-dereference report has no useful affected/fixed version (`None`); disposition remains uncertain, not cleared. The project accepts no custom fonts from peers. |
+| ThorVG | 1.0.3, Godot SVG module | **Open:** two September malformed-SVG advisories cover the exact upstream revision. The Godot patch list only removes custom allocation overrides, not the parser defect. SVG support is present in the actual exported binary. No remotely supplied SVG path exists in current game code; this reduces observed exposure, not the dependency finding. |
+
+The libpng decision is supported by [CVE-2026-46675's caller exclusions](https://github.com/pnggroup/libpng/security/advisories/GHSA-qvg3-h654-xq3j), [Godot PNG loader](https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/drivers/png/png_driver_common.cpp) and [ThorVG external PNG loader](https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/thirdparty/thorvg/src/loaders/external_png/tvgPngLoader.cpp). It is a configuration/call-path exclusion, not a patched-version claim.
+
+PCRE2's [advisory feed](https://github.com/PCRE2Project/pcre2/security/advisories) and exact [Godot wrapper](https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/modules/regex/regex.cpp) establish the exclusions above. For example, [CVE-2026-103111](https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-r9hj-j2rw-4q3m) requires JIT compilation and an assigned growable JIT stack. The game uses no player-selected native regex patterns. Adding creator scripting or new input APIs requires reassessment.
+
+## Open SVG finding and remediation
+
+[GHSA-7c8w-36jw-m7hj](https://github.com/thorvg/thorvg/security/advisories/GHSA-7c8w-36jw-m7hj) identifies a malformed SVG memory-buffer read in `xmlParseAttributes`, including upstream 1.0.3 commit `d114cd9e3c32d7f77bc9b324ae5c71d7775cb7ae`. [GHSA-c2qc-59qf-xpr9](https://github.com/thorvg/thorvg/security/advisories/GHSA-c2qc-59qf-xpr9) describes a related SVG length-check mismatch. Both list 1.1.1 as patched. The pinned Godot [SVG source list](https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/modules/svg/SCsub) includes the parser, and its [only ThorVG patch](https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/thirdparty/thorvg/patches/0001-let-delete-be-delete.patch) does not address those defects. No hostile input was executed and no exploitable crash was claimed.
+
+ThorVG's other advisories include Lottie, bundled JPEG and font loaders. Godot's module uses a restricted SVG source list and external PNG/JPEG/WebP loaders; a library-wide version match alone is insufficient to declare every loader advisory applicable. Lottie and bundled jpgd/TTF source paths are absent from that module list. The separate external JPEG path needs its own source disposition before any untrusted-image feature; it is not cleared by the bundled-loader exclusion.
+
+**Recommended gate:** retain private.5 for local play, keep distribution review pending, and prohibit adding peer-uploaded/custom SVG/images/fonts or creator scripting until native remediation/review is completed. Prepare a reviewed engine patch/backport or a stable engine upgrade that contains the SVG fixes. A replacement must also disposition the other relevant ThorVG advisory paths; selecting 1.1.1 alone is not blanket clearance.
+
+The official release listing checked on 2026-10-03 still identifies 4.7.2 as the latest 4.x stable patch; 4.8 builds listed are development releases. No verified stable replacement containing these fixes was selected. Do not silently move to a development engine or edit locked toolchain files. A custom engine changes binary provenance even if the version label stays 4.7.2: document patches/build inputs, repeat notices/inventory/runtime review, rebuild and rerun source/network/package checks before disposition. Owner approval of that toolchain direction remains a separate decision.
+
+## Validation and next work
+
+**2026-10-04 follow-up:** [SVG_BACKPORT_REVIEW.md](SVG_BACKPORT_REVIEW.md) records a prepared maintainer-fix backport, source/license hashes and passing focused native prefix tests. No installed engine or player binary changed. Full-engine promotion and the shipped finding remain open.
+
+The existing exported startup fixture now probes only trusted original SVG/regex inputs in an isolated QA PCK. Actual production EXE/DLL files are unchanged. Private.5 reports `PACKAGED_NATIVE_CAPABILITIES svg=true regex=true`; normal graphical startup and package/privacy/notice hashes pass before and after. Logs: `.godot/packaged-check-d60831fd41f6490b89cd9378d5ec4d60`. This establishes capabilities, not vulnerability remediation. No new normal package was produced for this review.
+
+Private source checkpoint `836d76a5edd2c9bbc4371186f608ec4e6fafa521` is pushed; [hosted main CI](https://github.com/scottcl88/TankArena/actions/runs/37162304824) passes source guardrails, managed audits, analyzer-enabled Release builds and gameplay tests. Review JSON parsing, local document links, whitespace and the final original-package recheck pass. Follow-up changes record evidence only.
+
+No gameplay tuning, dependency or asset entered the product. New files are this review, the source-group inventory and original runtime-range dispositions; the only test change is the trusted capability probe. Smallest next step is an engine-remediation decision for the open SVG finding, alongside closing the explicitly incomplete advisory coverage. Clean Windows profile, real multiplayer group/cross-machine evidence, owner license/name/reporting route and concrete publication approval remain separate gates.
+
+## M10 private-candidate closeout — 2026-10-06
+
+The historical private.5 above remains unchanged and held. Corrected clean-source private.6 now contains the targeted SVG, fixed-compiler and ANGLE corrections, verified notice/linker/input records and passing package flows. [M10_CLOSEOUT.md](M10_CLOSEOUT.md) explicitly holds broader unresolved native advisory/content/server exposure rather than claiming blanket clearance. The owner deferred name, source/content license and reporting; public sharing is not authorized.

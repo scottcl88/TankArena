@@ -1,0 +1,88 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/movement/TankMotor.cs" id="1_motor"]
+[ext_resource type="Resource" path="res://config/tank_movement_default.tres" id="2_tuning"]
+[ext_resource type="Script" path="res://src/networking/NetworkTankIntent.cs" id="3_intent"]
+[ext_resource type="Script" path="res://src/presentation/FixedForwardAimMarker.cs" id="4_marker"]
+
+[ext_resource type="Script" path="res://src/gameplay/combat/TankDamageReceiver.cs" id="5_damage"]
+[ext_resource type="Resource" path="res://config/tank_lifecycle_default.tres" id="6_lifecycle"]
+[ext_resource type="Script" path="res://src/gameplay/weapons/TankWeapon.cs" id="7_weapon"]
+[ext_resource type="Resource" path="res://config/tank_weapon_default.tres" id="8_weapon_tuning"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/standard_projectile.tscn" id="9_projectile"]
+[ext_resource type="Script" path="res://src/presentation/TankExteriorVisual.cs" id="10_tank_exterior"]
+
+[sub_resource type="StandardMaterial3D" id="Material_flash"]
+shading_mode = 0
+albedo_color = Color(1, 0.48, 0.06, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_flash"]
+material = SubResource("Material_flash")
+radius = 1.1
+height = 2.2
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Material_protection"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.12, 0.88, 1, 0.22)
+
+[sub_resource type="BoxShape3D" id="Shape_tank"]
+size = Vector3(2.2, 1.35, 3.1)
+
+[node name="NetworkPlayer" type="CharacterBody3D"]
+collision_layer = 1
+collision_mask = 1
+safe_margin = 0.05
+script = ExtResource("1_motor")
+Tuning = ExtResource("2_tuning")
+IntentSourcePath = NodePath("NetworkIntent")
+
+[node name="NetworkIntent" type="Node" parent="."]
+script = ExtResource("3_intent")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.675, 0)
+shape = SubResource("Shape_tank")
+
+[node name="Visuals" type="Node3D" parent="."]
+script = ExtResource("10_tank_exterior")
+
+[node name="Muzzle" type="Node3D" parent="."]
+position = Vector3(0, 1.03, -2.35)
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 1.41, -0.35)
+current = false
+fov = 75.0
+near = 0.05
+
+[node name="AimMarker" type="Control" parent="."]
+mouse_filter = 2
+script = ExtResource("4_marker")
+CameraPath = NodePath("../Camera")
+MuzzlePath = NodePath("../Muzzle")
+VisualsPath = NodePath("../Visuals")
+
+[node name="DestructionFlash" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.75, 0)
+visible = false
+mesh = SubResource("Mesh_flash")
+
+[node name="SpawnProtectionVisual" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.75, 0)
+scale = Vector3(1.25, 1.25, 1.25)
+visible = false
+material_override = SubResource("Material_protection")
+mesh = SubResource("Mesh_flash")
+
+[node name="DamageReceiver" type="Node" parent="."]
+script = ExtResource("5_damage")
+Tuning = ExtResource("6_lifecycle")
+
+[node name="Weapon" type="Node" parent="."]
+script = ExtResource("7_weapon")
+Tuning = ExtResource("8_weapon_tuning")
+ProjectileScene = ExtResource("9_projectile")
+IntentSourcePath = NodePath("../NetworkIntent")

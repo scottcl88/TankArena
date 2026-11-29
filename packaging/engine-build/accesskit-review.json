@@ -1,0 +1,590 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "partial; not distribution clearance",
+  "scope": "AccessKit C 0.22.3 Windows dependency roots and conservative compile-time notice coverage; excludes Rust toolchain runtime and other native inputs",
+  "accesskitCSource": "826d672661f9453c8b269ab3946dbcbae6300555",
+  "lockSha256": "3ccb9fd5d519938c2350cd74660224a9568185396f3a7d95945dc35fb720276d",
+  "rootMetadataSha256": "a805dee5b71f5f020623e626d076cb60a564aa67c84a92b260589abbe3232995",
+  "staticLibrarySha256": "298e80ac2837631fd5ed6ebffee3f61d622725459d64aebe1a6693dde11878e7",
+  "components": [
+    {
+      "name": "accesskit",
+      "version": "0.24.1",
+      "archiveSha256": "d3b7f7f85a7e5f68090000ed7622545829afd484d210358702ae4cb97dd0c320",
+      "archiveUrl": "https://static.crates.io/crates/accesskit/accesskit-0.24.1.crate",
+      "archiveVerified": true,
+      "role": "Windows source dependency; binary reachability varies",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-MIT.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-APACHE.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE.chromium.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-AUTHORS.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/AccessKit/accesskit",
+      "metadataSha256": "cd01e2e0c169f5d6c72fdb42e77cf707608dbbb615455676518eba33e8f5bc02",
+      "sourceRevision": "a55d3e1a18bb9ef0e4bccc9083fb13c3e0ad8969",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=accesskit%400.24.1&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      },
+      "licenseSources": [
+        "https://github.com/AccessKit/accesskit/blob/a55d3e1a18bb9ef0e4bccc9083fb13c3e0ad8969/LICENSE-MIT",
+        "https://github.com/AccessKit/accesskit/blob/a55d3e1a18bb9ef0e4bccc9083fb13c3e0ad8969/LICENSE-APACHE"
+      ]
+    },
+    {
+      "name": "accesskit_consumer",
+      "version": "0.38.0",
+      "archiveSha256": "5d10a236f96f87d70732e44520046785431ef01d5bcd6b041317bfadd2f88245",
+      "archiveUrl": "https://static.crates.io/crates/accesskit_consumer/accesskit_consumer-0.38.0.crate",
+      "archiveVerified": true,
+      "role": "Windows source dependency; binary reachability varies",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-MIT.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-APACHE.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE.chromium.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-AUTHORS.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/AccessKit/accesskit",
+      "metadataSha256": "f75c77dc052103040d9ff95469fe50f94cd327b147fec851a8cb709c8a379774",
+      "sourceRevision": "c88605b96d04431f9c3c792464a0f2f253480e94",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=accesskit_consumer%400.38.0&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      },
+      "licenseSources": [
+        "https://github.com/AccessKit/accesskit/blob/c88605b96d04431f9c3c792464a0f2f253480e94/LICENSE-MIT",
+        "https://github.com/AccessKit/accesskit/blob/c88605b96d04431f9c3c792464a0f2f253480e94/LICENSE-APACHE"
+      ]
+    },
+    {
+      "name": "accesskit_windows",
+      "version": "0.34.0",
+      "archiveSha256": "106c2b961215864d1c2e703ee63269c25c4e80a577ffb2c1017b9c17dcdf83a1",
+      "archiveUrl": "https://static.crates.io/crates/accesskit_windows/accesskit_windows-0.34.0.crate",
+      "archiveVerified": true,
+      "role": "Windows source dependency; binary reachability varies",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-MIT.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-APACHE.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE.chromium.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-AUTHORS.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/AccessKit/accesskit",
+      "metadataSha256": "baad411ffb33b69d13765a538db985128def773bc93e6722183c34efcd5289b2",
+      "sourceRevision": "c88605b96d04431f9c3c792464a0f2f253480e94",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=accesskit_windows%400.34.0&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      },
+      "licenseSources": [
+        "https://github.com/AccessKit/accesskit/blob/c88605b96d04431f9c3c792464a0f2f253480e94/LICENSE-MIT",
+        "https://github.com/AccessKit/accesskit/blob/c88605b96d04431f9c3c792464a0f2f253480e94/LICENSE-APACHE"
+      ]
+    },
+    {
+      "name": "foldhash",
+      "version": "0.2.0",
+      "archiveSha256": "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb",
+      "archiveUrl": "https://static.crates.io/crates/foldhash/foldhash-0.2.0.crate",
+      "archiveVerified": true,
+      "role": "Windows source dependency; binary reachability varies",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/foldhash-LICENSE.txt"
+      ],
+      "licenseExpression": "Zlib",
+      "repository": "https://github.com/orlp/foldhash",
+      "metadataSha256": "0a76cc29da1c33f4bdb505f5828ecdc20859c4cb9faa402e000f5f10511a27cc",
+      "sourceRevision": "8f878c636fda9c9e93384824ea45e06d03f009f5",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=foldhash%400.2.0&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.16.1",
+      "archiveSha256": "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100",
+      "archiveUrl": "https://static.crates.io/crates/hashbrown/hashbrown-0.16.1.crate",
+      "archiveVerified": true,
+      "role": "Windows source dependency; binary reachability varies",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/hashbrown-LICENSE-APACHE.txt",
+        "packaging/engine-build/accesskit-notices/hashbrown-LICENSE-MIT.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/rust-lang/hashbrown",
+      "metadataSha256": "e5cbc66eeb71d7544bcbbda22065478c5ea270dd620fbcc6d9757e7b18485d47",
+      "sourceRevision": "1876e4f02708b93903d55ef598f68e82a826518f",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=hashbrown%400.16.1&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "proc-macro2",
+      "version": "1.0.106",
+      "archiveSha256": "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934",
+      "archiveUrl": "https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.106.crate",
+      "archiveVerified": true,
+      "role": "proc-macro or its support dependency",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-APACHE.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-MIT.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/dtolnay/proc-macro2",
+      "metadataSha256": "7408af188c9656c1c2a6012f61026df0e2dfc0275e0edf1e01f1d59b3e39c194",
+      "sourceRevision": "58ab776b95a4c2865554badbb6629c50971a9118",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=proc-macro2%401.0.106&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "quote",
+      "version": "1.0.37",
+      "archiveSha256": "b5b9d34b8991d19d98081b46eacdd8eb58c6f2b201139f7c5f643cc155a633af",
+      "archiveUrl": "https://static.crates.io/crates/quote/quote-1.0.37.crate",
+      "archiveVerified": true,
+      "role": "proc-macro or its support dependency",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-APACHE.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-MIT.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/dtolnay/quote",
+      "metadataSha256": "8bdca3d4bf8c01d302dc8f779c5c546c7e0357601ed3d62771b7cd7a05b459ee",
+      "sourceRevision": "b1ebffa035363a430862e033aa3268e8cb17affa",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=quote%401.0.37&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "static_assertions",
+      "version": "1.1.0",
+      "archiveSha256": "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f",
+      "archiveUrl": "https://static.crates.io/crates/static_assertions/static_assertions-1.1.0.crate",
+      "archiveVerified": true,
+      "role": "declarative compile-time assertions",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/static_assertions-LICENSE-APACHE.txt",
+        "packaging/engine-build/accesskit-notices/static_assertions-LICENSE-MIT.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/nvzqz/static-assertions-rs",
+      "metadataSha256": "6531dbe3d557e427f9e3510e50cdf3de751a319eece11c9a937b35cfab8744c4",
+      "sourceRevision": "18bc65a094d890fe1faa5d3ccb70f12b89eabf56",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=static_assertions%401.1.0&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "syn",
+      "version": "2.0.87",
+      "archiveSha256": "25aa4ce346d03a6dcd68dd8b4010bcb74e54e62c90c573f394c46eae99aba32d",
+      "archiveUrl": "https://static.crates.io/crates/syn/syn-2.0.87.crate",
+      "archiveVerified": true,
+      "role": "proc-macro or its support dependency",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-APACHE.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-MIT.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/dtolnay/syn",
+      "metadataSha256": "efa510558fc95d6629092691db4752f63049127862359f0617f675c2c31dea70",
+      "sourceRevision": "a777cff00528f270b43f40b0a58c5c26fc85a2bd",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=syn%402.0.87&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "unicode-ident",
+      "version": "1.0.8",
+      "archiveSha256": "e5464a87b239f13a63a501f2701565754bae92d243d4bb7eb12f6d57d2269bf4",
+      "archiveUrl": "https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.8.crate",
+      "archiveVerified": true,
+      "role": "proc-macro or its support dependency",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-APACHE.txt",
+        "packaging/engine-build/accesskit-notices/accesskit-LICENSE-MIT.txt",
+        "packaging/engine-build/accesskit-notices/unicode-ident-LICENSE-UNICODE.txt"
+      ],
+      "licenseExpression": "(MIT OR Apache-2.0) AND Unicode-DFS-2016",
+      "repository": "https://github.com/dtolnay/unicode-ident",
+      "metadataSha256": "7085b9b35cd2bdbe4fd1e48c33faaceab6fd0c8bab96366baac698d1e6fa9a88",
+      "sourceRevision": "c4f455414fdb61f354bbed176d27528b8d726391",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=unicode-ident%401.0.8&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "uuid",
+      "version": "1.19.0",
+      "archiveSha256": "e2e054861b4bd027cd373e18e8d8d8e6548085000e41290d95ce0c373a654b4a",
+      "archiveUrl": "https://static.crates.io/crates/uuid/uuid-1.19.0.crate",
+      "archiveVerified": true,
+      "role": "Windows source dependency; binary reachability varies",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/uuid-LICENSE-MIT.txt",
+        "packaging/engine-build/accesskit-notices/hashbrown-LICENSE-APACHE.txt"
+      ],
+      "licenseExpression": "Apache-2.0 OR MIT",
+      "repository": "https://github.com/uuid-rs/uuid",
+      "metadataSha256": "d1b1beb66bebd009aae14e0c5ae0bf2773f3261c6c539120ca99895e639a4e1e",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=uuid%401.19.0&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      },
+      "sourceRevision": "7527cef15f39fe493a92bda19d28eebec2c73ebf"
+    },
+    {
+      "name": "windows",
+      "version": "0.62.2",
+      "archiveSha256": "527fadee13e0c05939a6a05d5bd6eec6cd2e3dbd648b9f8e447c6518133d8580",
+      "archiveUrl": "https://static.crates.io/crates/windows/windows-0.62.2.crate",
+      "archiveVerified": true,
+      "role": "Windows source dependency; binary reachability varies",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/windows-core-license-mit.txt",
+        "packaging/engine-build/accesskit-notices/windows-core-license-apache-2.0.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "metadataSha256": "1faa29a77d208ba8b39979243819dbf07fb10a6e075420c8a847d5eca108db4a",
+      "sourceRevision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=windows%400.62.2&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "windows-collections",
+      "version": "0.3.2",
+      "archiveSha256": "23b2d95af1a8a14a3c7367e1ed4fc9c20e0a26e79551b1454d72583c97cc6610",
+      "archiveUrl": "https://static.crates.io/crates/windows-collections/windows-collections-0.3.2.crate",
+      "archiveVerified": true,
+      "role": "Windows source dependency; binary reachability varies",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/windows-core-license-apache-2.0.txt",
+        "packaging/engine-build/accesskit-notices/windows-core-license-mit.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "metadataSha256": "5f8658fdee2040e7bc5260f259b677ac6263e038ee6d26f25963d40dec5cad48",
+      "sourceRevision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=windows-collections%400.3.2&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "windows-core",
+      "version": "0.62.2",
+      "archiveSha256": "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb",
+      "archiveUrl": "https://static.crates.io/crates/windows-core/windows-core-0.62.2.crate",
+      "archiveVerified": true,
+      "role": "Windows source dependency; binary reachability varies",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/windows-core-license-apache-2.0.txt",
+        "packaging/engine-build/accesskit-notices/windows-core-license-mit.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "metadataSha256": "8a1d754ca9637813f9aa3cf2faac93f7a1827bbaf575dde47e300043a2139546",
+      "sourceRevision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=windows-core%400.62.2&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "windows-future",
+      "version": "0.3.2",
+      "archiveSha256": "e1d6f90251fe18a279739e78025bd6ddc52a7e22f921070ccdc67dde84c605cb",
+      "archiveUrl": "https://static.crates.io/crates/windows-future/windows-future-0.3.2.crate",
+      "archiveVerified": true,
+      "role": "Windows source dependency; binary reachability varies",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/windows-core-license-apache-2.0.txt",
+        "packaging/engine-build/accesskit-notices/windows-core-license-mit.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "metadataSha256": "37154f2d71837fd02bec63bdb3fe417284bc5e860a8739ee9c80e5ff5ab37183",
+      "sourceRevision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=windows-future%400.3.2&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "windows-implement",
+      "version": "0.60.2",
+      "archiveSha256": "053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf",
+      "archiveUrl": "https://static.crates.io/crates/windows-implement/windows-implement-0.60.2.crate",
+      "archiveVerified": true,
+      "role": "proc-macro or its support dependency",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/windows-core-license-apache-2.0.txt",
+        "packaging/engine-build/accesskit-notices/windows-core-license-mit.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "metadataSha256": "46380b1aaaf5ea3b850f30ceefa9894cd29412feaf41dc7266a9d1577e7b26b0",
+      "sourceRevision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=windows-implement%400.60.2&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "windows-interface",
+      "version": "0.59.3",
+      "archiveSha256": "3f316c4a2570ba26bbec722032c4099d8c8bc095efccdc15688708623367e358",
+      "archiveUrl": "https://static.crates.io/crates/windows-interface/windows-interface-0.59.3.crate",
+      "archiveVerified": true,
+      "role": "proc-macro or its support dependency",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/windows-core-license-apache-2.0.txt",
+        "packaging/engine-build/accesskit-notices/windows-core-license-mit.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "metadataSha256": "dd3e0b382b8b9efa4047630781b905086f821bfe14927b74bc2e0bdf25f9425f",
+      "sourceRevision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=windows-interface%400.59.3&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "windows-link",
+      "version": "0.2.1",
+      "archiveSha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5",
+      "archiveUrl": "https://static.crates.io/crates/windows-link/windows-link-0.2.1.crate",
+      "archiveVerified": true,
+      "role": "Windows source dependency; binary reachability varies",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/windows-core-license-apache-2.0.txt",
+        "packaging/engine-build/accesskit-notices/windows-core-license-mit.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "metadataSha256": "abf0b74b168ec7d7c600f44eb90502c47e44480a199b9adc9ec74ea990605707",
+      "sourceRevision": "d468916ac27a36fb8a12bafc1bf5c0ec2fe92238",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=windows-link%400.2.1&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "windows-numerics",
+      "version": "0.3.1",
+      "archiveSha256": "6e2e40844ac143cdb44aead537bbf727de9b044e107a0f1220392177d15b0f26",
+      "archiveUrl": "https://static.crates.io/crates/windows-numerics/windows-numerics-0.3.1.crate",
+      "archiveVerified": true,
+      "role": "Windows source dependency; binary reachability varies",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/windows-core-license-apache-2.0.txt",
+        "packaging/engine-build/accesskit-notices/windows-core-license-mit.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "metadataSha256": "90f0d96aca9116c10fc101ff1db0aa7f39ed34856d11df9e74ce9734a2f2e1c8",
+      "sourceRevision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=windows-numerics%400.3.1&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "windows-result",
+      "version": "0.4.1",
+      "archiveSha256": "7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5",
+      "archiveUrl": "https://static.crates.io/crates/windows-result/windows-result-0.4.1.crate",
+      "archiveVerified": true,
+      "role": "Windows source dependency; binary reachability varies",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/windows-core-license-apache-2.0.txt",
+        "packaging/engine-build/accesskit-notices/windows-core-license-mit.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "metadataSha256": "fb2b11e12c9d99325bebc74d083ee6ff0e96c5fd0fc9edf5b38a5bfbdec249bb",
+      "sourceRevision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=windows-result%400.4.1&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "windows-strings",
+      "version": "0.5.1",
+      "archiveSha256": "7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091",
+      "archiveUrl": "https://static.crates.io/crates/windows-strings/windows-strings-0.5.1.crate",
+      "archiveVerified": true,
+      "role": "Windows source dependency; binary reachability varies",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/windows-core-license-apache-2.0.txt",
+        "packaging/engine-build/accesskit-notices/windows-core-license-mit.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "metadataSha256": "4d72a51e7a6f71120de32387f66118bb1aed6a6aee72aa058fa6964af7a0a5a6",
+      "sourceRevision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=windows-strings%400.5.1&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    },
+    {
+      "name": "windows-threading",
+      "version": "0.2.1",
+      "archiveSha256": "3949bd5b99cafdf1c7ca86b43ca564028dfe27d66958f2470940f73d86d75b37",
+      "archiveUrl": "https://static.crates.io/crates/windows-threading/windows-threading-0.2.1.crate",
+      "archiveVerified": true,
+      "role": "Windows source dependency; binary reachability varies",
+      "notices": [
+        "packaging/engine-build/accesskit-notices/windows-core-license-apache-2.0.txt",
+        "packaging/engine-build/accesskit-notices/windows-core-license-mit.txt"
+      ],
+      "licenseExpression": "MIT OR Apache-2.0",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "metadataSha256": "2583042e5480a0d8bae8e6e450f8d22c17e3fdc785bb1060593c62fc93d94190",
+      "sourceRevision": "d468916ac27a36fb8a12bafc1bf5c0ec2fe92238",
+      "advisorySnapshot": {
+        "source": "https://api.github.com/advisories?ecosystem=rust&affects=windows-threading%400.2.1&per_page=100",
+        "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matchingEntries": 0,
+        "checkedDate": "2026-10-04"
+      }
+    }
+  ],
+  "noticeFiles": [
+    {
+      "path": "packaging/engine-build/accesskit-notices/accesskit-LICENSE-MIT.txt",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "source": "https://api.github.com/repos/AccessKit/accesskit/git/blobs/31aa79387f27e730e33d871925e152e35e428031"
+    },
+    {
+      "path": "packaging/engine-build/accesskit-notices/accesskit-LICENSE-APACHE.txt",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "source": "https://api.github.com/repos/AccessKit/accesskit/git/blobs/1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d"
+    },
+    {
+      "path": "packaging/engine-build/accesskit-notices/foldhash-LICENSE.txt",
+      "sha256": "b1181a40b2a7b25cf66fd01481713bc1005df082c53ef73e851e55071b102744",
+      "source": "https://static.crates.io/crates/foldhash/foldhash-0.2.0.crate"
+    },
+    {
+      "path": "packaging/engine-build/accesskit-notices/hashbrown-LICENSE-APACHE.txt",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "source": "https://static.crates.io/crates/hashbrown/hashbrown-0.16.1.crate"
+    },
+    {
+      "path": "packaging/engine-build/accesskit-notices/hashbrown-LICENSE-MIT.txt",
+      "sha256": "ff8f68cb076caf8cefe7a6430d4ac086ce6af2ca8ce2c4e5a2004d4552ef52a2",
+      "source": "https://static.crates.io/crates/hashbrown/hashbrown-0.16.1.crate"
+    },
+    {
+      "path": "packaging/engine-build/accesskit-notices/static_assertions-LICENSE-APACHE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "source": "https://static.crates.io/crates/static_assertions/static_assertions-1.1.0.crate"
+    },
+    {
+      "path": "packaging/engine-build/accesskit-notices/static_assertions-LICENSE-MIT.txt",
+      "sha256": "ea084a2373ebc1f0902c09266e7bf25a05ab3814c1805bb017ffa7308f90c061",
+      "source": "https://static.crates.io/crates/static_assertions/static_assertions-1.1.0.crate"
+    },
+    {
+      "path": "packaging/engine-build/accesskit-notices/unicode-ident-LICENSE-UNICODE.txt",
+      "sha256": "68f5b9f5ea36881a0942ba02f558e9e1faf76cc09cb165ad801744c61b738844",
+      "source": "https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.8.crate"
+    },
+    {
+      "path": "packaging/engine-build/accesskit-notices/uuid-LICENSE-MIT.txt",
+      "sha256": "436bc5a105d8e57dcd8778730f3754f7bf39c14d2f530e4cde4bd2d17a83ec3d",
+      "source": "https://api.github.com/repos/uuid-rs/uuid/git/blobs/99a3078e627e2b84bdcced87abd0bfc4911f7803"
+    },
+    {
+      "path": "packaging/engine-build/accesskit-notices/windows-core-license-mit.txt",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "source": "https://github.com/microsoft/windows-rs/tree/32c3144490c016fe496a0aed769bce60987a2e9d"
+    },
+    {
+      "path": "packaging/engine-build/accesskit-notices/windows-core-license-apache-2.0.txt",
+      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+      "source": "https://github.com/microsoft/windows-rs/tree/32c3144490c016fe496a0aed769bce60987a2e9d"
+    },
+    {
+      "path": "packaging/engine-build/accesskit-notices/accesskit-LICENSE.chromium.txt",
+      "sha256": "845022e0c1db1abb41a6ba4cd3c4b674ec290f3359d9d3c78ae558d4c0ed9308",
+      "source": "https://github.com/AccessKit/accesskit-c/releases/tag/0.22.3"
+    },
+    {
+      "path": "packaging/engine-build/accesskit-notices/accesskit-AUTHORS.txt",
+      "sha256": "b7e5fc95eb3b8d2c44f2a56e924c24ffe59f644182592983ecd2826beb530996",
+      "source": "https://github.com/AccessKit/accesskit-c/releases/tag/0.22.3"
+    }
+  ],
+  "remaining": [
+    "Rust runtime/compiler review and remediation: see rust-runtime-review.json; file-level closure pending",
+    "Mesa/ANGLE per-file notices and advisory review",
+    "Complete reviewed catalog/package and release gates"
+  ],
+  "attributionRecord": {
+    "path": "packaging/engine-build/accesskit-attributions.json",
+    "sha256": "ca39bf97ceaf0d25ffd5e53a5751b7befa573e425a7e765606d7cbdcf2a9d0e6",
+    "headers": 17
+  }
+}

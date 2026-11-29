@@ -1,0 +1,89 @@
+name: Pinned build and gameplay tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Source review checks
+    runs-on: windows-2025
+    timeout-minutes: 5
+    outputs:
+      build: ${{ steps.review.outputs.build }}
+    steps:
+      - name: Check out review history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7, MIT
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Review source and classify changes
+        id: review
+        shell: pwsh
+        env:
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha || github.event.before }}
+          FORCE_BUILD: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          $result = & .\.github\scripts\Review-Source.ps1 -BaseCommit $env:BASE_COMMIT -ForceBuild:($env:FORCE_BUILD -eq 'true')
+          "build=$($result.RequiresBuild.ToString().ToLowerInvariant())" | Add-Content -LiteralPath $env:GITHUB_OUTPUT
+      - name: Exercise review guardrails
+        shell: pwsh
+        run: .\tests\Test-CiReview.ps1
+  build:
+    name: Windows pinned build
+    needs: review
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - name: Check out source
+        if: needs.review.outputs.build == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7, MIT
+        with:
+          persist-credentials: false
+      - name: Install pinned .NET SDK
+        if: needs.review.outputs.build == 'true'
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6, MIT
+        with:
+          global-json-file: global.json
+      - name: Verify selected SDK
+        if: needs.review.outputs.build == 'true'
+        run: |
+          $expected = (Get-Content global.json -Raw | ConvertFrom-Json).sdk.version
+          $actual = dotnet --version
+          if ($LASTEXITCODE -ne 0 -or $actual.Trim() -ne $expected) {
+            throw "Expected .NET SDK $expected; selected $actual"
+          }
+      - name: Restore and audit project dependencies
+        if: needs.review.outputs.build == 'true'
+        run: |
+          foreach ($project in @('TankArena.csproj', 'tests/TankArena.Gameplay.Tests/TankArena.Gameplay.Tests.csproj', 'tests/TankArena.NetworkRelay/TankArena.NetworkRelay.csproj')) {
+            dotnet restore $project -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=high -p:TreatWarningsAsErrors=true
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Build game
+        if: needs.review.outputs.build == 'true'
+        run: dotnet build .\TankArena.csproj --no-restore --configuration Release --warnaserror -p:EnableNETAnalyzers=true -p:AnalysisLevel=10.0
+      - name: Run gameplay rule tests
+        if: needs.review.outputs.build == 'true'
+        run: dotnet run --project .\tests\TankArena.Gameplay.Tests\TankArena.Gameplay.Tests.csproj --configuration Release --no-restore -p:EnableNETAnalyzers=true -p:AnalysisLevel=10.0
+      - name: Build network test relay
+        if: needs.review.outputs.build == 'true'
+        run: dotnet build .\tests\TankArena.NetworkRelay\TankArena.NetworkRelay.csproj --no-restore --configuration Release --warnaserror -p:EnableNETAnalyzers=true -p:AnalysisLevel=10.0
+      - name: Documentation-only validation
+        if: needs.review.outputs.build != 'true'
+        run: Write-Host 'Source review passed; no build-affecting files changed. Use manual dispatch to run the full build.'

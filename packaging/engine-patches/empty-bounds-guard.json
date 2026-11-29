@@ -1,0 +1,11 @@
+{
+  "godotCommit": "ed1daf0bf001b61586d9930840f2f1394092c079",
+  "sourceFile": "thirdparty/thorvg/src/loaders/svg/tvgSvgSceneBuilder.cpp",
+  "baselineSha256": "bba314363098696f397a20ad048b8657c571bea79401723087b8b99ed954493f",
+  "patchedSha256": "c02511b393395157bfc586007ee0ea8ad00c4e06937a7166d71584b8b8db7b3b",
+  "patchSha256": "ca25aac246409066cbfbb3e7364e77ea2a249ea1f1d1e5960994afe33a91b6fa",
+  "provenance": "Original TankArena bounds-query validation in the existing MIT ThorVG scene builder; not attributed to an upstream advisory fix.",
+  "licensePath": "packaging/engine-patches/THORVG_LICENSE.txt",
+  "licenseSha256": "74242cdc4ccaebc73fa04fbd52a538429eae2be7a231f9eaf1dbf59d2bedc16b",
+  "scope": "Return empty bounds for a failed bounds query instead of using unwritten values."
+}

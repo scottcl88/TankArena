@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "purpose": "isolated fixed-compiler AccessKit rebuild; not distribution clearance",
+  "buildDirectory": ".godot/engine-build/accesskit-fixed",
+  "sourceRevision": "826d672661f9453c8b269ab3946dbcbae6300555",
+  "rustVersion": "1.97.1",
+  "rustCommit": "8bab26f4f68e0e26f0bb7960be334d5b520ea452",
+  "channelSha256": "03569b1886ceb5c05276b50c8431ab111de944cd6140fe1fa7d821dd8e0f29cf",
+  "channelUrl": "https://static.rust-lang.org/dist/channel-rust-1.97.1.toml",
+  "archives": [
+    {
+      "file": "source.tar.gz",
+      "component": "source",
+      "sha256": "7faf19b7a694ad15450ab7f788616f65f2985f057749f444802935146a1785cc",
+      "url": "https://codeload.github.com/AccessKit/accesskit-c/tar.gz/826d672661f9453c8b269ab3946dbcbae6300555",
+      "license": "MIT OR Apache-2.0; derived-work attribution retained separately"
+    },
+    {
+      "file": "rustc.tar.xz",
+      "component": "rustc",
+      "sha256": "0119e2788f3391a891b2e0fe611e82b433670eeae76c45995b081d0ac7715c6d",
+      "url": "https://static.rust-lang.org/dist/2026-07-16/rustc-1.97.1-x86_64-pc-windows-msvc.tar.xz",
+      "licenseRecord": "Rust archive COPYRIGHT and LICENSE texts; runtime closure pending"
+    },
+    {
+      "file": "cargo.tar.xz",
+      "component": "cargo",
+      "sha256": "1180ac0cd30ee98af682528c10505f5cba118f122aec9b7ca18ae605b1db38a0",
+      "url": "https://static.rust-lang.org/dist/2026-07-16/cargo-1.97.1-x86_64-pc-windows-msvc.tar.xz",
+      "licenseRecord": "Rust archive COPYRIGHT and LICENSE texts; runtime closure pending"
+    },
+    {
+      "file": "rust-std.tar.xz",
+      "component": "rust-std-x86_64-pc-windows-msvc",
+      "sha256": "05f356609926e663a81e9697077214236514b2f9ff7a36e63b0070f43f073f66",
+      "url": "https://static.rust-lang.org/dist/2026-07-16/rust-std-1.97.1-x86_64-pc-windows-msvc.tar.xz",
+      "licenseRecord": "Rust archive COPYRIGHT and LICENSE texts; runtime closure pending"
+    }
+  ],
+  "executables": {
+    "rustc": "cf79cfd77b0a144c56a0a6af6bf10bcdf095a73718cd4bf2b9d4fe2d2cbded55",
+    "cargo": "ddfbad20b31b918d3439d070945ec59bbfe037a6ec0ab5b584459e69c8b37d1b"
+  },
+  "linkerSha256": "610aae3d74a66fa5ef54cac5df8ea8bcbb1fdd2a3db9087eb92088bd395eaf34"
+}

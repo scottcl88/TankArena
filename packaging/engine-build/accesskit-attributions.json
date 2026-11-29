@@ -1,0 +1,104 @@
+[
+  {
+    "archive": "accesskit-0.24.1.crate",
+    "file": "accesskit-0.24.1/src/geometry.rs",
+    "header": "// Copyright 2023 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n\n// Derived from kurbo.\n// Copyright 2018 The kurbo Authors.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n",
+    "archiveSha256": "d3b7f7f85a7e5f68090000ed7622545829afd484d210358702ae4cb97dd0c320"
+  },
+  {
+    "archive": "accesskit-0.24.1.crate",
+    "file": "accesskit-0.24.1/src/lib.rs",
+    "header": "// Copyright 2021 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n\n// Derived from Chromium's accessibility abstraction.\n// Copyright 2018 The Chromium Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE.chromium file.\n",
+    "archiveSha256": "d3b7f7f85a7e5f68090000ed7622545829afd484d210358702ae4cb97dd0c320"
+  },
+  {
+    "archive": "accesskit_consumer-0.38.0.crate",
+    "file": "accesskit_consumer-0.38.0/src/filters.rs",
+    "header": "// Copyright 2023 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n",
+    "archiveSha256": "5d10a236f96f87d70732e44520046785431ef01d5bcd6b041317bfadd2f88245"
+  },
+  {
+    "archive": "accesskit_consumer-0.38.0.crate",
+    "file": "accesskit_consumer-0.38.0/src/iterators.rs",
+    "header": "// Copyright 2021 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n\n// Derived from Chromium's accessibility abstraction.\n// Copyright 2018 The Chromium Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE.chromium file.\n",
+    "archiveSha256": "5d10a236f96f87d70732e44520046785431ef01d5bcd6b041317bfadd2f88245"
+  },
+  {
+    "archive": "accesskit_consumer-0.38.0.crate",
+    "file": "accesskit_consumer-0.38.0/src/lib.rs",
+    "header": "// Copyright 2021 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n",
+    "archiveSha256": "5d10a236f96f87d70732e44520046785431ef01d5bcd6b041317bfadd2f88245"
+  },
+  {
+    "archive": "accesskit_consumer-0.38.0.crate",
+    "file": "accesskit_consumer-0.38.0/src/node.rs",
+    "header": "// Copyright 2021 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n\n// Derived from Chromium's accessibility abstraction.\n// Copyright 2021 The Chromium Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE.chromium file.\n",
+    "archiveSha256": "5d10a236f96f87d70732e44520046785431ef01d5bcd6b041317bfadd2f88245"
+  },
+  {
+    "archive": "accesskit_consumer-0.38.0.crate",
+    "file": "accesskit_consumer-0.38.0/src/text.rs",
+    "header": "// Copyright 2022 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n",
+    "archiveSha256": "5d10a236f96f87d70732e44520046785431ef01d5bcd6b041317bfadd2f88245"
+  },
+  {
+    "archive": "accesskit_consumer-0.38.0.crate",
+    "file": "accesskit_consumer-0.38.0/src/tree.rs",
+    "header": "// Copyright 2021 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n",
+    "archiveSha256": "5d10a236f96f87d70732e44520046785431ef01d5bcd6b041317bfadd2f88245"
+  },
+  {
+    "archive": "accesskit_windows-0.34.0.crate",
+    "file": "accesskit_windows-0.34.0/src/adapter.rs",
+    "header": "// Copyright 2022 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n",
+    "archiveSha256": "106c2b961215864d1c2e703ee63269c25c4e80a577ffb2c1017b9c17dcdf83a1"
+  },
+  {
+    "archive": "accesskit_windows-0.34.0.crate",
+    "file": "accesskit_windows-0.34.0/src/context.rs",
+    "header": "// Copyright 2023 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n",
+    "archiveSha256": "106c2b961215864d1c2e703ee63269c25c4e80a577ffb2c1017b9c17dcdf83a1"
+  },
+  {
+    "archive": "accesskit_windows-0.34.0.crate",
+    "file": "accesskit_windows-0.34.0/src/filters.rs",
+    "header": "// Copyright 2023 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n",
+    "archiveSha256": "106c2b961215864d1c2e703ee63269c25c4e80a577ffb2c1017b9c17dcdf83a1"
+  },
+  {
+    "archive": "accesskit_windows-0.34.0.crate",
+    "file": "accesskit_windows-0.34.0/src/lib.rs",
+    "header": "// Copyright 2021 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n",
+    "archiveSha256": "106c2b961215864d1c2e703ee63269c25c4e80a577ffb2c1017b9c17dcdf83a1"
+  },
+  {
+    "archive": "accesskit_windows-0.34.0.crate",
+    "file": "accesskit_windows-0.34.0/src/node.rs",
+    "header": "// Copyright 2022 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n\n// Derived from Chromium's accessibility abstraction.\n// Copyright 2021 The Chromium Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE.chromium file.\n",
+    "archiveSha256": "106c2b961215864d1c2e703ee63269c25c4e80a577ffb2c1017b9c17dcdf83a1"
+  },
+  {
+    "archive": "accesskit_windows-0.34.0.crate",
+    "file": "accesskit_windows-0.34.0/src/subclass.rs",
+    "header": "// Copyright 2022 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n",
+    "archiveSha256": "106c2b961215864d1c2e703ee63269c25c4e80a577ffb2c1017b9c17dcdf83a1"
+  },
+  {
+    "archive": "accesskit_windows-0.34.0.crate",
+    "file": "accesskit_windows-0.34.0/src/text.rs",
+    "header": "// Copyright 2022 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n",
+    "archiveSha256": "106c2b961215864d1c2e703ee63269c25c4e80a577ffb2c1017b9c17dcdf83a1"
+  },
+  {
+    "archive": "accesskit_windows-0.34.0.crate",
+    "file": "accesskit_windows-0.34.0/src/util.rs",
+    "header": "// Copyright 2022 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n",
+    "archiveSha256": "106c2b961215864d1c2e703ee63269c25c4e80a577ffb2c1017b9c17dcdf83a1"
+  },
+  {
+    "archive": "accesskit_windows-0.34.0.crate",
+    "file": "accesskit_windows-0.34.0/src/window_handle.rs",
+    "header": "// Copyright 2024 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n",
+    "archiveSha256": "106c2b961215864d1c2e703ee63269c25c4e80a577ffb2c1017b9c17dcdf83a1"
+  }
+]

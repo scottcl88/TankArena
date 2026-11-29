@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RadarTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/presentation/radar/RadarTuning.cs" id="1_radar_tuning"]
+
+[resource]
+script = ExtResource("1_radar_tuning")
+WorldRange = 36.0
+RefreshIntervalSeconds = 0.05
+TargetMarkerRadius = 5.0
+ProjectileMarkerRadius = 2.5
+GeometryLineWidth = 1.5

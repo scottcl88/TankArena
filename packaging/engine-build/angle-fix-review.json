@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "checkedDate": "2026-10-05",
+  "reviewStatus": "partial; not distribution clearance",
+  "angleRevision": "d8c00a9d42834118e90c3a8a7fb562bcf86a7145",
+  "sourceArchive": {
+    "source": "https://codeload.github.com/google/angle/tar.gz/d8c00a9d42834118e90c3a8a7fb562bcf86a7145",
+    "revision": "d8c00a9d42834118e90c3a8a7fb562bcf86a7145",
+    "sha256": "7dbaedb4bcac9fcd364605a3ce4d63a119c314e5e74c5fd50b2054e6478ce029",
+    "bytes": 15478882,
+    "evidenceFile": "angle-source-review/angle.tar.gz"
+  },
+  "compiledCoverage": {
+    "path": "packaging/engine-build/angle-source-attributions.json",
+    "sha256": "21d97b065423803a5248f5585f51a88abb899c0db0c00482b699d89f35851e9a"
+  },
+  "mappings": [
+    {
+      "id": "CVE-2025-6558",
+      "issue": "427162086",
+      "issueUrl": "https://issues.chromium.org/issues/427162086",
+      "status": "open",
+      "disposition": "Shared validation; upstream added checks are WebGL-conditional. The reviewed source lacks them and the affected units are supplied and linked. Godot context configuration and game reachability remain unproven.",
+      "commits": [
+        {
+          "revision": "2f8193ecfe1ed464374ae56235cfdc112343f9c3",
+          "source": "https://api.github.com/repos/google/angle/commits/2f8193ecfe1ed464374ae56235cfdc112343f9c3",
+          "sha256": "44a60287d5a32e5eef4187ba21e3e6f2f3f38e77b50a5f546ff80443f8414fed",
+          "evidenceFile": "angle-fix-review/2f8193ecfe1ed464374ae56235cfdc112343f9c3.json",
+          "changedPaths": [
+            "src/libANGLE/TransformFeedback.cpp",
+            "src/libANGLE/TransformFeedback.h",
+            "src/libANGLE/validationES2.cpp",
+            "src/tests/gl_tests/WebGLCompatibilityTest.cpp"
+          ]
+        }
+      ],
+      "sourceObservations": [
+        {
+          "path": "src/libANGLE/TransformFeedback.cpp",
+          "sha256": "195dde20ab62c28f631ca80c2585a51b19cec74e8839d226cd866a14c3928ee1",
+          "introducedIdentifier": "isBufferBound",
+          "sourceOccurrences": 0,
+          "suppliedMember": "angle\\src\\libANGLE\\TransformFeedback.windows.x86_64.obj",
+          "mapMember": "TransformFeedback.windows.x86_64.obj",
+          "candidateMapOccurrences": {
+            "editor": 90,
+            "template_release": 90
+          }
+        },
+        {
+          "path": "src/libANGLE/validationES2.cpp",
+          "sha256": "68d0d10439028c5e5c1aaa4881f04f2eb997864cbee8de70c4564c5cf9c607c8",
+          "introducedIdentifier": "isBufferBound",
+          "sourceOccurrences": 0,
+          "suppliedMember": "angle\\src\\libANGLE\\validationES2.windows.x86_64.obj",
+          "mapMember": "validationES2.windows.x86_64.obj",
+          "candidateMapOccurrences": {
+            "editor": 525,
+            "template_release": 525
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-10502",
+      "issue": "438038775",
+      "issueUrl": "https://issues.chromium.org/issues/438038775",
+      "status": "open",
+      "disposition": "Shared shader translator; sampler-only structure reorder change is absent from the supplied/linked unit. The second issue-linked commit adds diagnostic output; not treated as an independent security fix. Full fix set and game shader reachability remain pending.",
+      "commits": [
+        {
+          "revision": "af0386cb8fc9658a9da46ae7bf5169f9a4e5798f",
+          "source": "https://api.github.com/repos/google/angle/commits/af0386cb8fc9658a9da46ae7bf5169f9a4e5798f",
+          "sha256": "e161a1f1fd415508aeff8a042aeee5682d05b8a392eff9db8dfd437ee0a64e67",
+          "evidenceFile": "angle-fix-review/af0386cb8fc9658a9da46ae7bf5169f9a4e5798f.json",
+          "changedPaths": [
+            "src/compiler/translator/ParseContext.cpp",
+            "src/compiler/translator/Types.cpp",
+            "src/compiler/translator/Types.h",
+            "src/compiler/translator/tree_ops/GatherDefaultUniforms.cpp",
+            "src/tests/gl_tests/GLSLTest.cpp"
+          ]
+        },
+        {
+          "revision": "1ae273ee832def953a81b675c52195a8ba139c5e",
+          "source": "https://api.github.com/repos/google/angle/commits/1ae273ee832def953a81b675c52195a8ba139c5e",
+          "sha256": "6275981321a20c2d8c9daef471374a5222ae80628c0ca70236849eaee58565b7",
+          "evidenceFile": "angle-fix-review/1ae273ee832def953a81b675c52195a8ba139c5e.json",
+          "changedPaths": [
+            "src/compiler/translator/InfoSink.cpp",
+            "src/compiler/translator/InfoSink.h",
+            "src/compiler/translator/OutputTree.cpp",
+            "src/tests/compiler_tests/TypeTracking_test.cpp"
+          ]
+        }
+      ],
+      "sourceObservations": [
+        {
+          "path": "src/compiler/translator/ParseContext.cpp",
+          "sha256": "ef8da9e37cff9ca1b38f686ae5c013ff8dd3cc5f26a583e810eec89e6b765672",
+          "introducedIdentifier": "IsSamplerOrStructWithOnlySamplers",
+          "sourceOccurrences": 0,
+          "suppliedMember": "angle\\src\\compiler\\translator\\ParseContext.windows.x86_64.obj",
+          "mapMember": "ParseContext.windows.x86_64.obj",
+          "candidateMapOccurrences": {
+            "editor": 1170,
+            "template_release": 1173
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-95350",
+      "issue": "551573368",
+      "issueUrl": "https://issues.chromium.org/issues/551573368",
+      "status": "open",
+      "disposition": "Issue-linked OpenGL PowerVR workaround is absent from upstream source, but both affected backend units are absent from the supplied libraries and candidate maps. Bounded backend exclusion for this change only; other issue-linked fixes and driver/platform applicability remain pending.",
+      "commits": [
+        {
+          "revision": "2c68772a0eb74c771e2b0b6c490869c0e98fc412",
+          "source": "https://api.github.com/repos/google/angle/commits/2c68772a0eb74c771e2b0b6c490869c0e98fc412",
+          "sha256": "09c7de2b1f67a1fbb4627770255549c48e64dc193ca9bd716b58ce708e851439",
+          "evidenceFile": "angle-fix-review/2c68772a0eb74c771e2b0b6c490869c0e98fc412.json",
+          "changedPaths": [
+            "include/platform/autogen/FeaturesGL_autogen.h",
+            "include/platform/gl_features.json",
+            "src/libANGLE/renderer/gl/TextureGL.cpp",
+            "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+            "src/tests/gl_tests/TextureTest.cpp",
+            "util/autogen/angle_features_autogen.cpp",
+            "util/autogen/angle_features_autogen.h"
+          ]
+        }
+      ],
+      "sourceObservations": [
+        {
+          "path": "src/libANGLE/renderer/gl/TextureGL.cpp",
+          "sha256": "f92e57498ca4dd52573a4ec0450bb9adc342c28219f5907cb3f5fee37f47f0df",
+          "introducedIdentifier": "resetTexStorage2DBaseLevel",
+          "sourceOccurrences": 0,
+          "suppliedMember": null,
+          "mapMember": "TextureGL.windows.x86_64.obj",
+          "candidateMapOccurrences": {
+            "editor": 0,
+            "template_release": 0
+          }
+        },
+        {
+          "path": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+          "sha256": "67b4b7cd46a4e17722cd8f143a36301769d4e2302d1c50f760b1db39f9fdaa28",
+          "introducedIdentifier": "resetTexStorage2DBaseLevel",
+          "sourceOccurrences": 0,
+          "suppliedMember": null,
+          "mapMember": "renderergl_utils.windows.x86_64.obj",
+          "candidateMapOccurrences": {
+            "editor": 0,
+            "template_release": 0
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Issue-linked change associations and absent introduced identifiers, not complete fixes, binary reproduction or hostile-input/game reachability tests.",
+  "remaining": [
+    "Review complete fix sets and Godot GLES/WebGL context configuration before choosing remediation",
+    "No CVE or distribution gate is closed by source identifier or backend member observations",
+    "Extend current advisories and finish header/provider/Mesa/fixed-runtime notice closure"
+  ]
+}

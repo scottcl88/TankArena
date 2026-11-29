@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "scope": "Leading legal comments only; no implementation source. Selected zlib translation units, sampled supporting headers and xxHash; not full ANGLE/include closure.",
+  "headers": [
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "adler32.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/adler32.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-adler32.c",
+      "sourceSha256": "e47831f9eaffc530e2f6f9720266d94e74eed9fe5c2082473d3afb9cf8880c13",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* adler32.c -- compute the Adler-32 checksum of a data stream\n * Copyright (C) 1995-2011, 2016 Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "c2f30f121fd430b99a0bc52aaa4d35080a3f8fff679250dd73063f24466d9bf1",
+      "byteOffset": 0,
+      "byteLength": 184
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "compress.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/compress.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-compress.c",
+      "sourceSha256": "6df7d075f084e8834cf7e188ab889e5390e80c744d11d2c0a7638d5bfd9e59db",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* compress.c -- compress a memory buffer\n * Copyright (C) 1995-2005, 2014, 2016 Jean-loup Gailly, Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "5224fb3fa511f6877c5e4e19ee1d69fbbf2672a302e00e6d5cf61542e33a0f61",
+      "byteOffset": 0,
+      "byteLength": 187
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "cpu_features.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/cpu_features.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-cpu_features.c",
+      "sourceSha256": "c1504072e83f8187aaaf73430ffb2464384b17e544eb2e243f4c3029d555fca7",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "CHROMIUM-BSD.txt"
+      ],
+      "header": "/* cpu_features.c -- Processor features detection.\n *\n * Copyright 2018 The Chromium Authors\n * Use of this source code is governed by a BSD-style license that can be\n * found in the Chromium source repository LICENSE file.\n */",
+      "headerSha256": "97de4036fca0608dae170975a78f31a0443c47cc027c57c9c093a7fdcf88cedd",
+      "byteOffset": 0,
+      "byteLength": 227
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "cpu_features.h",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/cpu_features.h?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-cpu_features.h",
+      "sourceSha256": "48f5b148756771ed44f3ed27a843e16a119ad71efbdf18af96bf53e58374db0a",
+      "selectedTranslationUnit": false,
+      "notices": [
+        "CHROMIUM-BSD.txt"
+      ],
+      "header": "/* cpu_features.h -- Processor features detection.\n *\n * Copyright 2018 The Chromium Authors\n * Use of this source code is governed by a BSD-style license that can be\n * found in the Chromium source repository LICENSE file.\n */",
+      "headerSha256": "19c125ef8fbe5b29f57c97e6f7fdbe74978fe69eccb658a1db4d030d0fcda70f",
+      "byteOffset": 0,
+      "byteLength": 227
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "crc32.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/crc32.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-crc32.c",
+      "sourceSha256": "95d5b6dcb855ef71d84688c16c3238ae7d2a37f01c1c5a842907d707da9a846f",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* crc32.c -- compute the CRC-32 of a data stream\n * Copyright (C) 1995-2022 Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n *\n * This interleaved implementation of a CRC makes use of pipelined multiple\n * arithmetic-logic units, commonly found in modern CPU cores. It is due to\n * Kadatch and Jenkins (2010). See doc/crc-doc.1.0.pdf in this distribution.\n */",
+      "headerSha256": "3eeee1a71dfcf9f48b131f76ef04e69bcc047b131bf16e2a14197d4b5ed07646",
+      "byteOffset": 0,
+      "byteLength": 397
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "crc32_simd.h",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/crc32_simd.h?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-crc32_simd.h",
+      "sourceSha256": "80688abed37fbff1b49079050954749f0a694b5b9998abdbf59019f65401208a",
+      "selectedTranslationUnit": false,
+      "notices": [
+        "CHROMIUM-BSD.txt"
+      ],
+      "header": "/* crc32_simd.h\n *\n * Copyright 2017 The Chromium Authors\n * Use of this source code is governed by a BSD-style license that can be\n * found in the Chromium source repository LICENSE file.\n */",
+      "headerSha256": "2554287d6363c11297f880c8e0c5625ee1fc39aba6049c921c0c349f4bf1d37d",
+      "byteOffset": 0,
+      "byteLength": 192
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "crc_folding.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/crc_folding.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-crc_folding.c",
+      "sourceSha256": "ec76325b7e4425a86ea0b1dc023ef140ee7f069f1067a587de135307971a1036",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/*\n * Compute the CRC32 using a parallelized folding approach with the PCLMULQDQ\n * instruction.\n *\n * A white paper describing this algorithm can be found at:\n * http://www.intel.com/content/dam/www/public/us/en/documents/white-papers/fast-crc-computation-generic-polynomials-pclmulqdq-paper.pdf\n *\n * Copyright (C) 2013 Intel Corporation. All rights reserved.\n * Authors:\n * \tWajdi Feghali   <wajdi.k.feghali@intel.com>\n * \tJim Guilford    <james.guilford@intel.com>\n * \tVinodh Gopal    <vinodh.gopal@intel.com>\n * \tErdinc Ozturk   <erdinc.ozturk@intel.com>\n * \tJim Kukunas     <james.t.kukunas@linux.intel.com>\n *\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "7048f8f2f1fc70231d1ec43a91ce905f57675da5b12ab814e79e1068bae32637",
+      "byteOffset": 0,
+      "byteLength": 694
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "deflate.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/deflate.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-deflate.c",
+      "sourceSha256": "0c1b88b40440632f7bf01498927a0d920d473b20796c96806cc4278c78d73211",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* deflate.c -- compress data using the deflation algorithm\n * Copyright (C) 1995-2023 Jean-loup Gailly and Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "afcbf07c2a701a239d54aadf95e490394f8297c20cd98318c52875892cd10db5",
+      "byteOffset": 0,
+      "byteLength": 196
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "deflate.h",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/deflate.h?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-deflate.h",
+      "sourceSha256": "992e434fa3a4fa335bc3be6df8f2bb3bd3ffab72e960e0e94d8f974671256892",
+      "selectedTranslationUnit": false,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* deflate.h -- internal compression state\n * Copyright (C) 1995-2018 Jean-loup Gailly\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "826690e9738064a2c1661312a7f242409aa0361ebd30282c7c52ae89286a2b6f",
+      "byteOffset": 0,
+      "byteLength": 164
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "google/compression_utils_portable.cc",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/google/compression_utils_portable.cc?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-google-compression_utils_portable.cc",
+      "sourceSha256": "5213dd083af3d7099251413e0fe8988ffe998b0dbee68722899910c480aea933",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "CHROMIUM-BSD.txt"
+      ],
+      "header": "/* compression_utils_portable.cc\n *\n * Copyright 2019 The Chromium Authors\n * Use of this source code is governed by a BSD-style license that can be\n * found in the Chromium source repository LICENSE file.\n */",
+      "headerSha256": "8c22d6b232d3b79f2f245ed14bddc38c63606a5487f2f0342a8d253debb5643f",
+      "byteOffset": 0,
+      "byteLength": 209
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "google/compression_utils_portable.h",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/google/compression_utils_portable.h?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-google-compression_utils_portable.h",
+      "sourceSha256": "ad6e83438a781734e0b8873b846b3cafae5ca31e1bf2c56a3d8c7ea2d9dc0c19",
+      "selectedTranslationUnit": false,
+      "notices": [
+        "CHROMIUM-BSD.txt"
+      ],
+      "header": "/* compression_utils_portable.h\n *\n * Copyright 2019 The Chromium Authors\n * Use of this source code is governed by a BSD-style license that can be\n * found in the Chromium source repository LICENSE file.\n */",
+      "headerSha256": "650f0589fd1ac279b92122f6fbded1b27272713ef98eba178f62e84d121bca7b",
+      "byteOffset": 0,
+      "byteLength": 208
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "gzclose.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/gzclose.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-gzclose.c",
+      "sourceSha256": "35ea6e991a63095f797d8c4cc25817fac7a7155c2ba7dcdbbf648f7871c7ea40",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* gzclose.c -- zlib gzclose() function\n * Copyright (C) 2004, 2010 Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "295cc4471eecfa68fdc048ce0109883dc260ec833716f5991f6f5d3bb71b65c6",
+      "byteOffset": 0,
+      "byteLength": 156
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "gzguts.h",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/gzguts.h?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-gzguts.h",
+      "sourceSha256": "c91befb36345470349d9e9c8069511933168711cb08260d2bedce4ab09d38bca",
+      "selectedTranslationUnit": false,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* gzguts.h -- zlib internal header definitions for gz* operations\n * Copyright (C) 2004-2019 Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "44d4facc58b4235ae92eb06e0926aaa3153330c34268d8ca680a0bf5f3571a88",
+      "byteOffset": 0,
+      "byteLength": 182
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "gzlib.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/gzlib.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-gzlib.c",
+      "sourceSha256": "519559321bfd46a0f3e36b8379b0b1c6390ddda2ed30f6126abacd018e889cc2",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* gzlib.c -- zlib functions common to reading and writing gzip files\n * Copyright (C) 2004-2019 Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "3db5c5d1604302eb78e38dcbb9bfbe05b618c612816cd8df45fa906c9e6139ad",
+      "byteOffset": 0,
+      "byteLength": 185
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "gzread.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/gzread.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-gzread.c",
+      "sourceSha256": "cc288dc27252399323e97c30a50803f5ec70757ea17be10306a13636093c7512",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* gzread.c -- zlib functions for reading gzip files\n * Copyright (C) 2004-2017 Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "2349b70268a88e11540c28587000795fa043c3a5180ec3a9b85bcdebc5e5115c",
+      "byteOffset": 0,
+      "byteLength": 168
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "gzwrite.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/gzwrite.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-gzwrite.c",
+      "sourceSha256": "469b1e58932ea11bdda2a153f6655f7b3c13254240fae157181b49ed1bc93b47",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* gzwrite.c -- zlib functions for writing gzip files\n * Copyright (C) 2004-2019 Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "e0115e7c4fdb5f1d1fdfa7cadebabcf157eabb8311c34aa09722a72c2bf41df7",
+      "byteOffset": 0,
+      "byteLength": 169
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "infback.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/infback.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-infback.c",
+      "sourceSha256": "dd28b080126b37ff08bea5cffd53a3d0703b32272d78b0f57f0f516ead2c29ce",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* infback.c -- inflate using a call-back interface\n * Copyright (C) 1995-2022 Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "1decc82f88d05b8fa904b5468000976d5904f457ab891142cbcb9bc752d3fc4a",
+      "byteOffset": 0,
+      "byteLength": 167
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "inffast.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/inffast.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-inffast.c",
+      "sourceSha256": "c43c280cf9539223886ca00cc81c80ba25ebe5f58d5bc8d13fc457d403addb6e",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* inffast.c -- fast decoding\n * Copyright (C) 1995-2017 Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "886d7660da32fa28245159025a8bca17d9a03b9efdae24d0a6317ec18a161f2d",
+      "byteOffset": 0,
+      "byteLength": 145
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "inffast.h",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/inffast.h?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-inffast.h",
+      "sourceSha256": "8fd2fe697f951e8508b98e8e4017faa0027e47e340cc62b9e4ae1a672af5cd04",
+      "selectedTranslationUnit": false,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* inffast.h -- header to use inffast.c\n * Copyright (C) 1995-2003, 2010 Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "fca828214f80f9d56bc371e322ff9ed2875a92880cec1b70ec710ca802a3093e",
+      "byteOffset": 0,
+      "byteLength": 161
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "inflate.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/inflate.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-inflate.c",
+      "sourceSha256": "69ea904d353e41a7f764f21f06c6fdab78da95c90d217f62c2f9810405658061",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* inflate.c -- zlib decompression\n * Copyright (C) 1995-2022 Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "ad03e45514e0ea4425864a27c5029329e552fac2622fc36837de03baf595a8bb",
+      "byteOffset": 0,
+      "byteLength": 150
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "inflate.h",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/inflate.h?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-inflate.h",
+      "sourceSha256": "e8d4a51b07694bf48cb91979c19974cf6a5ab0b8a09d26ec0d14df349230673e",
+      "selectedTranslationUnit": false,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* inflate.h -- internal inflate state definition\n * Copyright (C) 1995-2019 Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "30db5ebc2c6db6e4fb1aec7f0840ae0d10654636434211270b512a1eaf7b63f1",
+      "byteOffset": 0,
+      "byteLength": 165
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "inftrees.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/inftrees.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-inftrees.c",
+      "sourceSha256": "2e7d7960a326ca6726310937b7265cd8011c8c72c130905640caff7c43dc6cbb",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* inftrees.c -- generate Huffman trees for efficient decoding\n * Copyright (C) 1995-2023 Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "74ca75fcbdb89191fcfa10761f88b046b6b7ddc215780fe8e4b32ef6a4ff6417",
+      "byteOffset": 0,
+      "byteLength": 178
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "inftrees.h",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/inftrees.h?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-inftrees.h",
+      "sourceSha256": "f4d65649be4b44106d1c2974315131f7492fe114d5afa53ddcec6c84e7f93dd0",
+      "selectedTranslationUnit": false,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* inftrees.h -- header to use inftrees.c\n * Copyright (C) 1995-2005, 2010 Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "9d1e9e45eb1bb2c0e0d8ec53cafab192f2fdfca1a3ac20e3629ec2675d0b58c2",
+      "byteOffset": 0,
+      "byteLength": 163
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "trees.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/trees.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-trees.c",
+      "sourceSha256": "3062eaf9b2415cc8956d2b8ad2551584514fd8e5bcd5639279a2ed6d7b2fafdd",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* trees.c -- output deflated data using Huffman coding\n * Copyright (C) 1995-2021 Jean-loup Gailly\n * detect_data_type() function provided freely by Cosmin Truta, 2006\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "5f92d70ce8ed4a44c01f52ebcdf4604dfa823cd53ba8a551c36cfe8e0081d977",
+      "byteOffset": 0,
+      "byteLength": 246
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "uncompr.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/uncompr.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-uncompr.c",
+      "sourceSha256": "04dca5e31b3b8a17d1806426f66f0c539f4184d657e149d40be07070c6227b52",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* uncompr.c -- decompress a memory buffer\n * Copyright (C) 1995-2003, 2010, 2014, 2016 Jean-loup Gailly, Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "29e55fab87a039e162eadca6f3972c4380d931bc35de6f0615889c98aa2d9d64",
+      "byteOffset": 0,
+      "byteLength": 194
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "zconf.h",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/zconf.h?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-zconf.h",
+      "sourceSha256": "79405b41def1cef0f30fa068137aa44075cd4aeb83c8ecf5b3bebd11ef9f35b0",
+      "selectedTranslationUnit": false,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* zconf.h -- configuration of the zlib compression library\n * Copyright (C) 1995-2016 Jean-loup Gailly, Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "cae196ad6c0ef6eda2a9ce32c7890107dc81f3780c48aad15c668ec32906036e",
+      "byteOffset": 0,
+      "byteLength": 193
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "zlib.h",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/zlib.h?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-zlib.h",
+      "sourceSha256": "d6e12754edb0c019107c7560902c741eab10c15ced7e5f249e642b82c007c0bf",
+      "selectedTranslationUnit": false,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* zlib.h -- interface of the 'zlib' general purpose compression library\n  version 1.3.0.1, August xxth, 2023\n\n  Copyright (C) 1995-2023 Jean-loup Gailly and Mark Adler\n\n  This software is provided 'as-is', without any express or implied\n  warranty.  In no event will the authors be held liable for any damages\n  arising from the use of this software.\n\n  Permission is granted to anyone to use this software for any purpose,\n  including commercial applications, and to alter it and redistribute it\n  freely, subject to the following restrictions:\n\n  1. The origin of this software must not be misrepresented; you must not\n     claim that you wrote the original software. If you use this software\n     in a product, an acknowledgment in the product documentation would be\n     appreciated but is not required.\n  2. Altered source versions must be plainly marked as such, and must not be\n     misrepresented as being the original software.\n  3. This notice may not be removed or altered from any source distribution.\n\n  Jean-loup Gailly        Mark Adler\n  jloup@gzip.org          madler@alumni.caltech.edu\n\n\n  The data format used by the zlib library is described by RFCs (Request for\n  Comments) 1950 to 1952 in the files http://tools.ietf.org/html/rfc1950\n  (zlib format), rfc1951 (deflate format) and rfc1952 (gzip format).\n*/",
+      "headerSha256": "21766be322fbf3a85dec44b12abf62e177a1e0c6a712b1dd62aa31780064204b",
+      "byteOffset": 0,
+      "byteLength": 1328
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "zutil.c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/zutil.c?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-zutil.c",
+      "sourceSha256": "8ced40d8c88588811edd2bdb35b7439983d5e1f8e9e32b8a3b244731f3c317b7",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* zutil.c -- target dependent utility functions for the compression library\n * Copyright (C) 1995-2017 Jean-loup Gailly\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "f3eff289b6659160d0957a6c48ed7ca20820689e7a8d45070ed7145fbe40d5c1",
+      "byteOffset": 0,
+      "byteLength": 198
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "zutil.h",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/zutil.h?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-zutil.h",
+      "sourceSha256": "b8d30462b1125d2bb24fc7f20bd3c979f94415c1b0065addf898b7c5898630c4",
+      "selectedTranslationUnit": false,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "header": "/* zutil.h -- internal interface and configuration of the compression library\n * Copyright (C) 1995-2022 Jean-loup Gailly, Mark Adler\n * For conditions of distribution and use, see copyright notice in zlib.h\n */",
+      "headerSha256": "928cb07ef7100c33f9aab31df023def3a571f2271ba1481416017636dca7b2e8",
+      "byteOffset": 0,
+      "byteLength": 211
+    },
+    {
+      "component": "xxhash",
+      "sourcePath": "src/common/third_party/xxhash/xxhash.c",
+      "source": "https://chromium.googlesource.com/angle/angle/+/d8c00a9d42834118e90c3a8a7fb562bcf86a7145/src/common/third_party/xxhash/xxhash.c?format=TEXT",
+      "evidenceFile": "angle-legal/angle-xxhash.c",
+      "sourceSha256": "1f272cf1c2b5c5071204714da052b749993d0ba7328dee98694858ddc98e6902",
+      "selectedTranslationUnit": true,
+      "notices": [
+        "XXHASH-BSD.txt"
+      ],
+      "header": "/*\n*  xxHash - Fast Hash algorithm\n*  Copyright (C) 2012-2016, Yann Collet\n*\n*  BSD 2-Clause License (http://www.opensource.org/licenses/bsd-license.php)\n*\n*  Redistribution and use in source and binary forms, with or without\n*  modification, are permitted provided that the following conditions are\n*  met:\n*\n*  * Redistributions of source code must retain the above copyright\n*  notice, this list of conditions and the following disclaimer.\n*  * Redistributions in binary form must reproduce the above\n*  copyright notice, this list of conditions and the following disclaimer\n*  in the documentation and/or other materials provided with the\n*  distribution.\n*\n*  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n*  \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\n*  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\n*  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\n*  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\n*  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\n*  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\n*  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\n*  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n*  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\n*  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n*\n*  You can contact the author at :\n*  - xxHash homepage: http://www.xxhash.com\n*  - xxHash source repository : https://github.com/Cyan4973/xxHash\n*/",
+      "headerSha256": "73a2eac67d60a41e9671850e48aa5e3087c6781016535c633a434b1c265b970b",
+      "byteOffset": 0,
+      "byteLength": 1600
+    },
+    {
+      "component": "xxhash",
+      "sourcePath": "src/common/third_party/xxhash/xxhash.h",
+      "source": "https://chromium.googlesource.com/angle/angle/+/d8c00a9d42834118e90c3a8a7fb562bcf86a7145/src/common/third_party/xxhash/xxhash.h?format=TEXT",
+      "evidenceFile": "sources/angle-xxhash.h",
+      "sourceSha256": "b9dd4b48cd827d95e0ba1ce6d65b8cb986e2a1ae0fed51dcba59ced12a77c378",
+      "selectedTranslationUnit": false,
+      "notices": [
+        "XXHASH-BSD.txt"
+      ],
+      "header": "/*\n   xxHash - Extremely Fast Hash algorithm\n   Header File\n   Copyright (C) 2012-2016, Yann Collet.\n\n   BSD 2-Clause License (http://www.opensource.org/licenses/bsd-license.php)\n\n   Redistribution and use in source and binary forms, with or without\n   modification, are permitted provided that the following conditions are\n   met:\n\n       * Redistributions of source code must retain the above copyright\n   notice, this list of conditions and the following disclaimer.\n       * Redistributions in binary form must reproduce the above\n   copyright notice, this list of conditions and the following disclaimer\n   in the documentation and/or other materials provided with the\n   distribution.\n\n   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n   \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\n   LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\n   A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\n   OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\n   SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\n   LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\n   DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\n   THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n   (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\n   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\n   You can contact the author at :\n   - xxHash source repository : https://github.com/Cyan4973/xxHash\n*/",
+      "headerSha256": "4040f0c766acd6e58be54884212703c5282de483c9f9acf98c7dd415859b7687",
+      "byteOffset": 0,
+      "byteLength": 1585
+    }
+  ],
+  "examinedWithoutLegalHeader": [
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "crc32.h",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/crc32.h?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-crc32.h",
+      "sourceSha256": "9a2223575183ac2ee8a247f20bf3ac066e8bd0140369556bdbdffc777435749e",
+      "selectedTranslationUnit": false,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "observation": "Generated table header; leading comment has no copyright/license statement; generator attribution retained separately"
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "inffixed.h",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/inffixed.h?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-inffixed.h",
+      "sourceSha256": "237ba710f090e432b62ebf963bee8b302867e9691406b2d3f8ee89ee7bfef9b0",
+      "selectedTranslationUnit": false,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "observation": "Generated table header; leading comment has no copyright/license statement; generator attribution retained separately"
+    },
+    {
+      "component": "chromium-zlib",
+      "sourcePath": "trees.h",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/trees.h?format=TEXT",
+      "evidenceFile": "angle-legal/zlib-trees.h",
+      "sourceSha256": "bb0a9d3ca88ee00c81adb7c636e73b97085f6ef1b52d6d58edbe2b6dc3adeb4d",
+      "selectedTranslationUnit": false,
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt"
+      ],
+      "observation": "Generated table header; leading comment has no copyright/license statement; generator attribution retained separately"
+    }
+  ]
+}

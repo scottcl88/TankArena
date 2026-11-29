@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "partial; not distribution clearance",
+  "checkedDate": "2026-10-04",
+  "rustVersion": "1.97.0",
+  "rustSource": "2d8144b7880597b6e6d3dfd63a9a9efae3f533d3",
+  "target": "x86_64-pc-windows-msvc",
+  "llvmSource": "08c84e69a84d95936296dfcab0e38b34100725d5",
+  "staticLibrarySha256": "298e80ac2837631fd5ed6ebffee3f61d622725459d64aebe1a6693dde11878e7",
+  "channelManifest": {
+    "url": "https://static.rust-lang.org/dist/channel-rust-1.97.0.toml",
+    "sha256": "3804d2666f7c12ce64205baa69b6be52f910b45b158091013264beb7aa1de7f5"
+  },
+  "archives": [
+    {
+      "file": "rust-std-1.97.0-windows-msvc.tar.xz",
+      "url": "https://static.rust-lang.org/dist/2026-07-09/rust-std-1.97.0-x86_64-pc-windows-msvc.tar.xz",
+      "sha256": "da2c160b962b98b1603eda2120e608bd74e0baf56962fc32a7b5ea56b6fd6211"
+    },
+    {
+      "file": "rustc-1.97.0-windows-msvc.tar.xz",
+      "url": "https://static.rust-lang.org/dist/2026-07-09/rustc-1.97.0-x86_64-pc-windows-msvc.tar.xz",
+      "sha256": "32f62b4162c729c080d0f5fddc8386ae6d160bd493016e850c1dba26aa20a196"
+    }
+  ],
+  "objectEvidence": [
+    {
+      "rlib": "libcompiler_builtins-572e9bd37680df1d.rlib",
+      "rlibSha256": "7e3fb306aab521b6b73ae5441c73f574a97bebb6f94de54be35bbfa40363da20",
+      "objectMatches": 276,
+      "otherMatches": 0,
+      "samples": [
+        {
+          "officialMember": "compiler_builtins-572e9bd37680df1d.compiler_builtins.197e468d4b39e9e2-cgu.000.rcgu.o",
+          "accesskitMembers": [
+            "compiler_builtins-572e9bd37680df1d.compiler_builtins.197e468d4b39e9e2-cgu.000.rcgu.o"
+          ],
+          "sha256": "317d0b5a030d32fb7c74e004831ffe927ff2fc0cf50f197c11448053a0aae173",
+          "bytes": 85040,
+          "kind": "object"
+        },
+        {
+          "officialMember": "compiler_builtins-572e9bd37680df1d.compiler_builtins.197e468d4b39e9e2-cgu.001.rcgu.o",
+          "accesskitMembers": [
+            "compiler_builtins-572e9bd37680df1d.compiler_builtins.197e468d4b39e9e2-cgu.001.rcgu.o"
+          ],
+          "sha256": "8505bc8151159d96b91add0895fcd24917b9ee56bcdcce841d5637c2bab05676",
+          "bytes": 57063,
+          "kind": "object"
+        }
+      ]
+    },
+    {
+      "rlib": "libstd-24270508f4fdc995.rlib",
+      "rlibSha256": "7c30313feddcbc6da6bcfdd2989b2f3b77cb2b994f2ab0b2db3481be301d11f6",
+      "objectMatches": 0,
+      "otherMatches": 10,
+      "samples": [
+        {
+          "officialMember": "bcryptprimitives.dll",
+          "accesskitMembers": [
+            "bcryptprimitives.dll"
+          ],
+          "sha256": "474e8777c772c49d64e2413fe3954eed8c3057898fd979604d6485eddd426d66",
+          "bytes": 414,
+          "kind": "import/other record"
+        },
+        {
+          "officialMember": "bcryptprimitives.dll",
+          "accesskitMembers": [
+            "bcryptprimitives.dll"
+          ],
+          "sha256": "a85cc598f2453317eba127c7c2ee0f5d1500aec5df9682110fd645670a3fce42",
+          "bytes": 144,
+          "kind": "import/other record"
+        }
+      ]
+    }
+  ],
+  "noticeFiles": [
+    {
+      "path": "packaging/engine-build/rust-notices/LICENSE-MIT",
+      "sha256": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1",
+      "source": "https://static.rust-lang.org/dist/2026-07-09/rustc-1.97.0-x86_64-pc-windows-msvc.tar.xz"
+    },
+    {
+      "path": "packaging/engine-build/rust-notices/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "source": "https://static.rust-lang.org/dist/2026-07-09/rustc-1.97.0-x86_64-pc-windows-msvc.tar.xz"
+    },
+    {
+      "path": "packaging/engine-build/rust-notices/COPYRIGHT",
+      "sha256": "172020dbfd5b53a226dfde77616190a48dcff519b0bc0e6deb91a8450782c4af",
+      "source": "https://static.rust-lang.org/dist/2026-07-09/rustc-1.97.0-x86_64-pc-windows-msvc.tar.xz"
+    },
+    {
+      "path": "packaging/engine-build/rust-notices/COPYRIGHT-library.html",
+      "sha256": "0a65bb747c49c7bb816cbc7188319bd6e4e8d08091c1190b8a3c0971c47968ed",
+      "source": "https://static.rust-lang.org/dist/2026-07-09/rustc-1.97.0-x86_64-pc-windows-msvc.tar.xz"
+    },
+    {
+      "path": "packaging/engine-build/rust-notices/Unicode-3.0.txt",
+      "sha256": "f5062c9a188d81dfe66b56db4182dcf9e4b17c0d9b0d311a8e20b3a1b075c443",
+      "source": "https://github.com/rust-lang/rust/blob/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/LICENSES/Unicode-3.0.txt"
+    },
+    {
+      "path": "packaging/engine-build/rust-notices/compiler-builtins-LICENSE.txt",
+      "sha256": "ab6eec6caf0fa5775e411c7a8bc6a45c4ef2956b0980b157ab74fc5cd62a928b",
+      "source": "https://github.com/rust-lang/rust/blob/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/compiler-builtins/LICENSE.txt"
+    },
+    {
+      "path": "packaging/engine-build/rust-notices/libm-LICENSE.txt",
+      "sha256": "3823dda7cf046602f4b4e77ec8e227863dc4736037cc85bb33d9f19febe16bb7",
+      "source": "https://github.com/rust-lang/rust/blob/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/compiler-builtins/libm/LICENSE.txt"
+    },
+    {
+      "path": "packaging/engine-build/rust-notices/compiler-rt-LICENSE.txt",
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+      "source": "https://github.com/rust-lang/llvm-project/blob/08c84e69a84d95936296dfcab0e38b34100725d5/compiler-rt/LICENSE.TXT"
+    },
+    {
+      "path": "packaging/engine-build/rust-notices/compiler-rt-CREDITS.txt",
+      "sha256": "a9901f47a089da41e4690682d00ce4cedaa2baf41fedbe79beee366d43ac2461",
+      "source": "https://github.com/rust-lang/llvm-project/blob/08c84e69a84d95936296dfcab0e38b34100725d5/compiler-rt/CREDITS.TXT"
+    }
+  ],
+  "compilerBuiltins": {
+    "version": "0.1.160",
+    "licenseExpression": "MIT AND Apache-2.0 WITH LLVM-exception AND (MIT OR Apache-2.0)",
+    "source": "https://github.com/rust-lang/rust/blob/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/compiler-builtins/compiler-builtins/Cargo.toml",
+    "scope": "Exact in-tree variant; identically numbered crates.io package is not exact source proof"
+  },
+  "compilerFinding": {
+    "status": "supplied library remains affected; isolated rebuilt candidate mitigated: see fixed-engine-review.json",
+    "issue": "https://github.com/rust-lang/rust/issues/159035",
+    "fixedRelease": "1.97.1",
+    "announcement": "https://blog.rust-lang.org/2026/07/16/Rust-1.97.1/",
+    "description": "Critical x64 LLVM miscompilation; empty crate advisory queries do not clear compiler correctness"
+  },
+  "remaining": [
+    "Complete fixed-candidate runtime/source notice closure and reviewed promotion; shipped inputs unchanged",
+    "Complete file-level/runtime reachability and Mesa/ANGLE coverage",
+    "Reviewed catalog, clean-source player package and owner release gates"
+  ],
+  "objectEvidenceScope": "Identical archived member bytes; not complete final executable reachability or LTO code provenance",
+  "advisorySnapshots": [
+    {
+      "name": "hashbrown",
+      "version": "0.17.1",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "matchingEntries": 0,
+      "source": "https://api.github.com/advisories?ecosystem=rust&affects=hashbrown%400.17.1&per_page=100"
+    },
+    {
+      "name": "cfg-if",
+      "version": "1.0.4",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "matchingEntries": 0,
+      "source": "https://api.github.com/advisories?ecosystem=rust&affects=cfg-if%401.0.4&per_page=100"
+    },
+    {
+      "name": "rustc-demangle",
+      "version": "0.1.27",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "matchingEntries": 0,
+      "source": "https://api.github.com/advisories?ecosystem=rust&affects=rustc-demangle%400.1.27&per_page=100"
+    },
+    {
+      "name": "compiler_builtins",
+      "version": "0.1.160",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "matchingEntries": 0,
+      "source": "https://api.github.com/advisories?ecosystem=rust&affects=compiler_builtins%400.1.160&per_page=100"
+    }
+  ],
+  "advisoryScope": "Dated crate database observations only; in-tree compiler-builtins differs from published crate; excludes compiler bugs and unpublished findings"
+}

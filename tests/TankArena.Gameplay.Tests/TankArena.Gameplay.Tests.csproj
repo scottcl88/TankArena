@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../src/networking/HostInviteAddresses.cs" Link="Networking/HostInviteAddresses.cs" />
+    <Compile Include="../../src/preferences/PlayerPreferences.cs" Link="Preferences/PlayerPreferences.cs" />
+    <Compile Include="../../src/networking/SavedServerList.cs" Link="Networking/SavedServerList.cs" />
+    <Compile Include="../../src/networking/ServerOperatorCommand.cs" Link="Networking/ServerOperatorCommand.cs" />
+    <Compile Include="../../src/networking/ServerOperatorInbox.cs" Link="Networking/ServerOperatorInbox.cs" />
+    <Compile Include="../../src/networking/BuiltInMaps.cs" Link="Networking/BuiltInMaps.cs" />
+    <Compile Include="../../src/networking/ServerSettings.cs" Link="Networking/ServerSettings.cs" />
+    <Compile Include="../../src/networking/NetworkSmoothingRules.cs" Link="Networking/NetworkSmoothingRules.cs" />
+    <Compile Include="../../src/networking/NetworkIntentBuffer.cs" Link="Networking/NetworkIntentBuffer.cs" />
+    <Compile Include="../../src/networking/NetworkFireRequestGate.cs" Link="Networking/NetworkFireRequestGate.cs" />
+    <Compile Include="../../src/networking/PlayerSpawnSlots.cs" Link="Networking/PlayerSpawnSlots.cs" />
+    <Compile Include="../../src/networking/ConnectionProtocol.cs" Link="Networking/ConnectionProtocol.cs" />
+    <Compile Include="../../src/networking/FfaMatchRules.cs" Link="Networking/FfaMatchRules.cs" />
+    <Compile Include="../../src/networking/PlayerNameRules.cs" Link="Networking/PlayerNameRules.cs" />
+    <Compile Include="../../src/presentation/CombatToneSynthesis.cs" Link="Presentation/CombatToneSynthesis.cs" />
+    <Compile Include="../../src/gameplay/bots/BotPathRules.cs" Link="Gameplay/Bots/BotPathRules.cs" />
+    <Compile Include="../../src/gameplay/bots/BotDodgeRules.cs" Link="Gameplay/Bots/BotDodgeRules.cs" />
+    <Compile Include="../../src/gameplay/bots/BotAwarenessRules.cs" Link="Gameplay/Bots/BotAwarenessRules.cs" />
+    <Compile Include="../../src/gameplay/combat/SpawnSelectionRules.cs" Link="Gameplay/Combat/SpawnSelectionRules.cs" />
+    <Compile Include="../../src/gameplay/bots/BotRecoveryRules.cs" Link="Gameplay/Bots/BotRecoveryRules.cs" />
+    <Compile Include="../../src/gameplay/bots/BotSteeringRules.cs" Link="Gameplay/Bots/BotSteeringRules.cs" />
+    <Compile Include="../../src/gameplay/combat/TankLifecycleRules.cs" Link="Gameplay/Combat/TankLifecycleRules.cs" />
+    <Compile Include="../../src/gameplay/aim/TankAimMath.cs" Link="Gameplay/Aim/TankAimMath.cs" />
+    <Compile Include="../../src/gameplay/input/TankInputIntent.cs" Link="Gameplay/Input/TankInputIntent.cs" />
+    <Compile Include="../../src/gameplay/movement/TankJumpMath.cs" Link="Gameplay/Movement/TankJumpMath.cs" />
+    <Compile Include="../../src/gameplay/movement/TankMotorMath.cs" Link="Gameplay/Movement/TankMotorMath.cs" />
+    <Compile Include="../../src/gameplay/weapons/TankWeaponRules.cs" Link="Gameplay/Weapons/TankWeaponRules.cs" />
+    <Compile Include="../../src/gameplay/weapons/ProjectileRicochetMath.cs" Link="Gameplay/Weapons/ProjectileRicochetMath.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,52 @@
+--- a/src/compiler/translator/ParseContext.cpp
++++ b/src/compiler/translator/ParseContext.cpp
+@@ -240,6 +240,27 @@
+         default:
+             return false;
+     }
++}
++
++bool IsSamplerOrStructWithOnlySamplers(const TType *type)
++{
++    if (IsSampler(type->getBasicType()))
++    {
++        return true;
++    }
++    const TStructure *structure = type->getStruct();
++    if (structure == nullptr)
++    {
++        return false;
++    }
++    for (const TField *field : structure->fields())
++    {
++        if (!IsSamplerOrStructWithOnlySamplers(field->type()))
++        {
++            return false;
++        }
++    }
++    return true;
+ }
+ }  // namespace
+ 
+@@ -6564,18 +6585,18 @@
+     }
+ 
+     // To simplify pulling samplers out of structs, reorder the struct fields to put the samplers at
+-    // the end.
++    // the end.  Structures that *only* contain samplers are also put last.
+     TFieldList *reorderedFields = new TFieldList;
+     for (TField *field : *fieldList)
+     {
+-        if (!IsSampler(field->type()->getBasicType()))
++        if (!IsSamplerOrStructWithOnlySamplers(field->type()))
+         {
+             reorderedFields->push_back(field);
+         }
+     }
+     for (TField *field : *fieldList)
+     {
+-        if (IsSampler(field->type()->getBasicType()))
++        if (IsSamplerOrStructWithOnlySamplers(field->type()))
+         {
+             reorderedFields->push_back(field);
+         }

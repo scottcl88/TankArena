@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "checkedDate": "2026-10-05",
+  "reviewStatus": "partial; not distribution clearance",
+  "zlibRevision": "c2469fdd73f192383d2d94288da0ff5b9a3869f5",
+  "angleRevision": "d8c00a9d42834118e90c3a8a7fb562bcf86a7145",
+  "primarySnapshots": [
+    {
+      "file": "zlib-audit.pdf",
+      "source": "https://ostif.org/wp-content/uploads/2026/01/ZLB-01-zlib_OSTIF-Audit-Public-RC1.1.pdf",
+      "sha256": "4a9ce7558a73ff19e4d1db832453850617257fca5c757388f4ba37f23da88999",
+      "evidenceFile": "angle-advisory-review/zlib-audit.pdf"
+    },
+    {
+      "file": "CVE-2025-6558.json",
+      "source": "https://api.github.com/repos/CVEProject/cvelistV5/contents/cves/2025/6xxx/CVE-2025-6558.json",
+      "sha256": "7fbb0049940b7f8a7dac42ee9f5137f68cfb99c43e16125342006a9a10c6937a",
+      "evidenceFile": "angle-advisory-review/CVE-2025-6558.json"
+    },
+    {
+      "file": "CVE-2025-10502.json",
+      "source": "https://api.github.com/repos/CVEProject/cvelistV5/contents/cves/2025/10xxx/CVE-2025-10502.json",
+      "sha256": "c9abc542e204f6daf57be17aa9495c2f726ae1f4cf44d0fea645911fdfb904af",
+      "evidenceFile": "angle-advisory-review/CVE-2025-10502.json"
+    },
+    {
+      "file": "CVE-2026-95350.json",
+      "source": "https://api.github.com/repos/CVEProject/cvelistV5/contents/cves/2026/95xxx/CVE-2026-95350.json",
+      "sha256": "9905e0dd5fc15cf4808a483831f74b8f7e0bd380ff26d9537845f35e4b441465",
+      "evidenceFile": "angle-advisory-review/CVE-2026-95350.json"
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "file": "angle-legal/zlib-crc32.c",
+      "sha256": "95d5b6dcb855ef71d84688c16c3238ae7d2a37f01c1c5a842907d707da9a846f"
+    },
+    {
+      "file": "angle-legal/zlib-inflate.c",
+      "sha256": "69ea904d353e41a7f764f21f06c6fdab78da95c90d217f62c2f9810405658061"
+    },
+    {
+      "file": "angle-legal/zlib-deflate.c",
+      "sha256": "0c1b88b40440632f7bf01498927a0d920d473b20796c96806cc4278c78d73211"
+    },
+    {
+      "file": "angle-legal/zlib-gzwrite.c",
+      "sha256": "469b1e58932ea11bdda2a153f6655f7b3c13254240fae157181b49ed1bc93b47"
+    },
+    {
+      "file": "angle-legal/zlib-infback.c",
+      "sha256": "dd28b080126b37ff08bea5cffd53a3d0703b32272d78b0f57f0f516ead2c29ce"
+    },
+    {
+      "file": "angle-legal/zlib-zconf.h",
+      "sha256": "79405b41def1cef0f30fa068137aa44075cd4aeb83c8ecf5b3bebd11ef9f35b0"
+    }
+  ],
+  "zlibAuditDispositions": [
+    {
+      "id": "ZLB-01-001",
+      "disposition": "Legacy formatting branches remain in source; supplied gzwrite object contains vsnprintf; corresponding public functions absent from both candidate maps. Not a source patch or complete compiler-path proof."
+    },
+    {
+      "id": "ZLB-01-002",
+      "disposition": "Fork retains signed-shift loop without negative-length rejection; implicated combine functions absent from both candidate maps. Source issue remains; no game trigger established."
+    },
+    {
+      "id": "ZLB-01-003",
+      "disposition": "Fork retains whole-window inflateCopy; implicated function absent from both candidate maps. Source issue remains; no game trigger established."
+    },
+    {
+      "id": "ZLB-01-004",
+      "disposition": "BUILDFIXED branch remains in source. Supplied inflate/infback objects contain lenfix/distfix names and no virgin name; wrapper does not request BUILDFIXED. Configuration evidence, not full preprocessing proof."
+    },
+    {
+      "id": "ZLB-01-010",
+      "disposition": "Fork retains whole-window deflateCopy; implicated function absent from both candidate maps. Source issue remains; no game trigger established."
+    }
+  ],
+  "angleCnaRecords": [
+    {
+      "id": "CVE-2025-6558",
+      "assigner": "Chrome",
+      "published": "2025-07-15T18:12:36.848Z",
+      "updated": "2026-10-01T01:35:11.329Z",
+      "vendor": "Google",
+      "product": "Chrome",
+      "fixedChromeVersion": "138.0.7204.157",
+      "disposition": "exact ANGLE fix/backend mapping pending; Chrome version is not a standalone library version",
+      "platformObservation": "Standalone Windows candidate applicability not established",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-6558"
+    },
+    {
+      "id": "CVE-2025-10502",
+      "assigner": "Chrome",
+      "published": "2025-09-24T16:17:13.365Z",
+      "updated": "2026-02-26T17:48:06.584Z",
+      "vendor": "Google",
+      "product": "Chrome",
+      "fixedChromeVersion": "140.0.7339.185",
+      "disposition": "exact ANGLE fix/backend mapping pending; Chrome version is not a standalone library version",
+      "platformObservation": "Standalone Windows candidate applicability not established",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2025-10502"
+    },
+    {
+      "id": "CVE-2026-95350",
+      "assigner": "Chrome",
+      "published": "2026-09-29T17:31:34.841Z",
+      "updated": "2026-09-30T03:55:48.617Z",
+      "vendor": "Google",
+      "product": "Chrome",
+      "fixedChromeVersion": "154.0.8037.57",
+      "disposition": "exact ANGLE fix/backend mapping pending; Chrome version is not a standalone library version",
+      "platformObservation": "CNA description specifies Android; Windows candidate applicability not established",
+      "source": "https://www.cve.org/CVERecord?id=CVE-2026-95350"
+    }
+  ],
+  "candidateMapEvidence": [
+    {
+      "target": "editor",
+      "mapPath": ".godot/engine-build/accesskit-fixed/engine-linkage-proof/godot.windows.editor.x86_64.mono.map",
+      "mapSha256": "b3da5c466a534798cf4d803bfe271b8d0e0728d99a284f055e9c9ee664b3f1da",
+      "ordinaryPath": ".godot/gsrc/bin/godot.windows.editor.x86_64.mono.exe",
+      "ordinarySha256": "6e40223e348dfd03f137ed7a21c8104e0c46ad381cdd52082e2129ccee4928f9",
+      "diagnosticPath": ".godot/engine-build/accesskit-fixed/engine-linkage-proof/godot.windows.editor.x86_64.mono.exe",
+      "diagnosticSha256": "e2daed9169d2923b6b16f1d0860f855294fc5b00c06d842f8ae0a0b6e11e51a1",
+      "textSection": {
+        "rva": 4096,
+        "rawSize": 103839744,
+        "sha256": "34aac5fe8a8766a677eeb15f35e5486c405eb986ddd0ed87337cb4aa95faabb0"
+      },
+      "observedSymbols": {
+        "Cr_z_crc32_combine64": 0,
+        "Cr_z_crc32_combine_gen64": 0,
+        "Cr_z_inflateCopy": 0,
+        "Cr_z_deflateCopy": 0,
+        "Cr_z_gzprintf": 0,
+        "Cr_z_gzvprintf": 0
+      },
+      "positiveControls": {
+        "Cr_z_inflate": 1,
+        "Cr_z_deflate": 1
+      }
+    },
+    {
+      "target": "template_release",
+      "mapPath": ".godot/engine-build/accesskit-fixed/engine-linkage-proof/godot.windows.template_release.x86_64.mono.map",
+      "mapSha256": "c385478944bec4b5356c69155b4839af6de648d4142d0a54a15092190bb00a63",
+      "ordinaryPath": ".godot/gsrc/bin/godot.windows.template_release.x86_64.mono.exe",
+      "ordinarySha256": "af06681f1fe2c411e78bf1f63cd7eb9ad01d2db1b51040de295dda7616334e96",
+      "diagnosticPath": ".godot/engine-build/accesskit-fixed/engine-linkage-proof/godot.windows.template_release.x86_64.mono.exe",
+      "diagnosticSha256": "ac6f8eaae05b2fa25a9c992acc7635a05bbba79d51073c080c7fb2fdeb92d9b0",
+      "textSection": {
+        "rva": 4096,
+        "rawSize": 55710720,
+        "sha256": "b2194983321490071cb9f375fcf9df7ca9cb4fba3ea27c559267a0790f1e0c24"
+      },
+      "observedSymbols": {
+        "Cr_z_crc32_combine64": 0,
+        "Cr_z_crc32_combine_gen64": 0,
+        "Cr_z_inflateCopy": 0,
+        "Cr_z_deflateCopy": 0,
+        "Cr_z_gzprintf": 0,
+        "Cr_z_gzvprintf": 0
+      },
+      "positiveControls": {
+        "Cr_z_inflate": 1,
+        "Cr_z_deflate": 1
+      }
+    }
+  ],
+  "scope": "Dated representative Chrome CNA records and five zlib audit findings; symbol absence and configuration observations are limited evidence, not exhaustive advisory or code reachability clearance.",
+  "remaining": [
+    "Map exact ANGLE fixes/backends for pending Chrome CNA records and extend current advisory coverage",
+    "Resolve source-pattern zlib findings for reusable library inputs or preserve bounded candidate-specific reachability dispositions",
+    "Finish included-header/provider/generated-input, Mesa and fixed Rust runtime notice review",
+    "Reviewed catalog, clean-source package and owner release gates"
+  ]
+}

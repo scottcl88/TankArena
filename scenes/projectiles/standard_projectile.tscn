@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/weapons/StandardProjectile.cs" id="1_projectile"]
+
+[sub_resource type="StandardMaterial3D" id="Material_projectile"]
+shading_mode = 0
+albedo_color = Color(1, 0.62, 0.12, 1)
+emission_enabled = true
+emission = Color(1, 0.35, 0.04, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="SphereMesh" id="Mesh_projectile"]
+material = SubResource("Material_projectile")
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="BoxMesh" id="Mesh_tracer"]
+material = SubResource("Material_projectile")
+size = Vector3(0.12, 0.12, 0.85)
+
+[sub_resource type="SphereShape3D" id="Shape_projectile"]
+radius = 0.18
+
+[node name="StandardProjectile" type="CharacterBody3D" groups=["radar_projectiles"]]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_projectile")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_projectile")
+
+[node name="Tracer" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.48)
+mesh = SubResource("Mesh_tracer")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.42, 0.08, 1)
+light_energy = 0.65
+omni_range = 2.5
+shadow_enabled = false
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_projectile")

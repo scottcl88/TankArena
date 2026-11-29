@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "checkedDate": "2026-10-05",
+  "reviewStatus": "partial; not distribution clearance",
+  "release": "chromium/7219",
+  "wrapperRevision": "c7c2bb9a034bc6e31379a987fb2f461d31ec9362",
+  "angleRevision": "d8c00a9d42834118e90c3a8a7fb562bcf86a7145",
+  "zlibRevision": "c2469fdd73f192383d2d94288da0ff5b9a3869f5",
+  "zlibVersion": "1.3.0.1-motley",
+  "zlibLicenseFileVersion": "1.2.12",
+  "chromiumNoticeRevision": "9b7bd962087a6e6c670bfd73f83a5033f690f199",
+  "chromiumNoticeScope": "Referenced repository BSD notice pinned to Chromium 139.0.7219.0; this is notice provenance, not a claim that the full Chromium source revision built this zlib library",
+  "archive": {
+    "path": ".godot/engine-build/archives/godot-angle-static-x86_64-msvc-release.zip",
+    "sha256": "ccca7ac3d989858f853ad1a84d1a791f10ae5ced0b3b88cadc27204ffe34147b",
+    "extractedPath": ".godot/engine-build/deps/angle"
+  },
+  "libraries": [
+    {
+      "path": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "sha256": "4212a16caf5617e75f417387b90459180f6de976d7e33d6a077c629ca04b72ef",
+      "archiveMembers": 372
+    },
+    {
+      "path": ".godot/engine-build/deps/angle/libEGL.windows.x86_64.lib",
+      "sha256": "4a5f10be525d991e3d5817ee8449335d46c07a5a7471b4468ed6b4b2cfc54f46",
+      "archiveMembers": 2
+    },
+    {
+      "path": ".godot/engine-build/deps/angle/libGLES.windows.x86_64.lib",
+      "sha256": "9de20eea788b323b76b338a724489eda23cd59b08d984ecac8ca9db2b32f24d3",
+      "archiveMembers": 13
+    }
+  ],
+  "wrapperFiles": [
+    {
+      "file": "SConstruct",
+      "sha256": "97497a3c40ba35ac9d9f1739575755ef1452b4b6f0a852f2151d49ec480b167a",
+      "source": "https://github.com/godotengine/godot-angle-static/blob/c7c2bb9a034bc6e31379a987fb2f461d31ec9362/SConstruct"
+    },
+    {
+      "file": "gitmodules",
+      "sha256": "20a3dbdf04badd9f74ffbd230e1d6c6000bea45cba8ac8c0fe4299eb7e0ba353",
+      "source": "https://github.com/godotengine/godot-angle-static/blob/c7c2bb9a034bc6e31379a987fb2f461d31ec9362/.gitmodules"
+    }
+  ],
+  "components": [
+    {
+      "name": "wrapper",
+      "license": "MIT",
+      "notices": [
+        "WRAPPER-MIT.txt"
+      ]
+    },
+    {
+      "name": "angle",
+      "license": "BSD-3-Clause",
+      "notices": [
+        "ANGLE-BSD.txt",
+        "ANGLE-AUTHORS.txt",
+        "BISON-GPL.txt",
+        "BISON-PARSER-NOTICE.txt"
+      ]
+    },
+    {
+      "name": "chromium-zlib",
+      "license": "Zlib; selected Chromium additions BSD-3-Clause",
+      "notices": [
+        "ZLIB-LICENSE.txt",
+        "ZLIB-HEADER.txt",
+        "CHROMIUM-BSD.txt"
+      ]
+    },
+    {
+      "name": "xxhash",
+      "license": "BSD-2-Clause",
+      "notices": [
+        "XXHASH-BSD.txt"
+      ]
+    }
+  ],
+  "noticeFiles": [
+    {
+      "path": "packaging/engine-build/angle-notices/WRAPPER-MIT.txt",
+      "sha256": "26a5b210d90760156ce886267ce9df235787dcc6cebfd7ecd95ef5b6fdcc95bf",
+      "source": "https://github.com/godotengine/godot-angle-static/blob/c7c2bb9a034bc6e31379a987fb2f461d31ec9362/LICENSE.md",
+      "evidenceFile": "angle-legal/wrapper-LICENSE.md",
+      "retention": "complete upstream notice bytes"
+    },
+    {
+      "path": "packaging/engine-build/angle-notices/ANGLE-BSD.txt",
+      "sha256": "bf4da21bd20bcfb5b60b7ecc67fa864a79be049e21d6178076887f178dd6c71a",
+      "source": "https://chromium.googlesource.com/angle/angle/+/d8c00a9d42834118e90c3a8a7fb562bcf86a7145/LICENSE",
+      "evidenceFile": "angle-legal/angle-LICENSE",
+      "retention": "complete upstream notice bytes"
+    },
+    {
+      "path": "packaging/engine-build/angle-notices/ZLIB-LICENSE.txt",
+      "sha256": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/LICENSE",
+      "evidenceFile": "angle-legal/zlib-LICENSE",
+      "retention": "complete upstream notice bytes"
+    },
+    {
+      "path": "packaging/engine-build/angle-notices/ZLIB-HEADER.txt",
+      "sha256": "21766be322fbf3a85dec44b12abf62e177a1e0c6a712b1dd62aa31780064204b",
+      "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/c2469fdd73f192383d2d94288da0ff5b9a3869f5/zlib.h",
+      "evidenceFile": "angle-legal/zlib-zlib.h",
+      "retention": "leading comment bytes only",
+      "byteOffset": 0,
+      "byteLength": 1328
+    },
+    {
+      "path": "packaging/engine-build/angle-notices/XXHASH-BSD.txt",
+      "sha256": "4040f0c766acd6e58be54884212703c5282de483c9f9acf98c7dd415859b7687",
+      "source": "https://chromium.googlesource.com/angle/angle/+/d8c00a9d42834118e90c3a8a7fb562bcf86a7145/src/common/third_party/xxhash/xxhash.h",
+      "evidenceFile": "sources/angle-xxhash.h",
+      "retention": "leading comment bytes only",
+      "byteOffset": 0,
+      "byteLength": 1585
+    },
+    {
+      "path": "packaging/engine-build/angle-notices/CHROMIUM-BSD.txt",
+      "sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b",
+      "source": "https://chromium.googlesource.com/chromium/src/+/9b7bd962087a6e6c670bfd73f83a5033f690f199/LICENSE",
+      "evidenceFile": "angle-legal/chromium-LICENSE",
+      "retention": "complete upstream notice bytes"
+    },
+    {
+      "path": "packaging/engine-build/angle-notices/ANGLE-AUTHORS.txt",
+      "sha256": "40badee5ee563bb52300038fb96c900605632ba38c6d599f4ab9e5ecafafcc1f",
+      "source": "https://github.com/google/angle/blob/d8c00a9d42834118e90c3a8a7fb562bcf86a7145/AUTHORS",
+      "sourceArchiveMember": "AUTHORS",
+      "retention": "complete upstream notice bytes"
+    },
+    {
+      "path": "packaging/engine-build/angle-notices/BISON-GPL.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "source": "https://github.com/google/angle/blob/d8c00a9d42834118e90c3a8a7fb562bcf86a7145/tools/flex-bison/third_party/skeletons/LICENSE",
+      "sourceArchiveMember": "tools/flex-bison/third_party/skeletons/LICENSE",
+      "retention": "complete upstream notice bytes"
+    },
+    {
+      "path": "packaging/engine-build/angle-notices/BISON-PARSER-NOTICE.txt",
+      "sha256": "f6cdfc334399cbca9e3f7620d7227e8cee96a22c07507635a0f22ec3b80eda11",
+      "source": "https://github.com/google/angle/blob/d8c00a9d42834118e90c3a8a7fb562bcf86a7145/src/compiler/translator/glslang_tab_autogen.cpp",
+      "sourceArchiveMember": "src/compiler/translator/glslang_tab_autogen.cpp",
+      "retention": "exact legal comment blocks, separated by two LF bytes"
+    }
+  ],
+  "attributions": {
+    "path": "packaging/engine-build/angle-attributions.json",
+    "sha256": "07ed0710a7fa5d6dc1d2412e6e4a5e957a5daf912a72b7c7b96d0b20029306ad",
+    "legalHeaders": 31,
+    "generatedHeadersExamined": 3
+  },
+  "selectedZlibSources": [
+    "google/compression_utils_portable.cc",
+    "adler32.c",
+    "compress.c",
+    "cpu_features.c",
+    "crc_folding.c",
+    "crc32.c",
+    "deflate.c",
+    "gzclose.c",
+    "gzlib.c",
+    "gzread.c",
+    "gzwrite.c",
+    "infback.c",
+    "inffast.c",
+    "inflate.c",
+    "inftrees.c",
+    "trees.c",
+    "uncompr.c",
+    "zutil.c"
+  ],
+  "objectEvidence": [
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\zutil.windows.x86_64.obj",
+      "sha256": "a4e0518b4e0c6dd069076383fc9f00996edc1e9dee6f9e4a6caf38720b1d8707",
+      "bytes": 3045
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\uncompr.windows.x86_64.obj",
+      "sha256": "ccf7c8e6531dd1ffc450d108b06925d5dd39e7a8b899ac595d71b64be72aebbb",
+      "bytes": 4574
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\trees.windows.x86_64.obj",
+      "sha256": "2d8eb514ee01fc8c516a66a3d57c6603ae2ac4e902d3eb782022c7ace755dd01",
+      "bytes": 23312
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\inftrees.windows.x86_64.obj",
+      "sha256": "ec379ddb8b7ebdeadbec5c8d619c8d108880c1da7219e8170c9ed3c3172a0bc6",
+      "bytes": 5487
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\inflate.windows.x86_64.obj",
+      "sha256": "2193c65714986bb4bc084481c2a8621bf76b0429d9d6ae5ab2eefbc070e681e0",
+      "bytes": 28123
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\inffast.windows.x86_64.obj",
+      "sha256": "cb64d5c6cec387184b5e1c8a5de317f507e81241cbdc121f41609d8875c482e1",
+      "bytes": 2809
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\infback.windows.x86_64.obj",
+      "sha256": "93eac01563b8c09a208108ee8dd1e9928801648681b5498e3bca3c757433ac5d",
+      "bytes": 13941
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\gzwrite.windows.x86_64.obj",
+      "sha256": "0a4675161d53d40154eba68c4b18b635b9ab2c6dc6c359274ce68d30706e2723",
+      "bytes": 14752
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\gzread.windows.x86_64.obj",
+      "sha256": "98e9b441c57be8e5478ce0056dd0cd67debcf6b0c77e315bbdd309081001dbf9",
+      "bytes": 13098
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\gzlib.windows.x86_64.obj",
+      "sha256": "b847fd2c8d5eb6b009e42f9eb48e06685cb79ef60efb32816b1c4f632eb6618f",
+      "bytes": 13005
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\gzclose.windows.x86_64.obj",
+      "sha256": "9ab90a4713f9b3fa9741973472dc1e6bcaa3acf2d27075da72127909dead59ba",
+      "bytes": 773
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\deflate.windows.x86_64.obj",
+      "sha256": "a6a7896d28548bde942472f2004677757cb19c2286cde28f301ef970812190b2",
+      "bytes": 36948
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\crc32.windows.x86_64.obj",
+      "sha256": "d9f2242d9b55f4c7dc2f1dd21af85a5b4bef511476ec1faaf51ee54117f7bb2c",
+      "bytes": 19236
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\crc_folding.windows.x86_64.obj",
+      "sha256": "d4021a0c0349681dfe9e16ee980eaebdc2b84cfcc1bc8d2910f773e55b06588c",
+      "bytes": 549
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\cpu_features.windows.x86_64.obj",
+      "sha256": "b97e0b2a395e74254709cd41d05e5d1e6a2ae6ae86a3a81fe8407e9d3464eba2",
+      "bytes": 2425
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\compress.windows.x86_64.obj",
+      "sha256": "f788ecf1aea74a11fd54310b8064ccd61f2443b50f7f54d766ba5602e2717745",
+      "bytes": 2418
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\adler32.windows.x86_64.obj",
+      "sha256": "910116440d62cd94c0e86daac9be28b77aed65e9fd3d76a3e127e83b245f3930",
+      "bytes": 2442
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "third_party\\zlib\\google\\compression_utils_portable.windows.x86_64.obj",
+      "sha256": "c252920c05042bb47b741e964cbb2e23205ca2ea44c1fca8e31ab8c73a38c007",
+      "bytes": 11260
+    },
+    {
+      "library": ".godot/engine-build/deps/angle/libANGLE.windows.x86_64.lib",
+      "member": "angle\\src\\common\\third_party\\xxhash\\xxhash.windows.x86_64.obj",
+      "sha256": "b63f0af0483e70871082ae2239807d2dc969a279ce5ca26c163e73a489be7f67",
+      "bytes": 31212
+    }
+  ],
+  "objectEvidenceScope": "Corresponding named objects in exact supplied static library; not byte-for-byte source reconstruction or proof that every object is reachable in final executables",
+  "remaining": [
+    "Complete ANGLE included-header/generated-input/external-provider notices and runtime reachability; compiled translation units mapped",
+    "Review exact Chromium zlib fork and ANGLE advisories; do not substitute a plain upstream zlib version query",
+    "Complete Mesa and fixed Rust runtime notice closure",
+    "Reviewed catalog, clean-source player package and owner release gates"
+  ],
+  "sourceReview": {
+    "path": "packaging/engine-build/angle-source-attributions.json",
+    "sha256": "21d97b065423803a5248f5585f51a88abb899c0db0c00482b699d89f35851e9a",
+    "translationUnits": 369,
+    "legalComments": 23,
+    "sourceArchive": {
+      "source": "https://codeload.github.com/google/angle/tar.gz/d8c00a9d42834118e90c3a8a7fb562bcf86a7145",
+      "revision": "d8c00a9d42834118e90c3a8a7fb562bcf86a7145",
+      "sha256": "7dbaedb4bcac9fcd364605a3ce4d63a119c314e5e74c5fd50b2054e6478ce029",
+      "bytes": 15478882,
+      "evidenceFile": "angle-source-review/angle.tar.gz"
+    },
+    "wrapperArchive": {
+      "source": "https://codeload.github.com/godotengine/godot-angle-static/tar.gz/c7c2bb9a034bc6e31379a987fb2f461d31ec9362",
+      "revision": "c7c2bb9a034bc6e31379a987fb2f461d31ec9362",
+      "sha256": "c1b7905dfee8edce461e539eaf510e751a12e289ca3c2098a92cd37ec8e79769",
+      "bytes": 21206,
+      "evidenceFile": "angle-source-review/wrapper.tar.gz"
+    }
+  },
+  "advisoryReview": {
+    "path": "packaging/engine-build/angle-advisory-review.json",
+    "sha256": "82ab002d5f1edf15c98b4ab2e04155b8188466313f18e7de12271e58505058d6",
+    "auditFindings": 5,
+    "cnaRecords": 3
+  },
+  "fixReview": {
+    "path": "packaging/engine-build/angle-fix-review.json",
+    "sha256": "6c6316e9539ba151fe07ebf74da82b9a1f2abf2621ba29796010bb72aee32ac8",
+    "mappings": 3,
+    "commits": 4
+  }
+}

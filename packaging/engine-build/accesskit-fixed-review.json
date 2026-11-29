@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "checkedDate": "2026-10-04",
+  "status": "rebuilt component integrated into isolated editor/template; locally validated; distribution review pending",
+  "build": {
+    "completed": true,
+    "purpose": "isolated candidate; native integration and distribution review pending",
+    "sourceRevision": "826d672661f9453c8b269ab3946dbcbae6300555",
+    "inputManifestSha256": "cfc2ec926c1ebe945389a11fdb44287a1bc1e0d21cbbc9e89acab0e5fcb755f8",
+    "buildScriptSha256": "b23d997cd4fe2f7f811079cb0715b5fd26819a8fc8cd2e053d4b463fa7573c13",
+    "verifierSha256": "22c8080cbfda5f9b3e1d017b9658d400d180069d4b83e88df797dc5d70947624",
+    "compiler": [
+      "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+      "binary: rustc",
+      "commit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452",
+      "commit-date: 2026-07-14",
+      "host: x86_64-pc-windows-msvc",
+      "release: 1.97.1",
+      "LLVM version: 22.1.6"
+    ],
+    "linkerSha256": "610aae3d74a66fa5ef54cac5df8ea8bcbb1fdd2a3db9087eb92088bd395eaf34",
+    "arguments": [
+      "rustc",
+      "--target",
+      "x86_64-pc-windows-msvc",
+      "--release",
+      "--frozen",
+      "--lib",
+      "--crate-type",
+      "staticlib"
+    ],
+    "startedUtc": "2026-10-05T02:05:47.9441157Z",
+    "librarySha256": "cac98942e8f514413849caaa96872e2465ff94a72528f1226236bfd768a1075e",
+    "libraryBytes": 9162754,
+    "selectedCrates": 22,
+    "finishedUtc": "2026-10-05T02:05:48.2518120Z"
+  },
+  "headerSha256": "c7e0dff6b97ba5793d5a092d6ef817d5a4ec5ffe409345f5927fc0da4b06cf61",
+  "namedExports": {
+    "status": "named export set identical",
+    "exports": 445,
+    "namesSha256": "df17df9ebb76b5d512ce961dc3861fff47bd1c4966a7fe1014d3f6448b0bc223",
+    "scope": "Named exports only; not layout/calling convention/behavior validation",
+    "baselineDllSha256": "b81d343d24eb0245825e81caad72eb63c3174883076316b0dd4b7735c084a9ae",
+    "fixedDiagnosticDllSha256": "73cf1391a247c4d51dc3b72c536d12f85cb98e14d9bbc9b26877c5612e34ea04"
+  },
+  "staticAbiProbe": {
+    "baseline": "pass",
+    "fixed": "pass",
+    "iterations": 1000,
+    "scope": "Node allocation/UTF-8 label ownership/clear/free and struct-by-value affine scale/inverse; not Windows UI Automation or full engine integration",
+    "probeSha256": "cc0f81c994de0004b32579d4266daf5aa8477866bed89fdcdde013ed2bfee750",
+    "runnerSha256": "4693835b277163484acaa86df54da55888716617957496c08c20702d60e2b959"
+  },
+  "wrapperAttributions": [
+    {
+      "file": "src/lib.rs",
+      "sourceRevision": "826d672661f9453c8b269ab3946dbcbae6300555",
+      "sourceArchiveSha256": "7faf19b7a694ad15450ab7f788616f65f2985f057749f444802935146a1785cc",
+      "header": "// Copyright 2023 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n\n// Derived from rustls-ffi.\n// Copyright (c) 2021, Jacob Hoffman-Andrews <jsha@letsencrypt.org>\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file), the ISC license (found in\n// the LICENSE-ISC file), or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n\n"
+    },
+    {
+      "file": "src/common.rs",
+      "sourceRevision": "826d672661f9453c8b269ab3946dbcbae6300555",
+      "sourceArchiveSha256": "7faf19b7a694ad15450ab7f788616f65f2985f057749f444802935146a1785cc",
+      "header": "// Copyright 2023 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n\n"
+    },
+    {
+      "file": "src/geometry.rs",
+      "sourceRevision": "826d672661f9453c8b269ab3946dbcbae6300555",
+      "sourceArchiveSha256": "7faf19b7a694ad15450ab7f788616f65f2985f057749f444802935146a1785cc",
+      "header": "// Copyright 2023 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n\n"
+    },
+    {
+      "file": "src/windows.rs",
+      "sourceRevision": "826d672661f9453c8b269ab3946dbcbae6300555",
+      "sourceArchiveSha256": "7faf19b7a694ad15450ab7f788616f65f2985f057749f444802935146a1785cc",
+      "header": "// Copyright 2023 The AccessKit Authors. All rights reserved.\n// Licensed under the Apache License, Version 2.0 (found in\n// the LICENSE-APACHE file) or the MIT license (found in\n// the LICENSE-MIT file), at your option.\n\n"
+    }
+  ],
+  "retainedRustNoticeIdentity": [
+    {
+      "path": "packaging/engine-build/rust-notices/LICENSE-MIT",
+      "sha256": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1",
+      "source": "https://static.rust-lang.org/dist/2026-07-16/rustc-1.97.1-x86_64-pc-windows-msvc.tar.xz",
+      "scope": "Byte-identical fixed compiler archive legal text; supplemental source closure still pending"
+    },
+    {
+      "path": "packaging/engine-build/rust-notices/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "source": "https://static.rust-lang.org/dist/2026-07-16/rustc-1.97.1-x86_64-pc-windows-msvc.tar.xz",
+      "scope": "Byte-identical fixed compiler archive legal text; supplemental source closure still pending"
+    },
+    {
+      "path": "packaging/engine-build/rust-notices/COPYRIGHT",
+      "sha256": "172020dbfd5b53a226dfde77616190a48dcff519b0bc0e6deb91a8450782c4af",
+      "source": "https://static.rust-lang.org/dist/2026-07-16/rustc-1.97.1-x86_64-pc-windows-msvc.tar.xz",
+      "scope": "Byte-identical fixed compiler archive legal text; supplemental source closure still pending"
+    },
+    {
+      "path": "packaging/engine-build/rust-notices/COPYRIGHT-library.html",
+      "sha256": "0a65bb747c49c7bb816cbc7188319bd6e4e8d08091c1190b8a3c0971c47968ed",
+      "source": "https://static.rust-lang.org/dist/2026-07-16/rustc-1.97.1-x86_64-pc-windows-msvc.tar.xz",
+      "scope": "Byte-identical fixed compiler archive legal text; supplemental source closure still pending"
+    }
+  ],
+  "remaining": [
+    "Complete new-runtime supplemental source/notice closure and reviewed player packaging",
+    "Finish new-runtime supplemental source/notice closure and Mesa/ANGLE coverage",
+    "Reviewed catalog, clean-source package and owner release gates"
+  ],
+  "cleanOutputBuild": {
+    "pass": true,
+    "sha256": "cac98942e8f514413849caaa96872e2465ff94a72528f1226236bfd768a1075e",
+    "matchesPriorStaticOnlyBuild": true,
+    "scope": "Same machine/source/output path, not cross-machine reproducibility"
+  },
+  "wrapperNoticeFiles": [
+    "packaging/engine-build/accesskit-notices/accesskit-LICENSE-MIT.txt",
+    "packaging/engine-build/accesskit-notices/accesskit-LICENSE-APACHE.txt"
+  ],
+  "engineIntegration": "packaging/engine-build/fixed-engine-review.json"
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "advisory": "GHSA-c494-m2fq-59mx",
+    "cve": "CVE-2026-62898",
+    "url": "https://github.com/dotnet/runtime/security/advisories/GHSA-c494-m2fq-59mx",
+    "affected": ">= 10.0.0, <= 10.0.10",
+    "patched": "10.0.11",
+    "decision": "10.0.12 outside published affected range"
+  },
+  {
+    "advisory": "GHSA-m93f-wj8c-rp8p",
+    "cve": "CVE-2026-62901",
+    "url": "https://github.com/dotnet/runtime/security/advisories/GHSA-m93f-wj8c-rp8p",
+    "affected": ">= 10.0.0, <= 10.0.10",
+    "patched": "10.0.11",
+    "decision": "10.0.12 outside published affected range"
+  },
+  {
+    "advisory": "GHSA-cvvh-rhrc-wg4q",
+    "cve": "CVE-2026-47302",
+    "url": "https://github.com/dotnet/runtime/security/advisories/GHSA-cvvh-rhrc-wg4q",
+    "affected": ">= 10.0.0, <= 10.0.9",
+    "patched": "10.0.10",
+    "decision": "10.0.12 outside published affected range"
+  },
+  {
+    "advisory": "GHSA-74jp-vm22-8q8x",
+    "cve": "CVE-2026-50659",
+    "url": "https://github.com/dotnet/runtime/security/advisories/GHSA-74jp-vm22-8q8x",
+    "affected": ">= 10.0.0, <= 10.0.9",
+    "patched": "10.0.10",
+    "decision": "10.0.12 outside published affected range"
+  },
+  {
+    "advisory": "GHSA-qvw7-jm5c-6hqw",
+    "cve": "CVE-2026-50528",
+    "url": "https://github.com/dotnet/runtime/security/advisories/GHSA-qvw7-jm5c-6hqw",
+    "affected": ">= 10.0.0, <= 10.0.9",
+    "patched": "10.0.10",
+    "decision": "10.0.12 outside published affected range"
+  },
+  {
+    "advisory": "GHSA-w7cw-xp7h-6j5j",
+    "cve": "CVE-2026-50524",
+    "url": "https://github.com/dotnet/runtime/security/advisories/GHSA-w7cw-xp7h-6j5j",
+    "affected": ">= 10.0.0, <= 10.0.9",
+    "patched": "10.0.10",
+    "decision": "10.0.12 outside published affected range"
+  },
+  {
+    "advisory": "GHSA-wp74-jgxh-gv4q",
+    "cve": "CVE-2026-50651",
+    "url": "https://github.com/dotnet/runtime/security/advisories/GHSA-wp74-jgxh-gv4q",
+    "affected": ">= 10.0.0, <= 10.0.9",
+    "patched": "10.0.10",
+    "decision": "10.0.12 outside published affected range"
+  },
+  {
+    "advisory": "GHSA-7q4v-2mr6-5gpx",
+    "cve": "CVE-2026-45491",
+    "url": "https://github.com/dotnet/runtime/security/advisories/GHSA-7q4v-2mr6-5gpx",
+    "affected": ">= 10.0.0, <= 10.0.8",
+    "patched": "10.0.9",
+    "decision": "10.0.12 outside published affected range"
+  },
+  {
+    "advisory": "GHSA-rg75-q538-x34v",
+    "cve": "CVE-2026-32175",
+    "url": "https://github.com/dotnet/runtime/security/advisories/GHSA-rg75-q538-x34v",
+    "affected": ">= 10.0.0, <= 10.0.7",
+    "patched": "10.0.8",
+    "decision": "10.0.12 outside published affected range"
+  },
+  {
+    "advisory": "GHSA-vmwf-m9c5-3jvc",
+    "cve": "CVE-2026-32178",
+    "url": "https://github.com/dotnet/runtime/security/advisories/GHSA-vmwf-m9c5-3jvc",
+    "affected": ">= 10.0.0, <= 10.0.5",
+    "patched": "10.0.6",
+    "decision": "10.0.12 outside published affected range"
+  },
+  {
+    "advisory": "GHSA-73j8-2gch-69rq",
+    "cve": "CVE-2026-26127",
+    "url": "https://github.com/dotnet/runtime/security/advisories/GHSA-73j8-2gch-69rq",
+    "affected": ">= 9.0.0, <= 9.0.13 >= 10.0.0, <= 10.0.3",
+    "patched": "9.0.13 10.0.4",
+    "decision": "10.0.12 outside published affected range"
+  }
+]

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="TankAimTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/aim/TankAimTuning.cs" id="1_tuning"]
+
+[resource]
+script = ExtResource("1_tuning")
+MouseSensitivityDegreesPerPixel = 0.12
+FieldOfViewDegrees = 75.0

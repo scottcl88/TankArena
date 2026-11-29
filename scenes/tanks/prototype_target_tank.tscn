@@ -1,0 +1,67 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/combat/TankDamageReceiver.cs" id="1_damage_receiver"]
+[ext_resource type="Resource" path="res://config/tank_lifecycle_default.tres" id="2_lifecycle_tuning"]
+[ext_resource type="Script" path="res://src/presentation/TankExteriorVisual.cs" id="3_tank_exterior"]
+[ext_resource type="Script" path="res://src/gameplay/bots/StationaryTargetController.cs" id="4_sentry"]
+[ext_resource type="Script" path="res://src/gameplay/weapons/TankWeapon.cs" id="5_weapon"]
+[ext_resource type="Resource" path="res://config/target_weapon_default.tres" id="6_weapon_tuning"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/standard_projectile.tscn" id="7_projectile"]
+
+[sub_resource type="BoxShape3D" id="Shape_target"]
+size = Vector3(2, 1.3, 2.8)
+
+[sub_resource type="StandardMaterial3D" id="Material_flash"]
+shading_mode = 0
+albedo_color = Color(1, 0.48, 0.06, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_flash"]
+material = SubResource("Material_flash")
+radius = 1.1
+height = 2.2
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Material_spawn_protection"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.12, 0.88, 1, 0.22)
+
+[node name="PrototypeTargetTank" type="StaticBody3D" groups=["radar_targets"]]
+
+[node name="Sentry" type="Node" parent="."]
+process_physics_priority = -100
+script = ExtResource("4_sentry")
+
+[node name="Weapon" type="Node" parent="."]
+script = ExtResource("5_weapon")
+Tuning = ExtResource("6_weapon_tuning")
+ProjectileScene = ExtResource("7_projectile")
+IntentSourcePath = NodePath("../Sentry")
+
+[node name="Visuals" type="Node3D" parent="."]
+script = ExtResource("3_tank_exterior")
+IdentityColor = Color(0.78, 0.2, 0.62, 1)
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.65, 0)
+shape = SubResource("Shape_target")
+
+[node name="Muzzle" type="Node3D" parent="."]
+position = Vector3(0, 1.03, -2.35)
+
+[node name="DestructionFlash" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.75, 0)
+visible = false
+mesh = SubResource("Mesh_flash")
+
+[node name="SpawnProtectionVisual" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.75, 0)
+scale = Vector3(1.25, 1.25, 1.25)
+visible = false
+material_override = SubResource("Material_spawn_protection")
+mesh = SubResource("Mesh_flash")
+
+[node name="DamageReceiver" type="Node" parent="."]
+script = ExtResource("1_damage_receiver")
+Tuning = ExtResource("2_lifecycle_tuning")
