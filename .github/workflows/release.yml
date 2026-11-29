@@ -74,6 +74,11 @@ jobs:
             throw "Expected Godot .NET 4.7.2; found $version"
           }
 
+      - name: Pre-build C# solution (generate .godot glue)
+        run: |
+          & $env:GODOT_PATH --headless --path $PWD --build-solutions --quit
+          if ($LASTEXITCODE -ne 0) { throw 'Godot --build-solutions pre-pass failed.' }
+
       - name: Stage the Windows package
         run: |
           $tag = $env:GITHUB_REF_NAME
