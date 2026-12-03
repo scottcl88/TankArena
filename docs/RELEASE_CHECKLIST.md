@@ -16,12 +16,12 @@ Private.6 contains the application security fixes and corrected native candidate
 ## Sharing source or a build beyond the current private workspace
 
 - [x] Owner selected GNU GPL version 3 only (GPL-3.0-only) for original project source; unmodified license text is in root `LICENSE`.
-- [ ] Review compatibility with dependency/asset terms and approve contributor terms appropriate to the scope; provenance records alone do not license project code or establish compatibility.
-- [ ] Owner selects the intended name and approves the specific sharing scope; retain necessary credit and originality constraints while presenting the project's own identity.
+- [ ] Review compatibility with dependency/asset terms and approve contributor terms appropriate to the scope; provenance records alone do not license project code or establish compatibility. _2026-12-03: dependency/asset/notice compatibility review complete — 22 license families inventoried, no GPL-3.0-only incompatibility. Contributor terms (DCO + inbound=outbound GPL-3.0-only) recommended, pending owner approval._
+- [x] Owner selects the intended name and approves the specific sharing scope; retain necessary credit and originality constraints while presenting the project's own identity. _2026-12-03: name = "TankArena" (kept as public name); scope = share original source publicly under GPL-3.0-only (D-070)._
 - [x] Document owner-designated security contact: Niche Cloud, LLC, support@nichecloud.io.
-- [ ] Verify mailbox delivery/monitoring and identify supported releases; update SECURITY.md with the tested process before public distribution.
-- [ ] Review PRIVACY.md against the candidate and intended hosting/log retention. Supply it with the player build and accessible source documentation.
-- [ ] Review the exact public artifact for secrets, personal data, local paths and private configuration; attach hash/source/runtime/notice evidence and open limitations.
+- [ ] Verify mailbox delivery/monitoring and identify supported releases; update SECURITY.md with the tested process before public distribution. _2026-12-03: delivery infrastructure verified (nichecloud.io MX -> Zoho, SPF configured, SES DKIM SUCCESS); a live end-to-end send + monitoring confirmation is still pending._
+- [x] Review PRIVACY.md against the candidate and intended hosting/log retention. Supply it with the player build and accessible source documentation. _2026-12-03: PRIVACY.md verified accurate against code (player_settings.json/saved_servers.json under user://; no analytics/telemetry/voice/updater); already shipped with the build via Stage-WindowsPackage.ps1._
+- [ ] Review the exact public artifact for secrets, personal data, local paths and private configuration; attach hash/source/runtime/notice evidence and open limitations. _2026-12-03: source scanned clean (gitleaks; 2 SHA-256 hash false positives, no real secrets/personal data/local paths); built-artifact scan still pending (requires a Windows build)._
 - [ ] Obtain approval for the concrete publication/visibility/distribution action. A private source push is not public-release approval.
 
 ## Multiplayer invitations and server exposure

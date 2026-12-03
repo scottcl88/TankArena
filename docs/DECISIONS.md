@@ -485,6 +485,13 @@ Retain default all-interface GUI hosting and the first eligible IPv4 suggestion,
 - Decision: Build the exact Godot source `ed1daf0bf001b61586d9930840f2f1394092c079` with the two-file maintainer SVG backport and original caller size-query guard found during full-loader validation, using the complete installed Windows x64 Build Tools. Include the separately recorded original editor-only documentation lifecycle guard after reproducing late shutdown cache work; and the separately recorded original empty-scene bounds-query guard exposed by repeated SVG validation. These do not change gameplay or expand native clearance. Keep all downloaded build inputs and resulting editor/templates in ignored workspace directories. Preserve Godot.NET.Sdk 4.7.2, .NET SDK 10.0.401, net10.0, C# 12 and the game renderer/authority contract. Record exact archive hashes, upstream sources/licenses, build flags, compiler/SDK versions, patched source and output hashes.
 - Gate: A successful compilation is not promotion or native clearance. Validate complete SVG behavior, generated managed API compatibility, editor/gameplay/network behavior and a clean export with reviewed binary inventory/notices before replacing official tools/catalogs or closing the shipped finding. Owner public license/name/contact/sharing and other environment/multiplayer gates remain separate.
 
+## D-070 — Select the public name and sharing scope
+
+- Date: 2026-12-03
+- Status: Owner decision recorded; the concrete publication/visibility action remains a separate held gate.
+- Decision: Keep "TankArena" as the public name (previously an internal codename). Share the original source publicly under GPL-3.0-only. This does not authorize distributing the built executable, making the repository public, or opening internet servers — those remain separate held gates pending the publication/visibility approval and the applicable environment/exposure reviews.
+- Related: The dependency/asset/notice license-compatibility review (2026-12-03) inventoried 22 license families and found no GPL-3.0-only incompatibility for the combined distribution as the repo structures it (separately-licensed engine/runtime alongside GPL-3.0-only source). Contributor terms (recommended: DCO + inbound=outbound GPL-3.0-only) remain pending owner approval.
+
 ## D-068 — Validate restricted exports through isolated QA resource packs
 
 - Date: 2026-10-03
