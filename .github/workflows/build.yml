@@ -38,6 +38,28 @@ jobs:
       - name: Exercise review guardrails
         shell: pwsh
         run: .\tests\Test-CiReview.ps1
+      - name: Verify Developer Certificate of Origin (DCO)
+        shell: pwsh
+        env:
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          $base = $env:BASE_COMMIT
+          if (-not $base -or $base -match '^0+$') {
+            $commits = @(git rev-parse HEAD)
+          } else {
+            $commits = @(git rev-list "$base..HEAD")
+          }
+          if ($commits.Count -eq 0) { Write-Host 'No new commits to check.'; exit 0 }
+          $missing = @()
+          foreach ($sha in $commits) {
+            $body = git log -1 --format='%B' $sha
+            if ($body -notmatch '(?im)^Signed-off-by:') { $missing += $sha.Substring(0, 7) }
+          }
+          if ($missing.Count -gt 0) {
+            Write-Error "DCO check failed: commit(s) missing a Signed-off-by trailer - $($missing -join ', ')"
+            exit 1
+          }
+          Write-Host "DCO check passed for $($commits.Count) commit(s)."
   build:
     name: Windows pinned build
     needs: review

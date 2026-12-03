@@ -1,8 +1,54 @@
 # Contributing to TankArena
 
-TankArena is currently a private-development prototype with an internal codename. Its original project source is designated GNU GPL version 3 only (GPL-3.0-only); see [LICENSE](LICENSE). Compatibility review, public contributions and distribution remain gated by the owner's M10 release review.
+TankArena is currently a private-development prototype with an internal codename. Its original project source is designated GNU GPL version 3 only (GPL-3.0-only); see [LICENSE](LICENSE). Dependency/asset license-compatibility review is complete; public contributions and distribution remain gated by the owner's publication/visibility approval.
 
 Read [AGENTS.md](AGENTS.md), every Markdown document under `docs/`, and [PROJECT_STATUS.md](docs/PROJECT_STATUS.md) before changing gameplay or architecture. Preserve accepted arcade controls, original expression, and the pinned toolchain. Make one small, reviewable change at a time; discuss new dependencies, assets, and changes to locked decisions with the owner first.
+
+## Contributor License and Certificate of Origin
+
+By contributing to TankArena, you license your contribution under the same terms as the project — **GNU GPL version 3 only (GPL-3.0-only)** — and you certify the Developer Certificate of Origin below (inbound = outbound). There is no contributor license agreement (CLA) and no copyright assignment.
+
+Every commit must carry a `Signed-off-by:` trailer certifying the DCO. Add it with `git commit -s`, or enable the GitHub "sign off" option, for example:
+
+```
+Signed-off-by: Name <email>
+```
+
+```
+Developer Certificate of Origin
+Version 1.1
+
+Copyright (C) 2004, 2006 The Linux Foundation and its contributors.
+
+Everyone is permitted to copy and distribute verbatim copies of this
+license document, but changing it is not allowed.
+
+Developer's Certificate of Origin 1.1
+
+By making a contribution to this project, I certify that:
+
+(a) The contribution was created in whole or in part by me and I
+    have the right to submit it under the open source license
+    indicated in the file; or
+
+(b) The contribution is based upon previous work that, to the best
+    of my knowledge, is covered under an appropriate open source
+    license and I have the right under that license to submit that
+    work with modifications, whether created in whole or in part
+    by me, under the same open source license (unless I am
+    permitted to submit under a different license), as indicated
+    in the file; or
+
+(c) The contribution was provided directly to me by some other
+    person who certified (a), (b) or (c) and I have not modified
+    it.
+
+(d) I understand and agree that this project and the contribution
+    are public and that a record of the contribution (including all
+    personal information I submit with it, including my sign-off) is
+    maintained indefinitely and may be redistributed consistent with
+    this project or the open source license(s) involved.
+```
 
 ## Set up and validate
 
