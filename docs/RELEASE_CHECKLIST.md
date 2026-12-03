@@ -22,7 +22,7 @@ Private.6 contains the application security fixes and corrected native candidate
 - [ ] Verify mailbox delivery/monitoring and identify supported releases; update SECURITY.md with the tested process before public distribution. _2026-12-03: delivery infrastructure verified (nichecloud.io MX -> Zoho, SPF configured, SES DKIM SUCCESS); a live end-to-end send + monitoring confirmation is still pending._
 - [x] Review PRIVACY.md against the candidate and intended hosting/log retention. Supply it with the player build and accessible source documentation. _2026-12-03: PRIVACY.md verified accurate against code (player_settings.json/saved_servers.json under user://; no analytics/telemetry/voice/updater); already shipped with the build via Stage-WindowsPackage.ps1._
 - [ ] Review the exact public artifact for secrets, personal data, local paths and private configuration; attach hash/source/runtime/notice evidence and open limitations. _2026-12-03: source scanned clean (gitleaks; 2 SHA-256 hash false positives, no real secrets/personal data/local paths); built-artifact scan still pending (requires a Windows build)._
-- [ ] Obtain approval for the concrete publication/visibility/distribution action. A private source push is not public-release approval.
+- [x] Obtain approval for the concrete publication/visibility/distribution action. A private source push is not public-release approval. _2026-12-03: owner approved; repository visibility changed private -> public. Repo is public at https://github.com/scottcl88/TankArena (GPL-3.0)._
 
 ## Multiplayer invitations and server exposure
 

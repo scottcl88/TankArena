@@ -488,7 +488,7 @@ Retain default all-interface GUI hosting and the first eligible IPv4 suggestion,
 ## D-070 — Select the public name and sharing scope
 
 - Date: 2026-12-03
-- Status: Owner decision recorded; the concrete publication/visibility action remains a separate held gate.
+- Status: Owner decision recorded; executed 2026-12-03 — the repository visibility was changed private -> public (https://github.com/scottcl88/TankArena) under GPL-3.0-only.
 - Decision: Keep "TankArena" as the public name (previously an internal codename). Share the original source publicly under GPL-3.0-only. This does not authorize distributing the built executable, making the repository public, or opening internet servers — those remain separate held gates pending the publication/visibility approval and the applicable environment/exposure reviews.
 - Related: The dependency/asset/notice license-compatibility review (2026-12-03) inventoried 22 license families and found no GPL-3.0-only incompatibility for the combined distribution as the repo structures it (separately-licensed engine/runtime alongside GPL-3.0-only source). Contributor terms (recommended: DCO + inbound=outbound GPL-3.0-only) remain pending owner approval.
 
